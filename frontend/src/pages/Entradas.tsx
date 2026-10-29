@@ -468,12 +468,13 @@ function Entradas() {
                 <select
                   className="h-10 rounded-lg border border-input bg-background px-3 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   disabled={salvando}
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    const produtoId = event.currentTarget.value
                     setItemForm((atual) => ({
                       ...atual,
-                      produto_id: event.currentTarget.value,
+                      produto_id: produtoId,
                     }))
-                  }
+                  }}
                   required
                   value={itemForm.produto_id}
                 >
@@ -494,12 +495,13 @@ function Entradas() {
                     className="h-10 rounded-lg border border-input bg-background px-3 text-sm font-normal tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     disabled={salvando}
                     min="0.001"
-                    onChange={(event) =>
+                    onChange={(event) => {
+                      const quantidade = event.currentTarget.value
                       setItemForm((atual) => ({
                         ...atual,
-                        quantidade: event.currentTarget.value,
+                        quantidade,
                       }))
-                    }
+                    }}
                     required
                     step="0.001"
                     type="number"
@@ -516,12 +518,13 @@ function Entradas() {
                       className="h-10 w-full rounded-lg border border-input bg-background pl-10 pr-3 text-sm font-normal tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       disabled={salvando}
                       min="0"
-                      onChange={(event) =>
+                      onChange={(event) => {
+                        const custoUnitario = event.currentTarget.value
                         setItemForm((atual) => ({
                           ...atual,
-                          custo_unitario: event.currentTarget.value,
+                          custo_unitario: custoUnitario,
                         }))
-                      }
+                      }}
                       required
                       step="0.01"
                       type="number"
