@@ -6,6 +6,7 @@ import {
   ShoppingCart,
   Truck,
   Users,
+  Wallet,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -20,6 +21,7 @@ export const primaryNavigation: NavigationItem[] = [
   { label: 'Visão geral', to: '/', icon: LayoutDashboard, end: true },
   { label: 'Nova venda', to: '/pdv', icon: ShoppingCart },
   { label: 'Vendas', to: '/vendas', icon: Receipt },
+  { label: 'Contas a receber', to: '/financeiro', icon: Wallet },
   { label: 'Clientes', to: '/clientes', icon: Users },
   { label: 'Produtos', to: '/produtos', icon: Package },
 ]

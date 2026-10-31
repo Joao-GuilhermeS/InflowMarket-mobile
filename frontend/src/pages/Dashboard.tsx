@@ -51,9 +51,9 @@ type Indicador = {
 
 const tonsIndicador = {
   principal: 'bg-primary/10 text-primary',
-  informativo: 'bg-info/10 text-info-foreground',
-  alerta: 'bg-warning/15 text-warning-foreground',
-  critico: 'bg-destructive/10 text-destructive',
+  informativo: 'bg-info-soft text-info-foreground',
+  alerta: 'bg-warning-soft text-warning-foreground',
+  critico: 'bg-destructive-soft text-destructive',
 }
 
 const atalhos = [
@@ -193,7 +193,7 @@ function Dashboard() {
         >
           <span>{erro}</span>
           <button
-            className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive/10"
+            className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive-soft"
             onClick={tentarNovamente}
             type="button"
           >
@@ -308,7 +308,7 @@ function Dashboard() {
                       Faturamento dos últimos 7 dias
                     </p>
                   </div>
-                  <span className="rounded-full bg-success/10 px-3 py-1 text-sm font-medium tabular-nums text-success-foreground">
+                  <span className="rounded-full bg-success-soft px-3 py-1 text-sm font-medium tabular-nums text-success-foreground">
                     {moeda.format(
                       resumo.vendasPorDia.reduce(
                         (total, dia) => total + dia.total,
@@ -398,7 +398,7 @@ function Dashboard() {
                             className={`flex size-9 shrink-0 items-center justify-center rounded-full ${
                               venda
                                 ? 'bg-primary/10 text-primary'
-                                : 'bg-info/10 text-info-foreground'
+                                : 'bg-info-soft text-info-foreground'
                             }`}
                           >
                             <Icon aria-hidden="true" className="size-4" />

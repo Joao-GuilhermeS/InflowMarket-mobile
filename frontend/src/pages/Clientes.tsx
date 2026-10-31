@@ -23,8 +23,8 @@ const rotulosTipo: Record<Cliente['tipo'], string> = {
 }
 
 const estilosTipo: Record<Cliente['tipo'], string> = {
-  NORMAL: 'bg-muted text-muted-foreground',
-  BALCAO: 'bg-info/10 text-info-foreground',
+  NORMAL: 'bg-info-soft text-info-foreground',
+  BALCAO: 'bg-info-soft text-info-foreground',
 }
 
 function normalizarBusca(valor: string): string {
@@ -229,7 +229,7 @@ function Clientes() {
           <span>{mensagemErro}</span>
           {erroCarregamento && !dialogoAberto && (
             <button
-              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive/10"
+              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive-soft"
               onClick={tentarNovamente}
               type="button"
             >
@@ -321,7 +321,7 @@ function Clientes() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[800px] text-left text-sm">
-                <thead className="bg-muted/50 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-structural text-xs font-medium uppercase tracking-wide text-structural-foreground">
                   <tr>
                     <th className="px-4 py-3">Nome</th>
                     <th className="px-4 py-3">CPF/CNPJ</th>
@@ -333,7 +333,7 @@ function Clientes() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {clientesDaPagina.map((cliente) => (
-                    <tr className="hover:bg-muted/30" key={cliente.id}>
+                    <tr className="hover:bg-accent/40" key={cliente.id}>
                       <td className="px-4 py-3">
                         <div className="flex min-w-0 items-center gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">
@@ -519,7 +519,7 @@ function AcoesCliente({
       </button>
       <button
         aria-label={`Excluir ${cliente.nome}`}
-        className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive-soft hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => void onExcluir(cliente)}
         title="Excluir"
         type="button"

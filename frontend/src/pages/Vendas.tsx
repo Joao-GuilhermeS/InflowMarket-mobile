@@ -37,9 +37,9 @@ const rotulosStatus: Record<VendaResumo['status'], string> = {
 }
 
 const estilosStatus: Record<VendaResumo['status'], string> = {
-  EM_ABERTO: 'bg-warning/15 text-warning-foreground',
-  PAGA: 'bg-success/10 text-success-foreground',
-  VENCIDA: 'bg-destructive/10 text-destructive',
+  EM_ABERTO: 'bg-warning-soft text-warning-foreground',
+  PAGA: 'bg-success-soft text-success-foreground',
+  VENCIDA: 'bg-destructive-soft text-destructive',
   CANCELADA: 'bg-muted text-muted-foreground',
 }
 
@@ -208,7 +208,7 @@ function Vendas() {
         >
           <span>{erro}</span>
           <button
-            className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive/10"
+            className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive-soft"
             onClick={tentarNovamente}
             type="button"
           >
@@ -305,7 +305,7 @@ function Vendas() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-muted/50 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-structural text-xs font-medium uppercase tracking-wide text-structural-foreground">
                   <tr>
                     <th className="px-4 py-3">Venda</th>
                     <th className="px-4 py-3">Cliente</th>
@@ -318,7 +318,7 @@ function Vendas() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {vendasDaPagina.map((venda) => (
-                    <tr className="hover:bg-muted/30" key={venda.id}>
+                    <tr className="hover:bg-accent/40" key={venda.id}>
                       <td className="px-4 py-3">
                         <span className="block font-medium">
                           #{venda.numero}

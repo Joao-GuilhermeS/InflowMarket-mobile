@@ -242,7 +242,7 @@ function Fornecedores() {
           <span>{mensagemErro}</span>
           {erroCarregamento && !dialogoAberto && (
             <button
-              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive/10"
+              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive-soft"
               onClick={tentarNovamente}
               type="button"
             >
@@ -331,7 +331,7 @@ function Fornecedores() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[960px] text-left text-sm">
-                <thead className="bg-muted/50 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-structural text-xs font-medium uppercase tracking-wide text-structural-foreground">
                   <tr>
                     <th className="px-4 py-3">Nome</th>
                     <th className="px-4 py-3">Documento</th>
@@ -344,7 +344,7 @@ function Fornecedores() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {fornecedoresDaPagina.map((fornecedor) => (
-                    <tr className="hover:bg-muted/30" key={fornecedor.id}>
+                    <tr className="hover:bg-accent/40" key={fornecedor.id}>
                       <td className="px-4 py-3">
                         <div className="flex min-w-0 items-center gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">
@@ -522,7 +522,7 @@ function StatusBadge({ ativo }: { ativo: boolean }) {
     <span
       className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${
         ativo
-          ? 'bg-success/10 text-success-foreground'
+          ? 'bg-success-soft text-success-foreground'
           : 'bg-muted text-muted-foreground'
       }`}
     >
@@ -553,7 +553,7 @@ function AcoesFornecedor({
       </button>
       <button
         aria-label={`Excluir ${fornecedor.nome}`}
-        className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive-soft hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => void onExcluir(fornecedor)}
         title="Excluir"
         type="button"

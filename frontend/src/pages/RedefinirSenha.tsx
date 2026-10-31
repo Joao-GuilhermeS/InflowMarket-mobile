@@ -42,21 +42,21 @@ function RedefinirSenha() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8faf9] px-6 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-background px-6 py-10">
       <section
         aria-labelledby="reset-password-title"
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-emerald-950/5 sm:p-9"
+        className="w-full max-w-md rounded-2xl border border-border bg-card p-7 shadow-xl shadow-sky-950/5 sm:p-9"
       >
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-interactive">
           <LockKeyhole size={23} aria-hidden="true" />
         </div>
         <h1
           id="reset-password-title"
-          className="text-2xl font-bold tracking-tight text-slate-900"
+          className="text-2xl font-bold tracking-tight text-foreground"
         >
           Redefina sua senha
         </h1>
-        <p className="mt-2 text-sm leading-6 text-slate-500">
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Escolha uma nova senha para voltar a acessar sua conta.
         </p>
 
@@ -64,7 +64,7 @@ function RedefinirSenha() {
           <div className="space-y-2">
             <label
               htmlFor="nova-senha"
-              className="text-sm font-semibold text-slate-700"
+              className="text-sm font-semibold text-foreground"
             >
               Nova senha
             </label>
@@ -75,14 +75,14 @@ function RedefinirSenha() {
               required
               value={senha}
               onChange={(event) => setSenha(event.target.value)}
-              className="h-12 w-full rounded-xl border border-slate-200 px-4 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              className="h-12 w-full rounded-xl border border-input bg-card px-4 text-sm text-foreground outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/10"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="confirmacao-senha"
-              className="text-sm font-semibold text-slate-700"
+              className="text-sm font-semibold text-foreground"
             >
               Confirme a nova senha
             </label>
@@ -93,14 +93,14 @@ function RedefinirSenha() {
               required
               value={confirmacao}
               onChange={(event) => setConfirmacao(event.target.value)}
-              className="h-12 w-full rounded-xl border border-slate-200 px-4 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              className="h-12 w-full rounded-xl border border-input bg-card px-4 text-sm text-foreground outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/10"
             />
           </div>
 
           {erro && (
             <p
               role="alert"
-              className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+              className="rounded-xl border border-warning/40 bg-warning-soft px-4 py-3 text-sm text-warning-foreground"
             >
               {erro}
             </p>
@@ -109,7 +109,7 @@ function RedefinirSenha() {
           <button
             type="submit"
             disabled={carregando}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/25 disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {carregando ? 'Salvando...' : 'Salvar nova senha'}
             {!carregando && <ArrowRight size={18} aria-hidden="true" />}
@@ -118,7 +118,7 @@ function RedefinirSenha() {
 
         <Link
           to="/login"
-          className="mt-6 block text-center text-sm font-medium text-emerald-800 underline-offset-4 hover:underline"
+          className="mt-6 block text-center text-sm font-medium text-interactive underline-offset-4 hover:underline"
         >
           Voltar para o login
         </Link>

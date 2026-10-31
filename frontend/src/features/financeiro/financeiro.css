@@ -1,0 +1,112 @@
+.financeiro{--fin-deep:var(--foreground);--fin-accent:var(--interactive);--fin-soft:var(--accent);display:flex;flex-direction:column;gap:24px;color:var(--ink);min-width:0;font-size:14px}
+
+.financeiro h1{font-size:clamp(25px,3vw,32px);font-weight:650;letter-spacing:-1px;color:var(--fin-deep);margin:5px 0 8px}
+.financeiro h2{font-size:18px;font-weight:600;margin:0}
+.financeiro p{margin:5px 0;color:var(--muted-foreground);line-height:1.6}
+.financeiro small{font-size:12px;line-height:1.6;color:var(--muted-foreground)}
+.financeiro button,.financeiro input,.financeiro select,.financeiro textarea{font:inherit}
+.financeiro button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-weight:550;color:var(--fin-deep);transition:background .16s}
+.financeiro button:hover{background:var(--fin-soft)}
+.financeiro button:disabled{opacity:.5;cursor:not-allowed}
+.financeiro :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--fin-accent);outline-offset:3px}
+.financeiro .fin-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.financeiro .fin-primary:hover{background:var(--primary-hover)}
+
+.fin-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.fin-eyebrow{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--fin-accent)}
+.fin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.fin-kpi{display:flex;flex-direction:column;gap:9px;padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.fin-kpi:first-child{background:var(--structural);color:var(--structural-foreground);border-color:var(--structural)}
+.fin-kpi:first-child small{color:var(--structural-muted)}
+.fin-kpi>span{font-size:13px}
+.fin-kpi strong{font-size:28px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.fin-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fin-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:16px;padding:20px}
+.financeiro label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:var(--fin-deep);min-width:0}
+.financeiro input,.financeiro select,.financeiro textarea{width:100%;min-height:44px;border:1px solid var(--input);background:var(--card);padding:10px 12px;border-radius:8px;color:var(--ink);font-size:14px}
+.fin-search{flex:1;min-width:min(100%,260px)!important}
+.fin-search>div{display:flex;align-items:center;gap:8px;border:1px solid var(--input);border-radius:8px;padding-left:12px}
+.fin-search input{border:0}
+.fin-panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:20px}
+.fin-panel-title>span,.fin-pagination>span{font-size:12px;color:var(--muted-foreground)}
+.fin-table-wrap{overflow-x:auto}
+.financeiro table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.financeiro th{background:var(--structural);font-size:11px;letter-spacing:.4px;font-weight:600;color:var(--structural-foreground);padding:14px 18px;white-space:nowrap}
+.financeiro td{padding:18px;border-top:1px solid var(--line);max-width:260px;vertical-align:middle}
+.financeiro td small{display:block;margin-top:4px}
+.financeiro td strong{font-variant-numeric:tabular-nums}
+.financeiro tbody tr:hover{background:var(--hover)}
+.fin-client-link{display:inline-flex;align-items:center;gap:6px;color:var(--fin-deep);font-weight:600;min-height:36px;text-decoration:none}
+.fin-client-link:hover{text-decoration:underline}
+.fin-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+.fin-badge-dia{background:var(--info-soft);color:var(--info-foreground)}
+.fin-badge-breve,.fin-badge-hoje{background:var(--warning-soft);color:var(--warning-foreground)}
+.fin-badge-atraso{background:var(--destructive-soft);color:var(--destructive)}
+.fin-badge-quitado{background:var(--success-soft);color:var(--success-foreground)}
+.fin-pagination{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:16px;border-top:1px solid var(--line)}
+.fin-pagination>span{margin-right:auto}
+.fin-mobile-cards{display:none}
+.fin-empty{text-align:center;padding:50px 20px}
+.fin-error{padding:14px;border-radius:8px;color:var(--destructive)!important;background:var(--destructive-soft);border:1px solid var(--destructive-border)}
+.fin-notice{padding:14px;background:var(--fin-soft);border-radius:8px;color:var(--fin-deep)!important}
+.fin-back{display:inline-flex;align-items:center;gap:8px;color:var(--fin-accent);align-self:flex-start;text-decoration:none;min-height:44px}
+.fin-client-balance{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fin-client-balance strong{font-size:20px;margin-left:10px}
+.fin-shortcuts{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px}
+.financeiro .fin-shortcuts button{font-size:12px;min-height:36px}
+.fin-tabs{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.financeiro .fin-tabs button{border:0;background:transparent}
+.financeiro .fin-tabs button[aria-pressed=true]{background:var(--fin-soft);color:var(--fin-accent)}
+.fin-table-caption{padding:12px 20px;font-size:12px}
+.fin-event{display:flex;align-items:flex-start;gap:14px;padding:20px;border-top:1px solid var(--line)}
+.fin-event-marker{width:32px;height:32px;display:grid;place-items:center;background:var(--accent);border-radius:50%;flex-shrink:0;color:var(--fin-deep)}
+.fin-event-value{margin-left:auto;text-align:right;white-space:nowrap}
+.fin-event-value small{display:block;margin-top:5px}
+.fin-credit{color:var(--success-foreground)!important}
+.financeiro .fin-text-button{display:inline-flex;border:0;background:transparent;padding:4px 0;min-height:36px;color:var(--fin-accent);font-size:12px}
+.fin-order-actions{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.fin-order-actions a{color:var(--fin-accent);min-height:36px;display:flex;align-items:center}
+.fin-footnote{font-size:12px}
+.fin-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:var(--ink);background:var(--card)}
+.fin-dialog::backdrop{background:var(--overlay);backdrop-filter:blur(3px)}
+.fin-dialog form{padding:24px}
+.fin-dialog header{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.fin-dialog header h2{margin:7px 0}
+.fin-dialog .fin-icon{padding:8px;align-self:flex-start;min-width:44px}
+.fin-form{display:flex;flex-direction:column;gap:16px;border:0;padding:0;margin:20px 0}
+.fin-dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+@media(max-width:767px){.fin-heading{align-items:flex-start;flex-direction:column}
+.fin-actions{width:100%}
+.fin-actions button{flex:1}
+.fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fin-kpi{padding:16px}
+.fin-kpi strong{font-size:22px}
+.fin-kpi small{font-size:11px}
+.fin-table-wrap{display:none}
+.fin-mobile-cards{display:block}
+.fin-mobile-cards details{border-top:1px solid var(--line)}
+.fin-mobile-cards summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px;min-height:64px;cursor:pointer;list-style:none}
+.fin-mobile-cards summary:after{content:'⌄'}
+.fin-mobile-cards details[open] summary:after{content:'⌃'}
+.fin-mobile-cards summary span{flex:1;min-width:0;overflow-wrap:anywhere}
+.fin-mobile-cards summary small{display:block}
+.fin-mobile-cards details>div{padding:0 18px 18px}
+.fin-filters{gap:12px;padding:16px}
+.fin-filters>label{flex:1;min-width:140px}
+.fin-search{flex-basis:100%!important}
+.fin-event{padding:16px;gap:10px;flex-wrap:wrap}
+.fin-event>div:not(.fin-event-value){flex:1;min-width:0}
+.fin-event-value{width:100%;padding-left:42px;text-align:left}
+.fin-event-value small{display:inline;margin-left:10px}
+.fin-dialog form{padding:18px}
+.fin-client-balance>span:last-child{display:flex;flex-direction:column}
+.fin-client-balance strong{margin:4px 0 0}
+.fin-tabs{gap:2px}
+.financeiro .fin-tabs button{font-size:12px;padding:8px}
+.fin-panel-title{padding:16px}
+}
+
+@media(prefers-reduced-motion:reduce){.financeiro *{transition:none!important;animation:none!important}
+}

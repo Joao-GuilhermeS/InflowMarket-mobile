@@ -517,7 +517,7 @@ function PDV() {
                   )}
                 </div>
                 {ehBalcao && (
-                  <span className="field-hint field-hint--green">
+                  <span className="field-hint field-hint--accent">
                     À vista obrigatório para cliente Balcão
                   </span>
                 )}

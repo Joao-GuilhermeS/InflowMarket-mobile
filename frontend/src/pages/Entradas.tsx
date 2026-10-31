@@ -56,8 +56,8 @@ const rotulosStatus: Record<EntradaMercadoria['status'], string> = {
 }
 
 const estilosStatus: Record<EntradaMercadoria['status'], string> = {
-  ABERTA: 'bg-warning/15 text-warning-foreground',
-  FINALIZADA: 'bg-success/10 text-success-foreground',
+  ABERTA: 'bg-warning-soft text-warning-foreground',
+  FINALIZADA: 'bg-success-soft text-success-foreground',
   CANCELADA: 'bg-muted text-muted-foreground',
 }
 
@@ -344,7 +344,7 @@ function Entradas() {
           </p>
         </div>
         {entradaAtual && (
-          <span className="inline-flex min-h-9 items-center gap-2 self-start rounded-full bg-warning/15 px-3 text-sm font-medium text-warning-foreground sm:self-auto">
+          <span className="inline-flex min-h-9 items-center gap-2 self-start rounded-full bg-warning-soft px-3 text-sm font-medium text-warning-foreground sm:self-auto">
             <span className="size-2 rounded-full bg-warning" />
             Entrada em aberto
           </span>
@@ -359,7 +359,7 @@ function Entradas() {
           <span>{mensagemErro}</span>
           {erroCarregamento && (
             <button
-              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive/10"
+              className="min-h-9 shrink-0 rounded-md border border-destructive/30 px-3 font-medium hover:bg-destructive-soft"
               onClick={tentarNovamente}
               type="button"
             >
@@ -566,7 +566,7 @@ function Entradas() {
               ) : (
                 <div className="overflow-x-auto rounded-lg border border-border">
                   <table className="w-full min-w-[520px] text-left text-sm">
-                    <thead className="bg-muted/50 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    <thead className="bg-structural text-xs font-medium uppercase tracking-wide text-structural-foreground">
                       <tr>
                         <th className="px-3 py-3">Produto</th>
                         <th className="px-3 py-3 text-right">Quantidade</th>
@@ -695,7 +695,7 @@ function Entradas() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[760px] text-left text-sm">
-                <thead className="bg-muted/50 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-structural text-xs font-medium uppercase tracking-wide text-structural-foreground">
                   <tr>
                     <th className="px-4 py-3">Entrada</th>
                     <th className="px-4 py-3">Fornecedor</th>
@@ -706,7 +706,7 @@ function Entradas() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {entradasDaPagina.map((entrada) => (
-                    <tr className="hover:bg-muted/30" key={entrada.id}>
+                    <tr className="hover:bg-accent/40" key={entrada.id}>
                       <td className="px-4 py-3">
                         <span className="block font-medium">
                           {dataFormatada.format(new Date(entrada.data))}

@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Users,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -119,6 +120,7 @@ export function AppShell({
         </button>
         {moreOpen && (
           <div className="bottom-nav-more">
+            <BottomMoreLink icon={Wallet} label="Contas a receber" onClick={() => setMoreOpen(false)} to="/financeiro" />
             <BottomMoreLink
               icon={Home}
               label="Visão geral"

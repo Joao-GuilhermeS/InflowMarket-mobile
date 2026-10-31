@@ -12,6 +12,7 @@ const Entradas = lazy(() => import('./pages/Entradas'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const PDV = lazy(() => import('./pages/PDV'))
 const Vendas = lazy(() => import('./pages/Vendas'))
+const Financeiro = lazy(() => import('./pages/Financeiro'))
 const RomaneioView = lazy(() => import('./pages/RomaneioView'))
 
 function App() {
@@ -45,6 +46,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="pdv" element={<PDV />} />
           <Route path="vendas" element={<Vendas />} />
+          <Route path="financeiro" element={<Financeiro />} />
           <Route path="vendas/:id/romaneio" element={<RomaneioView />} />
           <Route path="clientes" element={<Clientes />} />
           <Route path="entradas" element={<Entradas />} />
