@@ -30,6 +30,8 @@ export interface FinalizarVendaInput {
 }
 
 export interface ItemRomaneio {
+  id: string
+  produtoId: string
   produto: string
   unidade: string
   quantidade: number
@@ -42,16 +44,25 @@ export interface RomaneioVenda {
   tenantId: string
   tenantNome: string
   tenantLogo: string | null
+  tenantDocumento: string | null
+  tenantTelefone: string | null
+  tenantEndereco: string | null
   numeroVenda: number
   numeroRomaneio: number
   dataVenda: string
   cliente: string
+  clienteDocumento: string | null
+  clienteTelefone: string | null
+  clienteEmail: string | null
+  clienteEndereco: string | null
   vendedor: string
   tipoVenda: 'AVISTA' | 'PRAZO'
   formaPagamento: 'DINHEIRO' | 'CARTAO' | 'PIX' | null
   prazoDias: number | null
   dataVencimento: string | null
   valorTotal: number
+  saldo: number
+  status: string
   itens: ItemRomaneio[]
 }
 
@@ -197,7 +208,7 @@ export async function buscarRomaneio(
   const { data: venda, error: erroVenda } = await supabase
     .from('venda')
     .select(
-      'id, tenant_id, numero, data_venda, cliente_id, vendedor_id, tipo_venda, forma_pagamento, prazo_dias, data_vencimento, valor_total',
+      'id, tenant_id, numero, data_venda, cliente_id, vendedor_id, tipo_venda, forma_pagamento, prazo_dias, data_vencimento, valor_total, saldo, status',
     )
     .eq('id', vendaId)
     .single()
@@ -216,12 +227,12 @@ export async function buscarRomaneio(
     await Promise.all([
       supabase
         .from('tenant')
-        .select('nome, logo')
+        .select('nome, logo, documento, telefone, endereco')
         .eq('id', venda.tenant_id)
         .single(),
       supabase
         .from('cliente')
-        .select('nome')
+        .select('nome, cpf_cnpj, telefone, email, endereco')
         .eq('id', venda.cliente_id)
         .single(),
       supabase
@@ -292,16 +303,25 @@ export async function buscarRomaneio(
     tenantId: venda.tenant_id,
     tenantNome: tenantResult.data.nome,
     tenantLogo: tenantResult.data.logo,
+    tenantDocumento: tenantResult.data.documento,
+    tenantTelefone: tenantResult.data.telefone,
+    tenantEndereco: tenantResult.data.endereco,
     numeroVenda: venda.numero,
     numeroRomaneio: romaneioResult.data.numero,
     dataVenda: venda.data_venda,
     cliente: clienteResult.data.nome,
+    clienteDocumento: clienteResult.data.cpf_cnpj,
+    clienteTelefone: clienteResult.data.telefone,
+    clienteEmail: clienteResult.data.email,
+    clienteEndereco: clienteResult.data.endereco,
     vendedor: vendedorResult.data.nome,
     tipoVenda: venda.tipo_venda,
     formaPagamento: venda.forma_pagamento,
     prazoDias: venda.prazo_dias,
     dataVencimento: venda.data_vencimento,
     valorTotal: Number(venda.valor_total),
+    saldo: Number(venda.saldo),
+    status: venda.status,
     itens: itensResult.data.map((item) => {
       const produto = produtoPorId.get(item.produto_id)
 
@@ -312,6 +332,8 @@ export async function buscarRomaneio(
       }
 
       return {
+        id: item.id,
+        produtoId: item.produto_id,
         produto: produto.nome,
         unidade: produto.unidade,
         quantidade: Number(item.quantidade),

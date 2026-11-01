@@ -69,7 +69,7 @@
   --radius: 0.625rem;
 
   /* Ocean: surfaces and typography */
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
@@ -108,23 +108,23 @@
   --destructive-soft: #fff1f2;
   --destructive-border: #fecdd3;
 
-  /* Structural navy remains dark in both themes */
-  --structural: #0f2c59;
-  --structural-foreground: #ffffff;
-  --structural-muted: #cbd5e1;
-  --sidebar: #0f2c59;
+  /* White surfaces with Ocean accents, matching the original light layout. */
+  --structural: #f0f9ff;
+  --structural-foreground: #0f2c59;
+  --structural-muted: #64748b;
+  --sidebar: #ffffff;
   --sidebar-bg: var(--sidebar);
-  --sidebar-foreground: #e2e8f0;
-  --sidebar-muted: #b4c5db;
-  --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #0b192c;
-  --sidebar-accent: #164276;
-  --sidebar-accent-foreground: #e0f2fe;
-  --sidebar-border: #345277;
-  --sidebar-ring: #38bdf8;
-  --header-bg: var(--structural);
-  --header-foreground: var(--structural-foreground);
-  --header-muted: var(--structural-muted);
+  --sidebar-foreground: #334155;
+  --sidebar-muted: #64748b;
+  --sidebar-primary: #0f2c59;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0f2fe;
+  --sidebar-accent-foreground: #075985;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0284c7;
+  --header-bg: #ffffff;
+  --header-foreground: #0f172a;
+  --header-muted: #64748b;
 
   --chart-1: #0284c7;
   --chart-2: #0891b2;
@@ -179,9 +179,21 @@
   --destructive: #fda4af;
   --destructive-soft: #421f34;
   --destructive-border: #80405a;
-  --structural: #0f2c59;
+  --structural: #143954;
+  --structural-foreground: #f1f5f9;
+  --structural-muted: #a8b9cf;
   --sidebar: #0b192c;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-muted: #b4c5db;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #0b192c;
+  --sidebar-accent: #164276;
+  --sidebar-accent-foreground: #e0f2fe;
   --sidebar-border: #34506e;
+  --sidebar-ring: #38bdf8;
+  --header-bg: #12243b;
+  --header-foreground: #f1f5f9;
+  --header-muted: #a8b9cf;
   --chart-1: #38bdf8;
   --chart-2: #22d3ee;
   --chart-3: #5eead4;

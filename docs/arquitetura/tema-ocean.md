@@ -6,7 +6,7 @@ O tema usa Tailwind CSS 4 (`@theme inline`), sem `tailwind.config.js`. A fonte d
 
 | Papel | Claro | Escuro |
 | --- | --- | --- |
-| Fundo geral | `#F8FAFC` | `#0B192C` |
+| Fundo geral | `#FFFFFF` | `#0B192C` |
 | Cards/modais | `#FFFFFF` | `#12243B` |
 | Texto principal | `#0F172A` | `#F1F5F9` |
 | Texto secundário | `#64748B` | `#A8B9CF` |
@@ -16,7 +16,7 @@ O tema usa Tailwind CSS 4 (`@theme inline`), sem `tailwind.config.js`. A fonte d
 | Fundo de seleção | `#E0F2FE` | `#143954` |
 | Bordas de superfícies | `#E2E8F0` | `#34506E` |
 
-Sidebar e header usam navy; o estado ativo tem fundo azul e marcador cyan. Os cabeçalhos de tabelas usam `structural`/`structural-foreground`, mantendo navy e texto branco nos dois temas. Cards e modais usam `card`, e os botões primários usam o par `primary`/`primary-foreground`.
+No padrão claro, fundo geral, sidebar e header são brancos, preservando a composição original. Ocean aparece nos botões, ícones, links e seleções. O estado ativo usa azul suave com marcador cyan. Cabeçalhos de tabelas usam `structural`/`structural-foreground`, com fundo sky muito claro e texto navy. Cards e modais usam `card`, e os botões e o KPI principal usam o par `primary`/`primary-foreground`.
 
 Status em dia/normal usam `info-soft` e `info-foreground` (sky); pendentes usam `warning-soft` e `warning-foreground` (amber); erros e atrasos usam `destructive-soft` e `destructive` (rose); concluídos e quitados usam `success-soft` e `success-foreground` (teal).
 
@@ -26,7 +26,7 @@ O fundo muted claro usa `#F8FAFC`, garantindo contraste do texto `#64748B`. O te
 
 ## Preferência de tema
 
-`frontend/index.html` aplica o tema antes da renderização e acompanha `prefers-color-scheme`. A classe `.dark` contém Ocean Dark. A preferência persistida opcional usa `localStorage['inflowmarket-theme']` com `light`, `dark` ou `system`; sem preferência, segue o sistema. Não foi acrescentado um novo controle ao layout.
+`frontend/index.html` aplica o tema antes da renderização. O padrão é sempre claro, com fundos brancos, inclusive quando o sistema operacional prefere escuro. A classe `.dark` contém Ocean Dark para escolha explícita. A preferência persistida opcional usa `localStorage['inflowmarket-theme']` com `light`, `dark` ou `system`; apenas a escolha explícita `system` acompanha `prefers-color-scheme`. Não foi acrescentado um novo controle ao layout.
 
 A ilustração de login recebe uma tonalização Ocean via filtro CSS, preservando o PNG original. As regras de impressão mantêm recibos em fundo branco, inclusive quando a aplicação está em modo escuro. `prefers-reduced-motion` reduz transições e animações.
 
@@ -34,4 +34,4 @@ A ilustração de login recebe uma tonalização Ocean via filtro CSS, preservan
 
 Build TypeScript/Vite e lint executados; permanece apenas o aviso anterior de Fast Refresh no AuthContext. Inspeção em navegador com dados simulados: login, financeiro, PDV, modal de pagamento e modal de cliente. Verificadas variantes claro/escuro e financeiro em 375 px sem overflow horizontal; o controle Mostrar senha e o fechamento de modais com Escape continuam funcionando.
 
-Foram medidos 18 pares semânticos em cada tema. Todos atingiram pelo menos 4,5:1: o menor valor foi 4,55:1 no tema claro e 6,43:1 no escuro. Essa medição cobre os pares de tokens avaliados, não constitui uma auditoria completa de acessibilidade de todas as telas e estados. As capturas locais ficam em `output/playwright/ocean-*.png`, ignoradas pelo Git.
+Na validação inicial foram medidos 18 pares semânticos por tema, todos acima de 4,5:1. Após o ajuste para a composição branca, os tokens estruturais e de navegação foram atualizados e a compilação foi novamente verificada. As capturas locais `output/playwright/ocean-*.png` registram a versão inicial com navegação navy e não representam o novo padrão branco. As medições de tokens não constituem auditoria completa de acessibilidade de todas as telas e estados.

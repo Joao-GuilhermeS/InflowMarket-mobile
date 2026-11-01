@@ -34,7 +34,7 @@ export default async (page) => {
   await page.getByRole('link',{name:'Ver extrato de Ana Oliveira'}).click();
   await page.getByRole('heading',{name:'Ana Oliveira',exact:true}).waitFor();
   await page.getByRole('button',{name:'Extrato completo',exact:true}).click();
-  if(await page.locator('.fin-event').count()!==2) throw Error('Timeline incorreta');
+  if(await page.locator('.statement-row').count()!==2) throw Error('Timeline incorreta');
   await page.getByRole('button',{name:'Registrar pagamento',exact:true}).click();
   await page.getByRole('dialog').waitFor();
   await page.getByRole('button',{name:'Confirmar recebimento'}).click();
@@ -42,7 +42,7 @@ export default async (page) => {
   await page.getByRole('button',{name:'Pedidos quitados',exact:true}).click();
   if(await page.locator('tbody tr').count()!==1) throw Error('Pedido não foi movido para quitados');
   await page.getByRole('button',{name:'Extrato completo',exact:true}).click();
-  if(await page.locator('.fin-event').count()!==3) throw Error('Nova baixa não entrou no extrato');
+  if(await page.locator('.statement-row').count()!==3) throw Error('Nova baixa não entrou no extrato');
   await page.screenshot({path:'output/playwright/financeiro-extrato.png',fullPage:true});
   await page.setViewportSize({width:375,height:812});
   await page.getByRole('button',{name:'Pedidos quitados',exact:true}).click();

@@ -9,7 +9,7 @@ Rota: `/financeiro`. A ficha do cliente usa `/financeiro?cliente=<id>`, permitin
 - `PaymentDialog.tsx`: baixa integral de pedido ou pagamento parcial do saldo geral.
 - `TransactionList.tsx`, `shared.tsx`: componentes de apresentação reutilizáveis.
 - `model.ts`: datas de São Paulo, cálculo em centavos, vencimentos e saldo progressivo.
-- `exports.ts`: CSV com proteção contra fórmulas e impressão com conteúdo inserido como texto. Para PDF, selecionar Salvar como PDF no diálogo de impressão.
+- `exports.ts`: CSV com proteção contra fórmulas, colunas de créditos/débitos e impressão A4 com conteúdo inserido como texto. Para PDF, selecionar Salvar como PDF no diálogo de impressão.
 - `services/FinanceiroService.ts`: consultas paginadas de 500 registros e chamada RPC para gravação.
 
 ## Instalação da operação de baixa
@@ -28,7 +28,9 @@ O saldo progressivo é calculado antes do filtro de período, conservando o sald
 
 Vendas à vista antigas foram gravadas sem `pagamento_aplicacao`. A leitura reconhece exclusivamente a referência exata `Pagamento referente à venda <numero>` gerada pelo finalizador existente, validando cliente, tipo de venda e valor; não cria vínculos por proximidade de data ou valor.
 
-O esquema legado não registra quando uma venda/pagamento foi cancelado. Por isso, registros cancelados são excluídos do extrato e não há reconstrução de um saldo anterior ao cancelamento. Devoluções registradas como estorno externo aparecem como informação de valor e não abatem a dívida novamente. Ajustes legados podem gerar diferença entre o saldo reconstruído e o consolidado atual; essa limitação é informada na ficha. Recibos internos são gerados a partir dos pagamentos associados ao pedido; o romaneio original também permanece acessível.
+O esquema legado não registra quando uma venda/pagamento foi cancelado. Por isso, registros cancelados são excluídos do extrato e não há reconstrução de um saldo anterior ao cancelamento. Devoluções legadas registradas como estorno externo aparecem como informação de valor e não abatem a dívida novamente. Novas devoluções do romaneio usam o rateio explícito `valor_abatido`/`valor_estornado`, reduzindo a dívida somente pela primeira parcela. Ajustes legados podem gerar diferença entre o saldo reconstruído e o consolidado atual; essa limitação é informada na ficha. Recibos internos são gerados a partir dos pagamentos associados ao pedido; o romaneio original também permanece acessível.
+
+O redesign de 01/11/2026 adicionou `StatementPanel.tsx`, agrupamento diário, filtros por tipo/busca, saldo anterior, cards expansíveis e relatório A4. Consulte `romaneios-extratos.md` para o fluxo operacional e sua validação.
 
 ## Verificação
 

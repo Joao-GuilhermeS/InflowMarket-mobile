@@ -17,8 +17,8 @@
 .fin-actions{display:flex;gap:8px;flex-wrap:wrap}
 .fin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .fin-kpi{display:flex;flex-direction:column;gap:9px;padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.fin-kpi:first-child{background:var(--structural);color:var(--structural-foreground);border-color:var(--structural)}
-.fin-kpi:first-child small{color:var(--structural-muted)}
+.fin-kpi:first-child{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.fin-kpi:first-child small{color:var(--primary-foreground);opacity:.85}
 .fin-kpi>span{font-size:13px}
 .fin-kpi strong{font-size:28px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .fin-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}

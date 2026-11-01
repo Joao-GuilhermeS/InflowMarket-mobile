@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0F2C59" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      // Apply Ocean Dark before rendering, following the saved or system theme.
+      // Keep the original white layout by default; dark/system are opt-in.
       (() => {
         const system = window.matchMedia('(prefers-color-scheme: dark)')
         function applyTheme() {
-          let preference = 'system'
-          try { preference = localStorage.getItem('inflowmarket-theme') || 'system' } catch {}
-          const dark = preference === 'dark' || (preference !== 'light' && system.matches)
+          let preference = 'light'
+          try { preference = localStorage.getItem('inflowmarket-theme') || 'light' } catch {}
+          const dark = preference === 'dark' || (preference === 'system' && system.matches)
           document.documentElement.classList.toggle('dark', dark)
-          document.querySelector('meta[name="theme-color"]').content = dark ? '#0B192C' : '#0F2C59'
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#0B192C' : '#FFFFFF'
         }
         applyTheme()
         system.addEventListener('change', applyTheme)
