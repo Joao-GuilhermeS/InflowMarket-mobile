@@ -34,19 +34,19 @@ O extrato representa dívida do cliente: compras aumentam o saldo devedor, pagam
 
 O CSV usa UTF-8 com BOM, delimitador `;`, números com vírgula decimal, colunas separadas de crédito/débito e proteção contra fórmulas. O PDF é produzido pelo diálogo de impressão do navegador, com opção Salvar como PDF. A exportação de planilha disponível é CSV, sem geração de XLSX.
 
-## Impressão A4
+## Impressão A5
 
-`romaneio.css` define a página nomeada `romaneio`, A4 retrato com margens de 14 mm. Oculta navegação e controles, imprime todos os produtos mesmo quando há filtros ativos na tela, repete o cabeçalho das tabelas e mantém assinaturas e rodapé juntos. O checklist físico usa as quatro colunas solicitadas: produto, prevista (com unidade), entregue e status/check; o detalhamento financeiro por item permanece na tela. A linha do tempo interativa fica na tela; o papel inclui as observações de saída e as anotações de campo em uma seção compacta. Devoluções e saldos de retorno também são impressos.
+`romaneio.css` define a página nomeada `romaneio`, A5 retrato com margens de 8 mm. Oculta navegação e controles, imprime todos os produtos mesmo quando há filtros ativos na tela, repete o cabeçalho das tabelas e mantém assinaturas e rodapé juntos. O checklist físico usa as quatro colunas solicitadas: produto, prevista (com unidade), entregue e status/check; o detalhamento financeiro por item permanece na tela. A linha do tempo interativa fica na tela; o papel inclui as observações de saída e as anotações de campo em uma seção compacta. Devoluções e saldos de retorno também são impressos.
 
-O relatório financeiro usa documento independente, A4 retrato, sem navegação e com CSS próprio. Os textos do cliente e das transações são inseridos como texto, sem interpolação de HTML. Comprovantes continuam sujeitos à autorização da loja.
+O relatório financeiro usa documento independente, A5 retrato, sem navegação e com CSS próprio. Os textos do cliente e das transações são inseridos como texto, sem interpolação de HTML. Comprovantes continuam sujeitos à autorização da loja.
 
 ## Validação
 
 - Build TypeScript/Vite e lint; permanece o aviso preexistente de Fast Refresh no AuthContext.
 - `node --test frontend/tests/financeiro.test.mjs frontend/tests/documents.test.mjs`: nove testes de cálculos, abertura, filtros, ordenação por instante, devolução mista, estados operacionais e CSV.
-- `frontend/tests/documents.browser.js`: função para Playwright CLI com respostas simuladas. Confere saída, entrega parcial, devolução, filtros, saldo anterior, exportação CSV, cards de 375 px e PDFs A4, incluindo documento com 36 produtos.
+- `frontend/tests/documents.browser.js`: função para Playwright CLI com respostas simuladas. Confere saída, entrega parcial, devolução, filtros, saldo anterior, exportação CSV, cards de 375 px e PDFs A5, incluindo documento com 36 produtos.
 - `supabase/tests/romaneio_operacional.sql`: teste transacional real com usuários e produtos temporários; exercita quantidades, estoque, dívida, estorno, repetição, perfis, isolamento de lojas e proteção contra escrita direta. Todos os registros de teste são revertidos.
 
 Após os testes remotos, as contagens e hashes dos registros originais de venda, produto, pagamento, devolução e conta_cliente permaneceram idênticos. Não restaram eventos operacionais nem usuários/lojas de teste. Os avisos anteriores de segurança do projeto permaneceram sem novos achados para as funções ou tabelas deste módulo.
 
-Os PDFs de QA foram renderizados em PNG com Poppler e revisados visualmente. O romaneio curto e o extrato têm uma página; o romaneio com 36 produtos tem três páginas, conserva o último produto e termina com assinaturas e rodapé juntos. As páginas medem aproximadamente 210 × 297 mm, sem navegação ou controles. Artefatos de teste ficam em `output/playwright/` e não devem ser commitados.
+Os PDFs de QA foram renderizados em PNG com Poppler e revisados visualmente. A paginação A5 é verificada nos documentos curto e longo, conservando todos os produtos e mantendo assinaturas e rodapé juntos. As páginas medem aproximadamente 148 × 210 mm, sem navegação ou controles. Artefatos de teste ficam em `output/playwright/` e não devem ser commitados.

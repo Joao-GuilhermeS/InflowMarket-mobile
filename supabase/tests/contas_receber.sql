@@ -29,6 +29,47 @@ begin
     perform set_config('request.jwt.claims',jsonb_build_object('sub',auth_manager,'role','authenticated')::text,true);
     execute 'set local role authenticated';
 
+    -- Exact business example, isolated so the original FIFO regression runs unchanged.
+    begin
+      execute 'reset role';
+      update public.venda set valor_total=1000,saldo=1000 where id in (order_a,order_b);
+      insert into public.venda(id,tenant_id,cliente_id,vendedor_id,numero,data_venda,tipo_venda,prazo_dias,data_vencimento,valor_total,valor_pago,saldo,status)
+        values(key_a,tenant_a,client_a,manager_id,3,now()-interval '1 day','PRAZO',30,current_date+29,1000,0,1000,'EM_ABERTO');
+      update public.conta_cliente set saldo_devedor=3000 where cliente_id=client_a;
+      execute 'set local role authenticated';
+      payment_a := public.registrar_pagamento_financeiro(client_a,key_a,500,'PIX',transaction_date,'Partial third order',key_a,null);
+      if (select saldo from public.venda where id=order_a) <> 1000 or
+         (select saldo from public.venda where id=order_b) <> 1000 or
+         (select saldo from public.venda where id=key_a) <> 500 or
+         (select valor_pago from public.venda where id=key_a) <> 500 or
+         (select saldo_devedor from public.conta_cliente where cliente_id=client_a) <> 2500 or
+         (select count(*) from public.pagamento_aplicacao where pagamento_id=payment_a) <> 1 or
+         not exists(select 1 from public.pagamento_aplicacao where pagamento_id=payment_a and venda_id=key_a and valor_aplicado=500) or
+         not exists(select 1 from public.historico where entidade_id=payment_a and valor_novo->>'venda_id'=key_a::text) then
+        raise exception 'FAIL: targeted partial changed unrelated debts or lost history';
+      end if;
+      repeated_id := public.registrar_pagamento_financeiro(client_a,key_a,500,'PIX',transaction_date,'Partial third order',key_a,null);
+      if repeated_id <> payment_a then raise exception 'FAIL: targeted retry duplicated'; end if;
+      rejected := false;
+      begin
+        perform public.registrar_pagamento_financeiro(client_a,order_b,500,'PIX',transaction_date,'Partial third order',key_a,null);
+      exception when raise_exception then rejected := sqlerrm like 'Esta tentativa%'; end;
+      if not rejected then raise exception 'FAIL: retry changed destination'; end if;
+      rejected := false;
+      begin
+        perform public.registrar_pagamento_financeiro(client_a,key_a,501,'PIX',transaction_date,'',gen_random_uuid(),null);
+      exception when raise_exception then rejected := sqlerrm like 'O pagamento excede%'; end;
+      if not rejected then raise exception 'FAIL: targeted overpayment accepted'; end if;
+      perform public.registrar_pagamento_financeiro(client_a,null,2500,'PIX',transaction_date,'Full remaining balance',gen_random_uuid(),null);
+      if exists(select 1 from public.venda where cliente_id=client_a and (saldo<>0 or status<>'PAGA')) or
+         (select saldo_devedor from public.conta_cliente where cliente_id=client_a) <> 0 or
+         (select count(distinct data) from public.pagamento where cliente_id=client_a) <> 1 then
+        raise exception 'FAIL: general settlement did not clear all orders on transaction date';
+      end if;
+      raise exception using errcode='ZX002',message='Targeted scenario passed';
+    exception when sqlstate 'ZX002' then null;
+    end;
+
     payment_a := public.registrar_pagamento_financeiro(client_a,null,120,'PIX',transaction_date,'Validation partial',key_a,null);
     if (select saldo from public.venda where id=order_a) <> 0 or
        (select status from public.venda where id=order_a) <> 'PAGA' or
@@ -48,11 +89,6 @@ begin
       perform public.registrar_pagamento_financeiro(client_a,null,119,'PIX',transaction_date,'Validation partial',key_a,null);
     exception when raise_exception then rejected := sqlerrm like 'Esta tentativa%'; end;
     if not rejected then raise exception 'FAIL: altered idempotent request accepted'; end if;
-    rejected := false;
-    begin
-      perform public.registrar_pagamento_financeiro(client_a,order_b,10,'PIX',transaction_date,'',gen_random_uuid(),null);
-    exception when raise_exception then rejected := sqlerrm like 'Para este pedido%'; end;
-    if not rejected then raise exception 'FAIL: partial targeted order accepted'; end if;
     rejected := false;
     begin
       perform public.registrar_pagamento_financeiro(client_a,null,181,'PIX',transaction_date,'',gen_random_uuid(),null);

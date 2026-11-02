@@ -62,6 +62,6 @@ export function ClientDetail({ cliente, dados, podeReceber, onPagamento, onCompr
   </>
 }
 function PedidoAcoes({ venda, podeReceber, onPagamento, onRecibo }: { venda: VendaFinanceira; podeReceber: boolean; onPagamento: (venda: VendaFinanceira) => void; onRecibo: (venda: VendaFinanceira) => void }) {
-  return <div className="fin-order-actions">{venda.status === 'PAGA' && <button className="fin-text-button" onClick={() => onRecibo(venda)}>Reimprimir recibo</button>}{venda.saldo > 0 && podeReceber && <button className="fin-text-button" onClick={() => onPagamento(venda)}>Quitar pedido</button>}<Link to={`/vendas/${venda.id}/romaneio`} target="_blank" rel="noopener noreferrer">{venda.saldo > 0 ? 'Detalhes' : 'Reimprimir romaneio'}</Link></div>
+  return <div className="fin-order-actions">{venda.status === 'PAGA' && <button className="fin-text-button" onClick={() => onRecibo(venda)}>Reimprimir recibo</button>}{venda.saldo > 0 && podeReceber && <button className="fin-text-button" onClick={() => onPagamento(venda)}>Receber pagamento</button>}<Link to={`/vendas/${venda.id}/romaneio`} target="_blank" rel="noopener noreferrer">{venda.saldo > 0 ? 'Detalhes' : 'Reimprimir romaneio'}</Link></div>
 }
 

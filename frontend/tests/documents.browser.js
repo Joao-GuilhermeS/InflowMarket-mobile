@@ -63,7 +63,7 @@ export default async (page) => {
   await page.getByLabel('Buscar produto no romaneio').fill('camisa')
   await page.emulateMedia({media:'print'})
   if(await page.locator('.rom-filtered-row').isVisible()!==true)throw Error('A impressão perdeu produtos ocultos pelo filtro')
-  await page.pdf({path:'output/playwright/romaneio-a4.pdf',format:'A4',preferCSSPageSize:true,printBackground:true})
+  await page.pdf({path:'output/playwright/romaneio-a5.pdf',format:'A5',preferCSSPageSize:true,printBackground:true})
   await page.emulateMedia({media:'screen'})
   await page.getByLabel('Buscar produto no romaneio').fill('')
   await page.setViewportSize({width:375,height:812})
@@ -91,13 +91,13 @@ export default async (page) => {
   await page.getByRole('button',{name:'Exportar PDF',exact:true}).click()
   const popup=await popupPromise
   await popup.waitForLoadState('domcontentloaded')
-  await popup.pdf({path:'output/playwright/extrato-a4.pdf',format:'A4',preferCSSPageSize:true,printBackground:true})
+  await popup.pdf({path:'output/playwright/extrato-a5.pdf',format:'A5',preferCSSPageSize:true,printBackground:true})
   await popup.close()
   await page.setViewportSize({width:375,height:812})
   await page.locator('.statement-mobile details').first().locator('summary').click()
   await page.screenshot({path:'output/playwright/extrato-mobile.png',fullPage:true,animations:'disabled'})
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Overflow mobile do extrato')
-  // A long document must retain every row across A4 page boundaries.
+  // A long document must retain every row across A5 page boundaries.
   items=Array.from({length:36},(_,i)=>({id:'long'+i,venda_id:'v1',produto_id:'lp'+i,quantidade:1,preco_unitario:10,valor_total:10}))
   products=items.map((i,n)=>({id:i.produto_id,nome:`Produto de conferência ${n+1} • descrição detalhada para expedição`,unidade:'un'}))
   sale.valor_total=360
@@ -105,8 +105,8 @@ export default async (page) => {
   await page.getByRole('heading',{name:'Checklist de produtos'}).waitFor()
   await page.locator('.rom-code img').waitFor()
   await page.emulateMedia({media:'print'})
-  await page.pdf({path:'output/playwright/romaneio-a4-longo.pdf',format:'A4',preferCSSPageSize:true,printBackground:true})
+  await page.pdf({path:'output/playwright/romaneio-a5-longo.pdf',format:'A5',preferCSSPageSize:true,printBackground:true})
   await page.emulateMedia({media:'screen'})
   if(errors.length)throw Error(errors.join('\n'))
-  return {result:'PASS: saída, entrega parcial, devolução, filtros, saldos, CSV, mobile e PDFs A4',errors}
+  return {result:'PASS: saída, entrega parcial, devolução, filtros, saldos, CSV, mobile e PDFs A5',errors}
 }

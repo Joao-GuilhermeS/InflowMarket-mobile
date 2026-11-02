@@ -87,7 +87,7 @@ function FinanceiroLoja() {
       </>}
       </section>
     </>}
-    {pagamento && <PaymentDialog clienteId={pagamento.clienteId} nome={pagamento.nome} vendaId={pagamento.venda?.id ?? null} saldo={pagamento.saldo} onClose={() => setPagamento(null)} onSaved={() => { setPagamento(null); setAviso('Pagamento registrado. Saldos e histórico atualizados.'); atualizar() }} />}
+    {pagamento && <PaymentDialog clienteId={pagamento.clienteId} nome={pagamento.nome} vendaId={pagamento.venda?.id ?? null} vendas={dados.vendas} onClose={() => setPagamento(null)} onSaved={() => { setPagamento(null); setAviso('Pagamento registrado. Saldos e histórico atualizados.'); atualizar() }} />}
   </div>
 }
 
