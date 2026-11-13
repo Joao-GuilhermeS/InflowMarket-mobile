@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Package, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { podeGerenciarAdministracao } from '../auth/permissions'
 import {
   atualizarProduto,
   criarProduto,
@@ -26,6 +27,7 @@ function normalizarBusca(valor: string): string {
 
 function Produtos() {
   const { usuario } = useAuth()
+  const podeEditar = podeGerenciarAdministracao(usuario?.perfil ?? null)
   const [produtos, setProdutos] = useState<Produto[]>([])
   const [carregando, setCarregando] = useState(true)
   const [salvando, setSalvando] = useState(false)
@@ -86,12 +88,14 @@ function Produtos() {
   ).length
 
   function abrirNovoProduto() {
+    if (!podeEditar) return
     setErro('')
     setProdutoEditando(null)
     setDialogoAberto(true)
   }
 
   function abrirEdicao(produto: Produto) {
+    if (!podeEditar) return
     setErro('')
     setProdutoEditando(produto)
     setDialogoAberto(true)
@@ -183,14 +187,14 @@ function Produtos() {
             )}
           </p>
         </div>
-        <button
+        {podeEditar && <button
           className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={abrirNovoProduto}
           type="button"
         >
           <Plus aria-hidden="true" className="size-4" />
           Novo produto
-        </button>
+        </button>}
       </header>
 
       {mensagemErro && (
@@ -281,7 +285,7 @@ function Produtos() {
                   : 'Ajuste a busca ou os filtros aplicados.'}
               </p>
             </div>
-            {produtos.length === 0 && (
+            {produtos.length === 0 && podeEditar && (
               <button
                 className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent"
                 onClick={abrirNovoProduto}
@@ -341,7 +345,7 @@ function Produtos() {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex justify-end gap-1">
+                      {podeEditar && <div className="flex justify-end gap-1">
                         <button
                           aria-label={`Editar ${produto.nome}`}
                           className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -360,7 +364,7 @@ function Produtos() {
                         >
                           <Trash2 aria-hidden="true" className="size-4" />
                         </button>
-                      </div>
+                      </div>}
                     </td>
                   </tr>
                 ))}

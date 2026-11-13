@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Layout from './components/Layout'
+import { podeAcessarRota } from './auth/permissions'
 
 const LoginPage = lazy(() => import('./pages/Login'))
 const RedefinirSenha = lazy(() => import('./pages/RedefinirSenha'))
@@ -13,10 +14,11 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const PDV = lazy(() => import('./pages/PDV'))
 const Vendas = lazy(() => import('./pages/Vendas'))
 const Financeiro = lazy(() => import('./pages/Financeiro'))
+const Usuarios = lazy(() => import('./pages/Usuarios'))
 const RomaneioView = lazy(() => import('./pages/RomaneioView'))
 
 function App() {
-  const { user, carregando } = useAuth()
+  const { user, usuario, carregando, sair } = useAuth()
 
   if (carregando) {
     return (
@@ -26,6 +28,8 @@ function App() {
       </div>
     )
   }
+
+  if (user && !usuario) return <main className="startup-error"><h1>Acesso indisponível</h1><p>Sua conta está inativa ou não está vinculada a uma loja. Fale com o gerente.</p><button onClick={() => void sair()}>Sair da conta</button></main>
 
   return (
     <Suspense
@@ -42,11 +46,12 @@ function App() {
           path="/login"
           element={user ? <Navigate to="/" replace /> : <LoginPage />}
         />
-        <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
+        <Route element={user ? <RotaAutorizada /> : <Navigate to="/login" replace />}>
           <Route index element={<Dashboard />} />
           <Route path="pdv" element={<PDV />} />
           <Route path="vendas" element={<Vendas />} />
           <Route path="financeiro" element={<Financeiro />} />
+          <Route path="usuarios" element={<Usuarios />} />
           <Route path="vendas/:id/romaneio" element={<RomaneioView />} />
           <Route path="clientes" element={<Clientes />} />
           <Route path="entradas" element={<Entradas />} />
@@ -60,6 +65,14 @@ function App() {
       </Routes>
     </Suspense>
   )
+}
+
+function RotaAutorizada() {
+  const { usuario } = useAuth()
+  const { pathname } = useLocation()
+  if (pathname === '/' && usuario?.perfil === 'VENDEDOR') return <Navigate to="/pdv" replace />
+  if (!podeAcessarRota(usuario?.perfil ?? null, pathname)) return <main className="startup-error"><h1>Acesso restrito</h1><p>Seu perfil não permite acessar esta página.</p><a href="/pdv">Voltar para Nova venda</a></main>
+  return <Layout />
 }
 
 export default App

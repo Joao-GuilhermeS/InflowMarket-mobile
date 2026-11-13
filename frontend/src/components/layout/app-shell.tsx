@@ -15,7 +15,8 @@ import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { AppHeader } from './app-header'
 import { AppSidebar } from './app-sidebar'
-import { operationalNavigation } from './navigation'
+import { operationalNavigation, systemNavigation } from './navigation'
+import { podeAcessarRota } from '../../auth/permissions'
 
 interface AppShellProps {
   children: ReactNode
@@ -120,14 +121,14 @@ export function AppShell({
         </button>
         {moreOpen && (
           <div className="bottom-nav-more">
-            <BottomMoreLink icon={Wallet} label="Contas a receber" onClick={() => setMoreOpen(false)} to="/financeiro" />
-            <BottomMoreLink
+            {podeAcessarRota(userProfile, '/financeiro') && <BottomMoreLink icon={Wallet} label="Contas a receber" onClick={() => setMoreOpen(false)} to="/financeiro" />}
+            {podeAcessarRota(userProfile, '/') && <BottomMoreLink
               icon={Home}
               label="Visão geral"
               onClick={() => setMoreOpen(false)}
               to="/"
-            />
-            {operationalNavigation.map((item) => (
+            />}
+            {[...operationalNavigation, ...systemNavigation].filter(item => podeAcessarRota(userProfile, item.to)).map((item) => (
               <BottomMoreLink
                 key={item.to}
                 icon={item.icon}

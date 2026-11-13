@@ -176,13 +176,13 @@ function PDV() {
     : false
 
   const clientesFiltrados = useMemo(() => {
-    const consulta = normalizarTexto(buscaCliente.trim())
-    if (!consulta) return clientes.slice(0, 8)
+    // A selected name is a display value, not a new search query.
+    const consulta = clienteId ? '' : normalizarTexto(buscaCliente.trim())
+    if (!consulta) return clientes
 
     return clientes
       .filter((cliente) => normalizarTexto(cliente.nome).includes(consulta))
-      .slice(0, 8)
-  }, [buscaCliente, clientes])
+  }, [buscaCliente, clienteId, clientes])
 
   const produtosFiltrados = useMemo(() => {
     const consulta = normalizarTexto(buscaProduto.trim())
@@ -478,28 +478,28 @@ function PDV() {
             <div className="sale-details-grid">
               <div className="field-group customer-field">
                 <label htmlFor="cliente-busca">Cliente</label>
-                <div className="autocomplete-wrap">
+                <div className="autocomplete-wrap" onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setClienteAberto(false)
+                }}>
                   <div className="input-with-icon">
                     <UserRound size={17} />
                     <input
                       autoComplete="off"
                       id="cliente-busca"
-                      onBlur={() =>
-                        window.setTimeout(() => setClienteAberto(false), 150)
-                      }
                       onChange={(event) => {
                         setBuscaCliente(event.currentTarget.value)
                         setClienteId('')
                         setClienteAberto(true)
                       }}
-                      onFocus={() => setClienteAberto(true)}
+                      onFocus={event => { setClienteAberto(true); if (clienteId) event.currentTarget.select() }}
+                      onClick={() => setClienteAberto(true)}
                       placeholder="Buscar cliente..."
                       value={buscaCliente}
                     />
-                    <ChevronDown size={16} />
+                    <button type="button" className="customer-picker-toggle" aria-label="Selecionar cliente" aria-expanded={clienteAberto} aria-controls="clientes-disponiveis" onMouseDown={event => event.preventDefault()} onClick={() => setClienteAberto(aberto => !aberto)}><ChevronDown size={16} /></button>
                   </div>
                   {clienteAberto && clientesFiltrados.length > 0 && (
-                    <div className="autocomplete-list">
+                    <div className="autocomplete-list" id="clientes-disponiveis" role="group" aria-label="Clientes disponíveis">
                       {clientesFiltrados.map((cliente) => (
                         <button
                           key={cliente.id}
@@ -515,6 +515,7 @@ function PDV() {
                       ))}
                     </div>
                   )}
+                  {clienteAberto && clientesFiltrados.length === 0 && <div className="autocomplete-list" id="clientes-disponiveis" role="status"><p className="customer-picker-empty">Nenhum cliente encontrado.</p></div>}
                 </div>
                 {ehBalcao && (
                   <span className="field-hint field-hint--accent">

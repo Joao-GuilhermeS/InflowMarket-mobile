@@ -754,6 +754,11 @@ kbd {
   border: 0;
 }
 
+.customer-picker-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted-foreground);cursor:pointer}
+.customer-picker-toggle:focus-visible{outline:2px solid var(--ring);outline-offset:1px;border-radius:6px}
+.customer-field .autocomplete-list{max-height:min(280px,40dvh);overflow-y:auto;overscroll-behavior:contain}
+.customer-picker-empty{padding:14px;margin:0;color:var(--muted-foreground)}
+
 .autocomplete-list,
 .product-results {
   position: absolute;

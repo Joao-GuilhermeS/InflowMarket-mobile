@@ -8,8 +8,10 @@ import { NavLink } from 'react-router-dom'
 import {
   operationalNavigation,
   primaryNavigation,
+  systemNavigation,
 } from './navigation'
 import type { NavigationItem } from './navigation'
+import { podeAcessarRota } from '../../auth/permissions'
 
 interface AppSidebarProps {
   collapsed: boolean
@@ -58,15 +60,16 @@ export function AppSidebar({
       </NavLink>
 
       <NavigationGroup
-        items={primaryNavigation}
+        items={primaryNavigation.filter(item => podeAcessarRota(userProfile, item.to))}
         label="Principal"
         onNavigate={onNavigate}
       />
-      <NavigationGroup
+      {podeAcessarRota(userProfile, '/entradas') && <NavigationGroup
         items={operationalNavigation}
         label="Operação"
         onNavigate={onNavigate}
-      />
+      />}
+      {podeAcessarRota(userProfile, '/usuarios') && <NavigationGroup items={systemNavigation} label="Sistema" onNavigate={onNavigate} />}
 
       <div className="sidebar-bottom">
         <div className="user-card">

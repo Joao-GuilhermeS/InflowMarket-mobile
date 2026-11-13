@@ -1,11 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
+import { supabaseConfig } from './supabase-config'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_KEY
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Variáveis do Supabase não configuradas.')
-}
+const { url: supabaseUrl, key: supabaseKey } = supabaseConfig(import.meta.env)
 
 const sessionPreferenceKey = 'inflowmarket-keep-connected'
 let keepSession = sessionStorage.getItem(sessionPreferenceKey) !== 'false'

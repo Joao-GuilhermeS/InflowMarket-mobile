@@ -144,7 +144,7 @@ begin
       perform public.registrar_pagamento_financeiro(client_a,null,1,'PIX',transaction_date,'',gen_random_uuid(),null);
     exception when raise_exception then rejected := sqlerrm like 'Apenas gerentes%'; end;
     if not rejected then raise exception 'FAIL: seller can write payments'; end if;
-    if (select count(*) from public.pagamento where cliente_id=client_a) <> 2 then raise exception 'FAIL: seller cannot read payments'; end if;
+    if exists(select 1 from public.pagamento where cliente_id=client_a) then raise exception 'FAIL: seller can read administrative payments'; end if;
 
     execute 'reset role';
     if (select saldo from public.venda where id=order_foreign) <> 50 then raise exception 'FAIL: foreign order changed'; end if;

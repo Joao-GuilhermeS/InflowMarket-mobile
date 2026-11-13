@@ -8,7 +8,7 @@ export default async (page) => {
     pagamento_aplicacao:[{id:'a1',pagamento_id:'p1',venda_id:'v1',valor_aplicado:40}],
     devolucao:[],item_venda:[{id:'i1',venda_id:'v1',produto_id:'prod1',quantidade:2}],produto:[{id:'prod1',nome:'Camisa linho'}],tenant:{nome:'Loja de demonstração'}
   };
-  await page.route('**/src/context/AuthContext.tsx', route => route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}));
+  await page.route('**/src/context/AuthContext.tsx*', route => route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}));
   await page.route('**/rest/v1/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').at(-1);
     if(path === 'registrar_pagamento_financeiro') {

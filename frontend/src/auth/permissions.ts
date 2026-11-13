@@ -1,5 +1,11 @@
 export type Perfil = 'DESENVOLVEDOR' | 'GERENTE' | 'VENDEDOR'
 
+export function podeAcessarRota(perfil: string | null, pathname: string): boolean {
+  if (perfil === 'GERENTE' || perfil === 'DESENVOLVEDOR') return true
+  if (perfil !== 'VENDEDOR') return false
+  return ['/pdv', '/vendas', '/clientes', '/produtos'].includes(pathname) || /^\/vendas\/[^/]+\/romaneio\/?$/.test(pathname)
+}
+
 export function isDesenvolvedor(perfil: Perfil | null): boolean {
   return perfil === 'DESENVOLVEDOR'
 }

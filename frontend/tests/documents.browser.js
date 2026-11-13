@@ -11,7 +11,7 @@ export default async (page) => {
   let products=[{id:'prod1',nome:'Camisa linho natural',unidade:'un'},{id:'prod2',nome:'Ecobag algodão',unidade:'un'}]
   const records=[],returns=[],returnItems=[]
   const payments=[{id:'p1',cliente_id:'c1',valor:40,data:'2026-10-03T12:00:00-03:00',forma_pagamento:'PIX',status:'REGISTRADO',observacao:null}]
-  await page.route('**/src/context/AuthContext.tsx',route=>route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}))
+  await page.route('**/src/context/AuthContext.tsx*',route=>route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}))
   await page.route('**/rest/v1/**',async route=>{
     const url=new URL(route.request().url()),table=url.pathname.split('/').at(-1)
     let data=[]

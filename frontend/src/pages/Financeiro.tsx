@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Search, Wallet, ArrowUpRight, RefreshCw } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { podeGerenciarAdministracao } from '../auth/permissions'
@@ -20,6 +20,7 @@ function FinanceiroLoja() {
   const { usuario } = useAuth()
   const tenantId = usuario?.tenant_id
   const [params] = useSearchParams()
+  const navigate = useNavigate()
   const clienteId = params.get('cliente')
   const [dados, setDados] = useState<DadosFinanceiros | null>(null)
   const [erro, setErro] = useState('')
@@ -81,8 +82,12 @@ function FinanceiroLoja() {
       <section className="fin-panel"><div className="fin-filters"><label className="fin-search">Buscar cliente ou pedido<div><Search size={18} /><input type="search" value={busca} placeholder="Nome, CPF/CNPJ, telefone ou pedido" onChange={e => { setBusca(e.target.value); setPagina(1) }} /></div></label><label>Visualização<select aria-label="Visualização" value={visao} onChange={e => { setVisao(e.target.value); setPagina(1) }}><option value="abertos">Clientes em aberto</option><option value="todos">Todos os clientes</option><option value="historico">Histórico geral de pagamentos</option></select></label><label>Status do prazo<select aria-label="Status do prazo" value={status} onChange={e => { setStatus(e.target.value); setPagina(1) }}><option value="todos">Todos os prazos</option><option value="dia">Em dia</option><option value="hoje">Vencendo hoje</option><option value="atraso">Vencidos</option><option value="quitado">Sem pendências</option></select></label></div>
       {visao === 'historico' ? <><div className="fin-filters"><label>Data inicial<input type="date" value={inicio} max={fim || undefined} onChange={e => setInicio(e.target.value)} /></label><label>Data final<input type="date" min={inicio || undefined} value={fim} onChange={e => setFim(e.target.value)} /></label></div>{!periodoValido && <p className="fin-error" role="alert">Revise o intervalo de datas.</p>}<TransactionList eventos={historico} onComprovante={comprovante} /></> : <>
         <div className="fin-panel-title"><h2>Carteira de clientes</h2><span>{clientes.length} cliente{clientes.length === 1 ? '' : 's'}</span></div>
-        {!clientes.length ? <Vazio /> : <><div className="fin-table-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Última compra</th><th>Status do prazo</th><th>Saldo devedor</th><th>Histórico pago</th><th>Ações</th></tr></thead><tbody>{clientesPagina.map(c => <tr key={c.id}><td><Link className="fin-client-link" to={`?cliente=${c.id}`}>{c.nome}</Link><small>{c.cpf_cnpj || 'Sem documento'}</small></td><td>{c.telefone || '—'}</td><td>{dataCurta(c.ultima)}</td><td><StatusPrazo vendas={c.pedidos} /></td><td><strong>{moeda(c.saldo)}</strong></td><td>{moeda(c.pago)}</td><td><Link className="fin-client-link" to={`?cliente=${c.id}`} aria-label={`Ver extrato de ${c.nome}`}>Ver extrato <ArrowUpRight size={14} /></Link></td></tr>)}</tbody></table></div>
-        <div className="fin-mobile-cards">{clientesPagina.map(c => <details key={c.id}><summary><span>{c.nome}<small>{c.telefone || 'Sem telefone'}</small></span><strong>{moeda(c.saldo)}</strong></summary><div><StatusPrazo vendas={c.pedidos} /><p>Última compra: {dataCurta(c.ultima)}</p><p>Histórico pago: {moeda(c.pago)}</p><Link className="fin-client-link" to={`?cliente=${c.id}`}>Abrir ficha financeira <ArrowUpRight size={16} /></Link></div></details>)}</div></>}
+        {!clientes.length ? <Vazio /> : <><div className="fin-table-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Última compra</th><th>Status do prazo</th><th>Saldo devedor</th><th>Histórico pago</th><th>Ações</th></tr></thead><tbody>{clientesPagina.map(c => <tr key={c.id} className="fin-client-row" onClick={event => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          if ((event.target as Element).closest('a,button,input,select,textarea') || window.getSelection()?.toString()) return
+          navigate(`?cliente=${c.id}`)
+        }}><td><Link className="fin-client-link" to={`?cliente=${c.id}`}>{c.nome}</Link><small>{c.cpf_cnpj || 'Sem documento'}</small></td><td>{c.telefone || '—'}</td><td>{dataCurta(c.ultima)}</td><td><StatusPrazo vendas={c.pedidos} /></td><td><strong>{moeda(c.saldo)}</strong></td><td>{moeda(c.pago)}</td><td><Link className="fin-client-link" to={`?cliente=${c.id}`} aria-label={`Ver extrato de ${c.nome}`}>Ver extrato <ArrowUpRight size={14} /></Link></td></tr>)}</tbody></table></div>
+        <div className="fin-mobile-cards">{clientesPagina.map(c => <Link key={c.id} className="fin-client-card" to={`?cliente=${c.id}`} aria-label={`Ver extrato de ${c.nome}`}><span className="fin-client-card-heading"><span>{c.nome}<small>{c.telefone || 'Sem telefone'}</small></span><strong>{moeda(c.saldo)}</strong></span><StatusPrazo vendas={c.pedidos} /><span>Última compra: {dataCurta(c.ultima)}</span><span>Histórico pago: {moeda(c.pago)}</span><span className="fin-client-link">Ver extrato <ArrowUpRight size={16} /></span></Link>)}</div></>}
         <nav className="fin-pagination" aria-label="Paginação de clientes"><span>Página {paginaAtual} de {totalPaginas}</span><button disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)}>Anterior</button><button disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>Próxima</button></nav>
       </>}
       </section>

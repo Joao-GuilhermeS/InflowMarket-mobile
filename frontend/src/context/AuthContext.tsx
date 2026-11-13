@@ -37,64 +37,52 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [usuario, setUsuario] = useState<Usuario | null>(null)
   const [carregando, setCarregando] = useState(true)
 
-  async function buscarUsuario(authUserId: string) {
-    const { data, error } = await supabase
-      .from('usuario')
-      .select('id, auth_user_id, tenant_id, nome, email, perfil')
-      .eq('auth_user_id', authUserId)
-      .single()
-
-    if (error) {
-      console.error('Erro ao buscar usuário:', error.message)
-      setUsuario(null)
-      return
-    }
-
-    setUsuario(data)
-  }
-
   useEffect(() => {
     let ativo = true
-
-    async function carregarSessao() {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession()
-
-      if (!ativo) return
-
-      setSession(session)
-      setUser(session?.user ?? null)
-
-      if (session?.user) {
-        await buscarUsuario(session.user.id)
+    let geracao = 0
+    let recebeuEvento = false
+    let sessaoAtual: Session | null = null
+    const timers = new Set<number>()
+    async function aplicarSessao(nova: Session | null, carregar = true) {
+      const requisicao = ++geracao
+      sessaoAtual = nova
+      setSession(nova)
+      setUser(nova?.user ?? null)
+      if (!nova?.user) { setUsuario(null); setCarregando(false); return }
+      if (carregar) setCarregando(true)
+      try {
+        const { data, error } = await supabase.from('usuario')
+          .select('id, auth_user_id, tenant_id, nome, email, perfil, ativo')
+          .eq('auth_user_id', nova.user.id).single()
+        if (!ativo || requisicao !== geracao) return
+        if (error) console.error('Erro ao buscar usuário:', error.message)
+        setUsuario(!error && data?.ativo ? data : null)
+      } catch {
+        if (ativo && requisicao === geracao) setUsuario(null)
+      } finally {
+        if (ativo && requisicao === geracao) setCarregando(false)
       }
-
-      setCarregando(false)
     }
-
-    carregarSessao()
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      if (!ativo) return
-
-      setSession(session)
-      setUser(session?.user ?? null)
-
-      if (session?.user) {
-        await buscarUsuario(session.user.id)
-      } else {
-        setUsuario(null)
-      }
-
-      setCarregando(false)
+    void supabase.auth.getSession().then(({ data: { session } }) => {
+      if (ativo && !recebeuEvento) void aplicarSessao(session)
+    }).catch(() => { if (ativo && !recebeuEvento) setCarregando(false) })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      recebeuEvento = true
+      // Do not await Supabase requests inside its Auth callback/lock.
+      const timer = window.setTimeout(() => {
+        timers.delete(timer)
+        if (ativo) void aplicarSessao(session)
+      }, 0)
+      timers.add(timer)
     })
-
+    const atualizarPerfil = () => { if (sessaoAtual) void aplicarSessao(sessaoAtual, false) }
+    window.addEventListener('focus', atualizarPerfil)
+    const interval = window.setInterval(atualizarPerfil, 60000)
     return () => {
-      ativo = false
-      subscription.unsubscribe()
+      ativo = false; geracao++; subscription.unsubscribe()
+      window.removeEventListener('focus', atualizarPerfil)
+      window.clearInterval(interval)
+      timers.forEach(timer => window.clearTimeout(timer))
     }
   }, [])
 

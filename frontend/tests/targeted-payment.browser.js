@@ -12,7 +12,7 @@ export default async (page) => {
   const calls=[];
   data.venda=[1,10,20].map((day,i)=>({id:'v'+(i+1),cliente_id:'c1',numero:101+i,data_venda:`2026-10-${String(day).padStart(2,'0')}T12:00:00-03:00`,data_vencimento:'2026-11-30',valor_total:1000,valor_pago:0,saldo:1000,status:'EM_ABERTO',tipo_venda:'PRAZO',forma_pagamento:null}));
   data.pagamento=[];data.pagamento_aplicacao=[];
-  await page.route('**/src/context/AuthContext.tsx', route => route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}));
+  await page.route('**/src/context/AuthContext.tsx*', route => route.fulfill({contentType:'application/javascript',body:`export const useAuth=()=>({user:{id:'u1'},usuario:{id:'u1',tenant_id:'t1',nome:'Gerente de teste',perfil:'GERENTE'},carregando:false,sair:async()=>{}});export const AuthProvider=({children})=>children;`}));
   await page.route('**/rest/v1/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').at(-1);
     if(path === 'registrar_pagamento_financeiro') {

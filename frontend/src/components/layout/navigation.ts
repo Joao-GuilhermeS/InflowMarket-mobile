@@ -7,6 +7,7 @@ import {
   Truck,
   Users,
   Wallet,
+  ShieldCheck,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -29,4 +30,8 @@ export const primaryNavigation: NavigationItem[] = [
 export const operationalNavigation: NavigationItem[] = [
   { label: 'Entradas', to: '/entradas', icon: PackageOpen },
   { label: 'Fornecedores', to: '/fornecedores', icon: Truck },
+]
+
+export const systemNavigation: NavigationItem[] = [
+  { label: 'Usuários & Permissões', to: '/usuarios', icon: ShieldCheck },
 ]

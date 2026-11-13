@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2, Users } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { podeGerenciarAdministracao } from '../auth/permissions'
 import {
   atualizarCliente,
   criarCliente,
@@ -49,6 +50,7 @@ function iniciais(nome: string): string {
 
 function Clientes() {
   const { usuario } = useAuth()
+  const podeEditar = podeGerenciarAdministracao(usuario?.perfil ?? null)
   const [clientes, setClientes] = useState<Cliente[]>([])
   const [carregando, setCarregando] = useState(true)
   const [salvando, setSalvando] = useState(false)
@@ -117,12 +119,14 @@ function Clientes() {
   )
 
   function abrirNovoCliente() {
+    if (!podeEditar) return
     setErro('')
     setClienteEditando(null)
     setDialogoAberto(true)
   }
 
   function abrirEdicao(cliente: Cliente) {
+    if (!podeEditar) return
     setErro('')
     setClienteEditando(cliente)
     setDialogoAberto(true)
@@ -211,14 +215,14 @@ function Clientes() {
               : 'clientes visíveis para sua conta.'}
           </p>
         </div>
-        <button
+        {podeEditar && <button
           className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={abrirNovoCliente}
           type="button"
         >
           <Plus aria-hidden="true" className="size-4" />
           Novo cliente
-        </button>
+        </button>}
       </header>
 
       {mensagemErro && (
@@ -306,7 +310,7 @@ function Clientes() {
                   : 'Ajuste a busca ou o tipo selecionado.'}
               </p>
             </div>
-            {clientes.length === 0 && (
+            {clientes.length === 0 && podeEditar && (
               <button
                 className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent"
                 onClick={abrirNovoCliente}
@@ -360,7 +364,8 @@ function Clientes() {
                         <div className="flex justify-end gap-1">
                           <AcoesCliente
                             cliente={cliente}
-                            onEditar={abrirEdicao}
+                            podeEditar={podeEditar}
+                        onEditar={abrirEdicao}
                             onExcluir={removerCliente}
                           />
                         </div>
@@ -387,6 +392,7 @@ function Clientes() {
                     <div className="flex shrink-0 gap-1">
                       <AcoesCliente
                         cliente={cliente}
+                        podeEditar={podeEditar}
                         onEditar={abrirEdicao}
                         onExcluir={removerCliente}
                       />
@@ -501,11 +507,14 @@ function AcoesCliente({
   cliente,
   onEditar,
   onExcluir,
+  podeEditar,
 }: {
   cliente: Cliente
+  podeEditar: boolean
   onEditar: (cliente: Cliente) => void
   onExcluir: (cliente: Cliente) => void
 }) {
+  if (!podeEditar) return null
   return (
     <>
       <button
