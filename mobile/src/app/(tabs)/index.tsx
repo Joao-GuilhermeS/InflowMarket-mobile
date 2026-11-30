@@ -1,7 +1,6 @@
 import { View, StyleSheet } from 'react-native';
 
 import { InfoCard, Notice, Screen, SectionTitle } from '@/components/screen';
-import { Colors } from '@/constants/theme';
 
 export default function DashboardScreen() {
   return (

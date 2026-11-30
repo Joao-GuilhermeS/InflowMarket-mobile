@@ -12,10 +12,15 @@ Aplicativo acadêmico em React Native com Expo e Expo Router. Esta pasta contém
 
 ```powershell
 npm ci
+Copy-Item .env.example .env
 npx expo start
 ```
 
-Use `a` para abrir no emulador Android ou leia o QR Code com o Expo Go. Em dispositivo físico, configure a URL da API com o endereço IP local do computador.
+Preencha `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` com os mesmos valores públicos do projeto usados pela API. Não use chave `service_role` ou `secret` no aplicativo.
+
+O endereço `http://10.0.2.2:3000` do exemplo conecta ao servidor local a partir do emulador Android. Em dispositivo físico, use o IP local do computador na rede Wi-Fi. Inicie a API em outro terminal com `cd ../api; npm run dev`.
+
+Use `a` para abrir no emulador Android ou leia o QR Code com o Expo Go. O login usa Supabase Auth e mantém a sessão no dispositivo; o catálogo de produtos é lido e alterado pela API Express.
 
 ## Organização
 
@@ -24,4 +29,4 @@ Use `a` para abrir no emulador Android ou leia o QR Code com o Expo Go. Em dispo
 - `src/components/screen.tsx`: estrutura visual compartilhada das telas.
 - `src/constants/theme.ts`: paleta Ocean e espaçamentos.
 
-O template foi reduzido para deixar explícitos os conceitos usados na apresentação. As telas estão sendo ligadas progressivamente aos endpoints da API; esta etapa inicial estabelece a navegação e a identidade visual.
+O código mantém a autenticação e o acesso a produtos em módulos separados. Os outros módulos e endpoints serão conectados progressivamente, preservando as telas e regras do sistema original.

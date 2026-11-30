@@ -4,6 +4,12 @@
 
 Adaptar o InflowMarket para atender separadamente às duas etapas da disciplina, preservando suas telas e fluxos e simplificando a estrutura para apresentação. O repositório original fornece o código e seu histórico; as decisões e alterações desta adaptação serão registradas em novos commits a partir deste trabalho.
 
+## Critérios do PDF e decisões de adaptação
+
+**Exigências dos PDFs:** a Etapa 1 exige API Node.js/Express, ao menos duas entidades relacionadas, operações GET, POST, PUT ou PATCH e DELETE, JSON, status HTTP, validação, tratamento de erros e persistência; também pede proposta com público/funcionalidades/entidades, fluxo de navegação e protótipo com pelo menos três telas. A Etapa 2 exige app mobile navegável, consumo real da API (sem dados simulados como integração final), CRUD pela interface, dados persistentes após reiniciar o app, validação, carregamento, sucesso, lista vazia e erros, README e demonstração em emulador/dispositivo em até 15 minutos. Os PDFs não indicam fornecedor específico de banco de dados.
+
+**Decisões do projeto:** mantemos o PostgreSQL/Supabase já usado pelo InflowMarket para reaproveitar persistência e RLS; a Etapa 2 usa React Native com Expo, que atende à tecnologia mobile indicada no enunciado. Mantemos as telas e regras do SaaS, e registramos cada fatia em branch/commit próprios antes de integrar em `develop`.
+
 ## Organização do desenvolvimento
 
 ### Parte 0 — Base de trabalho
@@ -45,11 +51,11 @@ Entregas planejadas:
 - [ ] Criar protótipo com pelo menos três telas e relacionar as ações aos endpoints.
 - [ ] Completar identificação acadêmica e dados da equipe.
 
-A implementação está em [api/](../api/) e sua documentação em [api/README.md](../api/README.md). A interface mobile e o protótipo ainda não foram produzidos.
+A implementação está em [api/](../api/) e sua documentação em [api/README.md](../api/README.md). O app já oferece telas navegáveis, mas o protótipo público da Etapa 1 ainda precisa ser publicado e relacionado aos endpoints.
 
 ### Parte 2 — Etapa 2: aplicativo mobile
 
-- Criar o aplicativo mobile em React Native com Expo, conforme a Etapa 2.
+- [x] Criar o aplicativo mobile em React Native com Expo, conforme a Etapa 2.
 - Reimplementar as telas e fluxos do InflowMarket em componentes mobile, mantendo a identidade visual Ocean e as regras de negócio do SaaS.
 - Organizar o cliente em telas, componentes e serviços HTTP, com navegação mobile e alvos de toque adequados.
 - Consumir a API REST em todas as telas que leem ou alteram dados.
@@ -57,7 +63,13 @@ A implementação está em [api/](../api/) e sua documentação em [api/README.m
 - Contemplar carregamento, sucesso, lista vazia, validação e erros de conexão/API.
 - Demonstrar que os dados persistem após fechar e abrir o aplicativo.
 
-**Progresso inicial:** o pacote Expo/React Native em `mobile/` contém navegação para os módulos originais, identidade Ocean e telas de base. O frontend web original permanece como referência visual e funcional. A API ainda precisa cobrir os demais serviços para que todas as telas mobile usem HTTP.
+**Progresso atual:** o app em `mobile/` contém navegação para os módulos originais, autenticação Supabase com sessão persistente e CRUD de produtos por HTTP. Tipos e lint passaram; ainda falta configurar `.env` para validar ponta a ponta, expandir a API e conectar os demais módulos. O frontend web original permanece como referência visual e funcional.
+
+- [x] Rotas móveis para visão geral, PDV, vendas, produtos, clientes, financeiro, entradas, fornecedores, usuários e romaneios.
+- [x] Login e encerramento da sessão com Supabase Auth, armazenamento local e renovação no retorno ao aplicativo.
+- [x] CRUD de produtos pela API Express, com atualização da lista, validação e estados de erro/vazio/carregamento.
+- [ ] Configurar `.env` da API e do aplicativo e demonstrar o fluxo com usuário real.
+- [ ] Expandir os endpoints e operações para os demais módulos do SaaS.
 
 ### Parte 3 — integração e demonstração
 
@@ -73,10 +85,10 @@ A implementação está em [api/](../api/) e sua documentação em [api/README.m
 
 ## Estado atual
 
-- Repositório clonado localmente; branch de trabalho mobile: `feature/react-native-app`.
+- Repositório clonado localmente; branch de trabalho desta fatia: `feature/mobile-auth-products`.
 - API acadêmica iniciada em `api/` e documentada no README do repositório.
-- O frontend React/Vite original permanece como referência; a estrutura do app React Native está em `mobile/`.
+- O frontend React/Vite original permanece como referência; o app React Native está em `mobile/`.
 - Remoto `origin`: `https://github.com/Joao-GuilhermeS/InflowMarket-mobile.git`.
 - Remoto `inflowmarket-original`: `https://github.com/Joao-GuilhermeS/InflowMarket.git`.
-- O remoto de entrega foi consultado e não apresentou branches existentes no momento da consulta.
-- Nenhuma alteração da adaptação foi enviada ao GitHub.
+- O remoto de entrega já possui `main`, `develop` e `feature/api-rest`; a tentativa de enviar os commits seguintes ficou sem resposta.
+- As alterações posteriores a `2f92511` permanecem somente locais até uma sincronização concluída com o GitHub.
