@@ -85,10 +85,10 @@ A implementação está em [api/](../api/) e sua documentação em [api/README.m
 
 ## Estado atual
 
-- Repositório clonado localmente; branch de trabalho desta fatia: `feature/mobile-auth-products`.
+- Repositório clonado e sincronizado; branch atual de integração: `develop`.
+- Branches de funcionalidade publicadas: `feature/api-rest`, `feature/react-native-app`, `feature/api-patch` e `feature/mobile-auth-products`.
 - API acadêmica iniciada em `api/` e documentada no README do repositório.
 - O frontend React/Vite original permanece como referência; o app React Native está em `mobile/`.
 - Remoto `origin`: `https://github.com/Joao-GuilhermeS/InflowMarket-mobile.git`.
 - Remoto `inflowmarket-original`: `https://github.com/Joao-GuilhermeS/InflowMarket.git`.
-- O remoto de entrega já possui `main`, `develop` e `feature/api-rest`; a tentativa de enviar os commits seguintes ficou sem resposta.
-- As alterações posteriores a `2f92511` permanecem somente locais até uma sincronização concluída com o GitHub.
+- Última sincronização confirmada: `develop` no commit `16a5444`; `main` permanece preservada como base estável.

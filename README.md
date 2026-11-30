@@ -34,6 +34,6 @@ Protótipo: [adicionar link acessível com pelo menos três telas]. A proposta d
 ### Organização Git
 
 Repositório de entrega: [Joao-GuilhermeS/InflowMarket-mobile](https://github.com/Joao-GuilhermeS/InflowMarket-mobile). `main`: versão estável/entregável. `develop`: integração do desenvolvimento. `feature/*`: funcionalidades específicas.
-**Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As alterações desta adaptação começam no commit `b14c7a1`; cada etapa será registrada em branch/commit próprios e integrada em `develop`.
+**Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As etapas estão registradas em branches e commits próprios: [API inicial](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/7d5dc70), [estrutura React Native](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/5bbbfb3), [PATCH na API](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/e657381) e [autenticação + CRUD de produtos](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/68d9d3e); todas foram integradas em `develop`.
 
 Consulte o [plano de adaptação](docs/ADAPTACAO-MOBILE-2026-2.md) e as instruções da [API](api/README.md).
