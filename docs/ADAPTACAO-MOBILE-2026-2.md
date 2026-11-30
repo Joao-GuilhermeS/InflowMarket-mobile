@@ -91,4 +91,4 @@ A implementação está em [api/](../api/) e sua documentação em [api/README.m
 - O frontend React/Vite original permanece como referência; o app React Native está em `mobile/`.
 - Remoto `origin`: `https://github.com/Joao-GuilhermeS/InflowMarket-mobile.git`.
 - Remoto `inflowmarket-original`: `https://github.com/Joao-GuilhermeS/InflowMarket.git`.
-- Última sincronização confirmada: `develop` no commit `16a5444`; `main` permanece preservada como base estável.
+- `main` permanece preservada como base estável; `develop` concentra a integração.
