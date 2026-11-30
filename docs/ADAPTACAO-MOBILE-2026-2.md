@@ -12,7 +12,8 @@ Adaptar o InflowMarket para atender separadamente às duas etapas da disciplina,
 - [x] Manter o repositório original como remoto de referência (`inflowmarket-original`).
 - [x] Configurar `InflowMarket-mobile` como destino (`origin`).
 - [x] Criar a branch de integração `develop` a partir do código original.
-- [ ] Registrar as alterações da adaptação em commits próprios e claros.
+- [x] Registrar o plano em um commit próprio na branch `develop` (`b14c7a1`).
+- [ ] Registrar API, protótipo e aplicativo em commits próprios e claros.
 
 O histórico anterior é de desenvolvimento do SaaS. Ele será mantido como histórico herdado, e não apresentado como histórico produzido para esta atividade. Os commits da adaptação começam agora.
 
@@ -33,6 +34,8 @@ Entregas planejadas:
 - persistência no PostgreSQL/Supabase já usado pelo InflowMarket;
 - protótipo com pelo menos três telas e fluxo ligado aos endpoints;
 - README da atividade com instruções de execução e documentação da API.
+
+**Progresso inicial:** Express, validação de entrada, resposta JSON, autenticação com sessão Supabase e recursos REST de produtos, fornecedores e entradas foram adicionados localmente. A documentação dos endpoints está em [api/README.md](../api/README.md). A configuração do banco ainda depende das variáveis locais no arquivo `.env`; a interface mobile e o protótipo ainda não foram produzidos.
 
 ### Parte 2 — Etapa 2: aplicativo mobile
 
@@ -57,6 +60,7 @@ Entregas planejadas:
 ## Estado atual
 
 - Repositório clonado localmente; branch atual: `develop`.
+- API acadêmica iniciada em `api/` e documentada no README do repositório.
 - Remoto `origin`: `https://github.com/Joao-GuilhermeS/InflowMarket-mobile.git`.
 - Remoto `inflowmarket-original`: `https://github.com/Joao-GuilhermeS/InflowMarket.git`.
 - O remoto de entrega foi consultado e não apresentou branches existentes no momento da consulta.
