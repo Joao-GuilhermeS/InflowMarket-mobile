@@ -23,16 +23,17 @@ Feirantes precisam organizar produtos, clientes, vendas, estoque e cobranças se
 **Status HTTP:** `200` consulta/atualização, `201` cadastro, `400` entrada inválida, `401` sessão ausente/inválida, `403` perfil sem permissão, `404` rota ou registro inexistente, `409` conflito, `422` entrada não finalizável e `500` falha inesperada.  
 **Persistência:** PostgreSQL no Supabase, usando o token do usuário para manter as políticas RLS do sistema.
 
-**Estado:** API REST para produtos, fornecedores e entradas implementada localmente. O aplicativo React Native/Expo já possui estrutura de navegação para os módulos do sistema; as telas e endpoints restantes serão integrados por etapas.
+**Estado:** API REST para produtos, fornecedores e entradas implementada localmente. O app Expo tem autenticação Supabase com sessão persistente e CRUD real de produtos pela API; os demais módulos e endpoints ainda serão conectados.
+**Execução do aplicativo:** instalação e configuração estão em [mobile/README.md](mobile/README.md).
 
 ### Aplicação mobile
 
-Tecnologia: React Native com Expo, conforme a Etapa 2. A interface será organizada em telas e serviços HTTP, reaproveitando as regras de negócio, a identidade visual e os fluxos do InflowMarket.
-Protótipo: [adicionar link acessível com pelo menos três telas]. O app está na etapa de estruturação da navegação e identidade visual.
+Tecnologia: React Native com Expo, conforme a Etapa 2. O app tem telas e navegação para os módulos originais, login persistido e CRUD de produtos integrado pela API.
+Protótipo: [adicionar link acessível com pelo menos três telas]. A proposta das telas está no app em `mobile/src/app/`; o link público do protótipo ainda será definido.
 
 ### Organização Git
 
-`main`: versão estável/entregável. `develop`: integração do desenvolvimento. `feature/*`: funcionalidades específicas.  
+Repositório de entrega: [Joao-GuilhermeS/InflowMarket-mobile](https://github.com/Joao-GuilhermeS/InflowMarket-mobile). `main`: versão estável/entregável. `develop`: integração do desenvolvimento. `feature/*`: funcionalidades específicas.
 **Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As alterações desta adaptação começam no commit `b14c7a1`; cada etapa será registrada em branch/commit próprios e integrada em `develop`.
 
 Consulte o [plano de adaptação](docs/ADAPTACAO-MOBILE-2026-2.md) e as instruções da [API](api/README.md).

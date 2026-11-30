@@ -1,7 +1,8 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Text } from 'react-native';
 
 import { Colors } from '@/constants/theme';
+import { useAuth } from '@/context/auth-context';
 
 const tabs = [
   { name: 'index', title: 'Início', symbol: '⌂' },
@@ -12,6 +13,10 @@ const tabs = [
 ];
 
 export default function TabLayout() {
+  const { session, carregando } = useAuth();
+  if (carregando) return null;
+  if (!session) return <Redirect href="/login" />;
+
   return (
     <Tabs screenOptions={{
       headerShown: false,
