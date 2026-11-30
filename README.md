@@ -2,7 +2,7 @@
 
 Disciplina: Programação para Dispositivos Móveis  
 Período: 2026.2  
-Projeto: InflowMarket Mobile — Estoque para Feirantes  
+Projeto: InflowMarket Mobile — Gestão comercial para feirantes
 Equipe: [número da equipe]
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
@@ -11,7 +11,7 @@ Equipe: [número da equipe]
 
 ### Descrição do projeto
 
-Feirantes precisam acompanhar os produtos disponíveis e registrar as compras feitas de fornecedores. O InflowMarket Mobile adapta o SaaS InflowMarket para demonstrar esse fluxo em um aplicativo: o responsável cadastra produtos e fornecedores, abre uma entrada de mercadorias, informa seus itens e finaliza a operação para atualizar o estoque. O primeiro recorte foi escolhido para representar uma situação concreta do sistema original com menos telas e regras do que o SaaS completo.
+Feirantes precisam organizar produtos, clientes, vendas, estoque e cobranças sem depender de controles separados. O InflowMarket centraliza essas operações; a adaptação mobile reaproveita as telas e os fluxos do SaaS para que o responsável acompanhe cadastros, registre vendas e entradas, consulte o financeiro e gere romaneios pelo aplicativo. O SaaS original usa React, Vite, TypeScript e Supabase; esta adaptação acrescenta a API Node.js/Express e implementa o cliente móvel em React Native/Expo conforme os trabalhos da disciplina.
 
 ### API REST
 
@@ -23,14 +23,16 @@ Feirantes precisam acompanhar os produtos disponíveis e registrar as compras fe
 **Status HTTP:** `200` consulta/atualização, `201` cadastro, `400` entrada inválida, `401` sessão ausente/inválida, `403` perfil sem permissão, `404` rota ou registro inexistente, `409` conflito, `422` entrada não finalizável e `500` falha inesperada.  
 **Persistência:** PostgreSQL no Supabase, usando o token do usuário para manter as políticas RLS do sistema.
 
-**Estado:** API inicial e recursos de produtos, fornecedores e entradas implementados localmente; ainda falta preencher as credenciais de ambiente e iniciar o aplicativo mobile. Consulte o plano em [docs/ADAPTACAO-MOBILE-2026-2.md](docs/ADAPTACAO-MOBILE-2026-2.md).
+**Estado:** API REST para produtos, fornecedores e entradas implementada localmente. O aplicativo React Native/Expo já possui estrutura de navegação para os módulos do sistema; as telas e endpoints restantes serão integrados por etapas.
 
 ### Aplicação mobile
 
-Tecnologia prevista: React Native com Expo.  
-Protótipo: [adicionar link acessível com pelo menos três telas]. A interface mobile e o protótipo ainda serão produzidos.
+Tecnologia: React Native com Expo, conforme a Etapa 2. A interface será organizada em telas e serviços HTTP, reaproveitando as regras de negócio, a identidade visual e os fluxos do InflowMarket.
+Protótipo: [adicionar link acessível com pelo menos três telas]. O app está na etapa de estruturação da navegação e identidade visual.
 
 ### Organização Git
 
 `main`: versão estável/entregável. `develop`: integração do desenvolvimento. `feature/*`: funcionalidades específicas.  
-**Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As alterações desta adaptação começam no commit `b14c7a1` da branch `develop`; os próximos commits registrarão as partes produzidas para a atividade.
+**Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As alterações desta adaptação começam no commit `b14c7a1`; cada etapa será registrada em branch/commit próprios e integrada em `develop`.
+
+Consulte o [plano de adaptação](docs/ADAPTACAO-MOBILE-2026-2.md) e as instruções da [API](api/README.md).
