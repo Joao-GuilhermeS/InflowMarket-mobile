@@ -26,11 +26,13 @@ Todas as respostas usam JSON. As rotas de dados exigem `Authorization: Bearer <t
 | `GET /api/produtos/:id` | Consulta um produto. |
 | `POST /api/produtos` | Cadastra um produto. |
 | `PUT /api/produtos/:id` | Atualiza um produto. |
+| `PATCH /api/produtos/:id` | Atualiza somente os campos enviados de um produto. |
 | `DELETE /api/produtos/:id` | Remove um produto. |
 | `GET /api/fornecedores` | Lista fornecedores. |
 | `GET /api/fornecedores/:id` | Consulta um fornecedor. |
 | `POST /api/fornecedores` | Cadastra um fornecedor. |
 | `PUT /api/fornecedores/:id` | Atualiza um fornecedor. |
+| `PATCH /api/fornecedores/:id` | Atualiza somente os campos enviados de um fornecedor. |
 | `DELETE /api/fornecedores/:id` | Remove um fornecedor. |
 | `GET /api/entradas` | Lista entradas de mercadorias. |
 | `GET /api/entradas/:id` | Consulta entrada, fornecedor e itens/produtos. |
@@ -42,7 +44,7 @@ Todas as respostas usam JSON. As rotas de dados exigem `Authorization: Bearer <t
 
 Operações de cadastro e alteração exigem o perfil adequado e continuam sujeitas às políticas RLS do Supabase. Entradas só podem ser editadas ou removidas enquanto estiverem abertas.
 
-Os endpoints de atualização usam `PUT` com todos os campos obrigatórios do cadastro. Respostas de erro seguem o formato `{ "error": { "code": "...", "message": "..." } }`; respostas de sucesso seguem `{ "data": ... }`.
+Os endpoints de atualização usam `PUT` com os campos obrigatórios do cadastro ou `PATCH` com um ou mais campos permitidos. Campos desconhecidos e atualizações vazias são rejeitados. Respostas de erro seguem o formato `{ "error": { "code": "...", "message": "..." } }`; respostas de sucesso seguem `{ "data": ... }`.
 
 ## Exemplo de dados
 

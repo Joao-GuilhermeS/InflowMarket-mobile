@@ -50,6 +50,19 @@ function createCatalogRouter({ table, fields, requiredFields }) {
     return res.status(200).json({ data })
   })
 
+  router.patch('/:id', async (req, res) => {
+    requireManager(req.profile)
+    const id = requireUuid(req.params.id)
+    const record = readFields(req.body, fields, [], true, requiredFields)
+    let query = req.supabase.from(table).update(record).eq('id', id)
+    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
+
+    const { data, error } = await query.select('*').maybeSingle()
+    if (error) throw error
+    if (!data) throw new ApiError(404, 'RECORD_NOT_FOUND', 'Registro não encontrado.')
+    return res.status(200).json({ data })
+  })
+
   router.delete('/:id', async (req, res) => {
     requireManager(req.profile)
     const id = requireUuid(req.params.id)
@@ -65,15 +78,22 @@ function createCatalogRouter({ table, fields, requiredFields }) {
   return router
 }
 
-function readFields(body, fields, requiredFields) {
+function readFields(body, fields, requiredFields, partial = false, nonEmptyFields = []) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new ApiError(400, 'INVALID_BODY', 'Envie um objeto JSON no corpo da requisição.')
   }
 
+  if (partial && Object.keys(body).some((field) => !Object.hasOwn(fields, field))) {
+    throw new ApiError(400, 'INVALID_FIELD', 'A atualização contém campos não permitidos.')
+  }
+
   const record = {}
   for (const field of requiredFields) record[field] = requireText(body[field], field, fields[field])
+  for (const field of nonEmptyFields) {
+    if (body[field] !== undefined) record[field] = requireText(body[field], field, fields[field])
+  }
   for (const [field, maxLength] of Object.entries(fields)) {
-    if (requiredFields.includes(field)) continue
+    if (requiredFields.includes(field) || nonEmptyFields.includes(field)) continue
     if (body[field] !== undefined) {
       if (field === 'ativo') {
         if (typeof body[field] !== 'boolean') {
@@ -95,9 +115,12 @@ function readFields(body, fields, requiredFields) {
         }
         record[field] = body[field]
       }
-    } else if (field !== 'ativo') {
+    } else if (!partial && field !== 'ativo') {
       record[field] = null
     }
+  }
+  if (partial && Object.keys(record).length === 0) {
+    throw new ApiError(400, 'EMPTY_UPDATE', 'Informe ao menos um campo para atualizar.')
   }
   return record
 }

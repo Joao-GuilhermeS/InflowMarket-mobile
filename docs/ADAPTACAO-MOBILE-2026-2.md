@@ -38,7 +38,7 @@ Entregas planejadas:
 **Progresso da Etapa 1:**
 
 - [x] Problema, público, caso de uso e entidades descritos no README.
-- [x] API Express com recursos de produtos, fornecedores e entradas, incluindo GET, POST, PUT e DELETE.
+- [x] API Express com recursos de produtos, fornecedores e entradas, incluindo GET, POST, PUT, PATCH e DELETE.
 - [x] JSON, validação dos campos e respostas de erro documentados.
 - [x] Persistência direcionada ao Supabase com o token do usuário e RLS.
 - [ ] Configurar o `.env` local e confirmar o fluxo com uma sessão de usuário.
