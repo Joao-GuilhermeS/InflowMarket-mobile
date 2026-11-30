@@ -35,7 +35,17 @@ Entregas planejadas:
 - protótipo com pelo menos três telas e fluxo ligado aos endpoints;
 - README da atividade com instruções de execução e documentação da API.
 
-**Progresso inicial:** Express, validação de entrada, resposta JSON, autenticação com sessão Supabase e recursos REST de produtos, fornecedores e entradas foram adicionados localmente. A documentação dos endpoints está em [api/README.md](../api/README.md). A configuração do banco ainda depende das variáveis locais no arquivo `.env`; a interface mobile e o protótipo ainda não foram produzidos.
+**Progresso da Etapa 1:**
+
+- [x] Problema, público, caso de uso e entidades descritos no README.
+- [x] API Express com recursos de produtos, fornecedores e entradas, incluindo GET, POST, PUT e DELETE.
+- [x] JSON, validação dos campos e respostas de erro documentados.
+- [x] Persistência direcionada ao Supabase com o token do usuário e RLS.
+- [ ] Configurar o `.env` local e confirmar o fluxo com uma sessão de usuário.
+- [ ] Criar protótipo com pelo menos três telas e relacionar as ações aos endpoints.
+- [ ] Completar identificação acadêmica e dados da equipe.
+
+A implementação está em [api/](../api/) e sua documentação em [api/README.md](../api/README.md). A interface mobile e o protótipo ainda não foram produzidos.
 
 ### Parte 2 — Etapa 2: aplicativo mobile
 
