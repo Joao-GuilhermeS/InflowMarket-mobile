@@ -6,6 +6,10 @@ Os PDFs definem duas etapas distintas: proposta, wireframe e API na Etapa 1; apl
 
 Os PDFs exigem um mecanismo de persistência na API e que os dados possam ser consultados após reiniciar o aplicativo, mas não determinam um banco de dados para isso. SQLite foi escolhido por se adequar aos dados relacionais do sistema e ao conteúdo de persistência estudado na disciplina. A referência a AsyncStorage, SecureStore e SQLite abaixo resume o conteúdo da disciplina informado para o desenvolvimento; ela não deve ser interpretada como uma exigência literal dos PDFs.
 
+## Situação das duas atividades
+
+A Etapa 1 e a Etapa 2 são atividades distintas. Os artefatos técnicos da Etapa 1 permanecem neste repositório, embora o autor tenha perdido o prazo e ainda pretenda realizar sua apresentação. A preparação desses materiais não significa que a entrega tenha sido submetida ou avaliada. A Etapa 2 continua como adaptação do projeto mobile integrado à API.
+
 ## Escopo do projeto acadêmico
 
 Público: feirantes e pequenos comerciantes que precisam organizar mercadorias, vendas e recebimentos. A pessoa cadastra produtos, fornecedores e clientes; registra reposições; vende produtos com baixa de estoque; acompanha contas a receber; registra pagamentos e cobranças; processa devoluções; ajusta estoque; consulta relatórios e histórico; e abre romaneios. A tela de usuários demonstra perfis de gerente e vendedor, sem autenticação.
@@ -42,6 +46,7 @@ Funcionalidades:
 - [x] Exemplos e roteiro de execução em [api/README.md](../api/README.md).
 - [x] Publicar e sincronizar o repositório de entrega com `main`, `develop` e branches de desenvolvimento.
 - [x] Registrar a identificação individual e os dados fornecidos; turma e turno constam como “Não informado”, conforme orientação da pessoa autora.
+- [ ] Apresentar a API em funcionamento e a proposta mobile em sala; o prazo da Etapa 1 foi perdido, e a apresentação ainda será realizada pelo autor.
 
 ## Etapa 2 — aplicativo mobile
 

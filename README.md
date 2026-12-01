@@ -48,6 +48,8 @@ Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral,
 
 **Contribuições:** o histórico antigo do SaaS foi mantido como histórico herdado. Os commits da atividade identificam a pessoa autora das alterações novas. O projeto é individual e não possui número de equipe; turma e turno não foram informados.
 
+**Situação das etapas:** os artefatos técnicos da Etapa 1 estão organizados neste repositório, mas o prazo da atividade foi perdido e a apresentação dessa etapa ainda será realizada. A Etapa 2 é desenvolvida como continuação, com a API e o aplicativo mobile integrados. A existência dos artefatos não significa que a entrega ou apresentação da Etapa 1 tenha sido submetida ou avaliada.
+
 **Escopo, critérios e progresso:** [docs/ADAPTACAO-MOBILE-2026-2.md](docs/ADAPTACAO-MOBILE-2026-2.md).
 
 **Roteiro da apresentação (até 15 min):** [docs/roteiro-apresentacao-15min.md](docs/roteiro-apresentacao-15min.md).
