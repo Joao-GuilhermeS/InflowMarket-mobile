@@ -25,8 +25,14 @@ A API inicia em `http://localhost:3000`. O banco é criado automaticamente em `a
 - `usuarios`: nome, e-mail, perfil demonstrativo (`GERENTE` ou `VENDEDOR`) e ativo. Não há autenticação nesta versão.
 - `vendas` e `itens_venda`: venda, cliente opcional, produtos, quantidades, preços e vencimento.
 - `pagamentos` e `pagamento_aplicacoes`: recebimentos e distribuição do valor entre vendas em aberto.
+- `cobrancas`: contatos registrados com clientes sobre valores devidos.
+- `devolucoes` e `itens_devolucao`: itens devolvidos, quantidade, valor e motivo.
+- `ajustes_estoque`: correções manuais de quantidade com responsável e motivo.
+- `historico`: eventos relevantes de estoque, vendas, recebimentos, cobranças e devoluções.
 
 Uma entrada pertence a um fornecedor e relaciona um produto por meio de `itens_entrada`. Criar, editar ou excluir uma entrada altera o estoque na mesma transação SQLite. Uma venda contém itens, valida e reduz o estoque em uma transação. O recebimento de cliente é aplicado às contas mais antigas primeiro.
+
+Uma devolução registra o motivo e os itens, reintegra a quantidade ao estoque e reduz o valor da venda; eventual estorno financeiro é feito fora do sistema. Ajustes de estoque registram a variação e não podem deixar a quantidade negativa. Cobranças guardam a observação e o responsável pelo contato.
 
 ## Endpoints
 
@@ -58,6 +64,12 @@ Uma entrada pertence a um fornecedor e relaciona um produto por meio de `itens_e
 | POST | `/api/financeiro/pagamentos` | Registrar recebimento e aplicar às contas do cliente |
 | GET | `/api/romaneios` | Listar vendas disponíveis para separação |
 | GET | `/api/romaneios/:id` | Consultar itens e dados de um romaneio |
+| GET / POST | `/api/cobrancas` | Listar ou registrar contatos de cobrança |
+| GET / POST | `/api/devolucoes` | Listar ou registrar devolução de item vendido |
+| GET | `/api/estoque/movimentacoes` | Consultar ajustes manuais de estoque |
+| POST | `/api/estoque/ajustes` | Ajustar estoque com motivo e responsável |
+| GET | `/api/historico` | Consultar até 100 eventos recentes |
+| GET | `/api/relatorios/resumo` | Consultar indicadores gerais da operação |
 
 As rotas de sucesso e erro usam JSON no formato `{ "data": ... }` e `{ "error": ... }`.
 
@@ -110,6 +122,8 @@ Retorna `201 Created`:
 `POST /api/clientes` recebe, por exemplo, `{"nome":"Ana Lima","telefone":"85999990000"}`. Para registrar uma venda imediata, `POST /api/vendas` recebe `{"cliente_id":1,"forma_pagamento":"PIX","prazo_dias":0,"itens":[{"produto_id":1,"quantidade":2,"preco_unitario":8.5}]}`. A venda baixa duas unidades, registra o pagamento imediato e retorna o total e os itens.
 
 Para uma venda a prazo, use `forma_pagamento:"PRAZO"`, prazo de 1 a 90 dias e um cliente. `GET /api/financeiro` lista os saldos em aberto. `POST /api/financeiro/pagamentos` recebe `{"cliente_id":1,"valor":10,"forma":"PIX"}`; o servidor aplica o recebimento às vendas mais antigas e retorna as aplicações efetuadas. `/api/romaneios/:id` expõe os itens para separação.
+
+`POST /api/devolucoes` recebe `{"venda_id":1,"item_venda_id":1,"quantidade":1,"motivo":"Produto avariado","responsavel":"Gerente"}`. A rota confere quanto ainda pode ser devolvido, reintegra o estoque e atualiza o valor da venda em transação. Para correções, `POST /api/estoque/ajustes` recebe `{"produto_id":1,"variacao":-2,"motivo":"Contagem física","responsavel":"Gerente"}`. `POST /api/cobrancas` registra cliente, venda opcional, responsável e observação. Esses eventos aparecem em `GET /api/historico`; `GET /api/relatorios/resumo` retorna indicadores de estoque, vendas, devoluções e contas.
 
 ## Validação, persistência e erros
 

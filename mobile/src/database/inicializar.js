@@ -1,4 +1,4 @@
-const VERSAO_BANCO = 6;
+const VERSAO_BANCO = 7;
 
 export async function inicializarBanco(banco) {
   const versaoAtual = await banco.getFirstAsync('PRAGMA user_version;');
@@ -104,9 +104,55 @@ export async function inicializarBanco(banco) {
         status TEXT NOT NULL
       );
 
+      CREATE TABLE IF NOT EXISTS cobrancas_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        cliente_id TEXT NOT NULL,
+        cliente TEXT NOT NULL,
+        venda_id TEXT,
+        responsavel TEXT NOT NULL,
+        observacao TEXT NOT NULL,
+        data TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS devolucoes_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        venda_id TEXT NOT NULL,
+        cliente TEXT,
+        motivo TEXT NOT NULL,
+        responsavel TEXT NOT NULL,
+        valor REAL NOT NULL,
+        data TEXT NOT NULL,
+        item_venda_id TEXT NOT NULL,
+        produto_id TEXT NOT NULL,
+        produto TEXT NOT NULL,
+        quantidade REAL NOT NULL,
+        valor_item REAL NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS ajustes_estoque_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        produto_id TEXT NOT NULL,
+        produto TEXT NOT NULL,
+        variacao REAL NOT NULL,
+        motivo TEXT NOT NULL,
+        responsavel TEXT NOT NULL,
+        data TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS historico_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        entidade TEXT NOT NULL,
+        entidade_id TEXT NOT NULL,
+        acao TEXT NOT NULL,
+        descricao TEXT NOT NULL,
+        responsavel TEXT NOT NULL,
+        data TEXT NOT NULL
+      );
+
       CREATE INDEX IF NOT EXISTS idx_vendas_cache_data ON vendas_cache (data DESC, id DESC);
       CREATE INDEX IF NOT EXISTS idx_itens_venda_cache_venda ON itens_venda_cache (venda_id);
       CREATE INDEX IF NOT EXISTS idx_contas_receber_cache_vencimento ON contas_receber_cache (vence_em, venda_id);
+      CREATE INDEX IF NOT EXISTS idx_historico_cache_data ON historico_cache (data DESC, id DESC);
     `);
     await banco.execAsync(`PRAGMA user_version = ${VERSAO_BANCO};`);
   });

@@ -6,7 +6,7 @@ Os PDFs definem duas etapas distintas: proposta, wireframe e API na Etapa 1; apl
 
 ## Escopo do projeto acadêmico
 
-Público: feirantes e pequenos comerciantes que precisam organizar mercadorias, vendas e recebimentos. A pessoa cadastra produtos, fornecedores e clientes; registra reposições; vende produtos com baixa de estoque; consulta o histórico; acompanha contas a receber; registra pagamentos; e consulta o romaneio para separação. A tela de usuários demonstra perfis de gerente e vendedor, sem autenticação.
+Público: feirantes e pequenos comerciantes que precisam organizar mercadorias, vendas e recebimentos. A pessoa cadastra produtos, fornecedores e clientes; registra reposições; vende produtos com baixa de estoque; acompanha contas a receber; registra pagamentos e cobranças; processa devoluções; ajusta estoque; consulta relatórios e histórico; e abre romaneios. A tela de usuários demonstra perfis de gerente e vendedor, sem autenticação.
 
 Funcionalidades:
 
@@ -17,6 +17,10 @@ Funcionalidades:
 - PDV que registra produtos, quantidade, cliente e forma de pagamento;
 - venda que reduz estoque e cria conta a receber quando feita a prazo;
 - consulta e registro de pagamentos, distribuídos entre as contas abertas mais antigas do cliente;
+- cobrança com observação e responsável;
+- devolução de item com reposição ao estoque e atualização da venda;
+- ajuste manual de estoque com motivo e responsável;
+- relatórios resumidos e histórico de operações relevantes;
 - romaneio de venda com itens para conferência e compartilhamento pelo dispositivo.
 
 ## Etapa 1 — proposta, wireframe e API
@@ -26,11 +30,12 @@ Funcionalidades:
 **Entrega neste repositório:**
 
 - [x] Proposta, público, funcionalidades e entidades descritos no README.
-- [x] Entidades relacionadas de estoque, clientes, vendas, itens, pagamentos e aplicações.
+- [x] Entidades relacionadas de estoque, clientes, vendas, itens, pagamentos, cobranças, devoluções e histórico.
 - [x] API Express em JavaScript com persistência SQLite no servidor.
 - [x] CRUD HTTP em produtos, fornecedores, entradas, clientes e usuários; consulta/criação de vendas; consulta e registro financeiro.
 - [x] JSON, validações, status HTTP e middleware de tratamento de erros.
-- [x] Transações para entradas/vendas e aplicação de pagamentos.
+- [x] Transações para entradas, vendas, recebimentos, devoluções e ajustes de estoque.
+- [x] Cobranças, histórico de eventos e resumo de relatórios via API.
 - [x] Wireframe de cinco telas em [docs/prototipo/index.html](prototipo/index.html), relacionado ao fluxo e endpoints.
 - [x] Exemplos e roteiro de execução em [api/README.md](../api/README.md).
 - [ ] Preencher os dados reais da equipe e publicar/sincronizar o repositório.
@@ -42,9 +47,13 @@ Funcionalidades:
 **Entrega neste repositório:**
 
 - [x] React Native com Expo e JavaScript.
-- [x] Navegação para visão geral, produtos, fornecedores, entradas, clientes, usuários, PDV, vendas, financeiro e romaneios.
+- [x] Navegação para visão geral, produtos, fornecedores, entradas, clientes, usuários, PDV, vendas, financeiro, cobranças, devoluções, ajustes, relatórios, histórico e romaneios.
 - [x] CRUD pela interface para produtos, fornecedores, entradas e clientes.
 - [x] Registro e histórico de vendas, baixa de estoque, contas a receber e pagamentos.
+- [x] Cobranças com motivo, cliente e responsável registrados.
+- [x] Devoluções que reintegram estoque e reduzem o total da venda; estorno financeiro é externo.
+- [x] Ajustes manuais que registram variação, justificativa e responsável.
+- [x] Relatórios e histórico com cópia local para consulta offline.
 - [x] Romaneio detalhado com compartilhamento nativo.
 - [x] SQLite no dispositivo para cadastros, movimentos, contas e pagamentos; leitura local quando a API não responde e há dados sincronizados.
 - [x] Arquitetura View → Service → Repository → SQLite e SQL parametrizado.
@@ -62,11 +71,12 @@ A disciplina apresenta AsyncStorage para preferências simples, SecureStore para
 4. No PDV, adicionar o produto, informar preço e cliente, e concluir uma venda.
 5. Conferir a baixa do estoque, abrir a venda e compartilhar o romaneio.
 6. Registrar uma venda a prazo e demonstrar um recebimento parcial ou total no Financeiro.
-7. Reiniciar o app e consultar os dados mantidos no SQLite.
+7. Demonstrar uma cobrança, devolução e ajuste; consultar Relatórios e Histórico.
+8. Reiniciar o app e consultar os dados mantidos no SQLite.
 
 ## Versionamento e contribuições
 
-O histórico herdado do InflowMarket foi mantido para atender à solicitação de preservar uma linha longa de desenvolvimento. Novas etapas são desenvolvidas em branches `feature/*` e integradas a `develop`; `main` fica reservada à entrega estável. A migração JavaScript/SQLite e o fluxo de estoque foram integrados localmente a `develop`; a etapa atual está em `feature/sales-customer-finance`. A sincronização de commits novos com o GitHub depende de credenciais de escrita disponíveis no ambiente.
+O histórico herdado do InflowMarket foi mantido para atender à solicitação de preservar uma linha longa de desenvolvimento. Novas etapas são desenvolvidas em branches `feature/*` e integradas a `develop`; `main` fica reservada à entrega estável. A migração JavaScript/SQLite, o fluxo de estoque e vendas/financeiro foram integrados localmente a `develop`; a etapa atual está em `feature/operations-and-history`. A sincronização de commits novos com o GitHub depende de credenciais de escrita disponíveis no ambiente.
 
 ## Pendências acadêmicas
 

@@ -4,6 +4,7 @@ import { entradasRouter } from './routes/entradas.js';
 import { clientesRouter, usuariosRouter } from './routes/pessoas.js';
 import { vendasRouter } from './routes/vendas.js';
 import { financeiroRouter, romaneiosRouter } from './routes/financeiro.js';
+import { cobrancasRouter, devolucoesRouter, estoqueRouter, historicoRouter, relatoriosRouter } from './routes/operacoes.js';
 import { tratarErro, rotaNaoEncontrada } from './middleware/erros.js';
 
 export const app = express();
@@ -18,5 +19,10 @@ app.use('/api/usuarios', usuariosRouter);
 app.use('/api/vendas', vendasRouter);
 app.use('/api/financeiro', financeiroRouter);
 app.use('/api/romaneios', romaneiosRouter);
+app.use('/api/cobrancas', cobrancasRouter);
+app.use('/api/devolucoes', devolucoesRouter);
+app.use('/api/estoque', estoqueRouter);
+app.use('/api/historico', historicoRouter);
+app.use('/api/relatorios', relatoriosRouter);
 app.use(rotaNaoEncontrada);
 app.use(tratarErro);
