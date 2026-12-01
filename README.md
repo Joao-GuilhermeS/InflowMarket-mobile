@@ -49,3 +49,5 @@ Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral,
 **Contribuições:** o histórico antigo do SaaS foi mantido como histórico herdado. Os commits da atividade identificam as alterações novas e seus autores. A identificação completa da equipe e a divisão de contribuições devem ser preenchidas quando os dados de todos os integrantes forem incluídos.
 
 **Escopo, critérios e progresso:** [docs/ADAPTACAO-MOBILE-2026-2.md](docs/ADAPTACAO-MOBILE-2026-2.md).
+
+**Roteiro da apresentação (até 15 min):** [docs/roteiro-apresentacao-15min.md](docs/roteiro-apresentacao-15min.md).

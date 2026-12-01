@@ -65,6 +65,8 @@ A disciplina apresenta AsyncStorage para preferências simples, SecureStore para
 
 ## Fluxo sugerido para a demonstração
 
+O roteiro cronometrado, os passos de preparação técnica e as frases para explicar a arquitetura estão em [docs/roteiro-apresentacao-15min.md](roteiro-apresentacao-15min.md).
+
 1. Abrir a Visão geral e observar estoque, reposições, vendas e contas em aberto.
 2. Cadastrar fornecedor, produto e cliente.
 3. Registrar uma entrada e verificar o aumento do estoque.
