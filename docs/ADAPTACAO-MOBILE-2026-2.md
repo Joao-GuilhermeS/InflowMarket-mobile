@@ -38,7 +38,7 @@ Funcionalidades:
 - [x] JSON, validações, status HTTP e middleware de tratamento de erros.
 - [x] Transações para entradas, vendas, recebimentos, devoluções e ajustes de estoque.
 - [x] Cobranças, histórico de eventos e resumo de relatórios via API.
-- [x] Wireframe de cinco telas em [docs/prototipo/index.html](prototipo/index.html), relacionado ao fluxo e endpoints.
+- [x] Wireframe de cinco telas em [prototipo/index.html](prototipo/index.html), relacionado ao fluxo e endpoints.
 - [x] Exemplos e roteiro de execução em [api/README.md](../api/README.md).
 - [x] Publicar e sincronizar o repositório de entrega com `main`, `develop` e branches de desenvolvimento.
 - [x] Registrar a identificação individual e os dados fornecidos; turma e turno constam como “Não informado”, conforme orientação da pessoa autora.
