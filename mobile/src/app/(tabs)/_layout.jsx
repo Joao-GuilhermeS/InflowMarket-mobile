@@ -4,9 +4,9 @@ import { Colors } from '../../constants/theme';
 
 const tabs = [
   { name: 'index', title: 'Início', symbol: '⌂' },
-  { name: 'pdv', title: 'PDV', symbol: '+' },
-  { name: 'vendas', title: 'Vendas', symbol: '▤' },
   { name: 'produtos', title: 'Produtos', symbol: '▦' },
+  { name: 'entradas', title: 'Entradas', symbol: '＋' },
+  { name: 'fornecedores', title: 'Fornecedores', symbol: '▤' },
   { name: 'mais', title: 'Mais', symbol: '•••' },
 ];
 

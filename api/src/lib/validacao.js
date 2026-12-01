@@ -17,8 +17,8 @@ export function validarTexto(valor, campo, obrigatorio = true, maximo = 150) {
   return valor.trim() || null;
 }
 
-export function validarId(valor) {
+export function validarId(valor, campo = 'id') {
   const id = Number(valor);
-  if (!Number.isInteger(id) || id < 1) throw new ApiError(400, 'ID_INVALIDO', 'O identificador deve ser um número positivo.');
+  if (!Number.isInteger(id) || id < 1) throw new ApiError(400, 'ID_INVALIDO', `${campo} deve ser um número positivo.`);
   return id;
 }
