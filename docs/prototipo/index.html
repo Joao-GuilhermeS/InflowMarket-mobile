@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe — InflowMarket Mobile</title>
+  <style>
+    :root { color-scheme: light; --teal: #0b7a75; --teal-dark: #075b57; --ink: #183235; --muted: #6b7f80; --line: #dce7e6; --paper: #f4f7f7; --white: #fff; --orange: #f4a340; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(1120px, 100% - 32px); margin: 0 auto; padding: 36px 0 56px; }
+    header { margin-bottom: 28px; }
+    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 4px 0 8px; font-size: clamp(28px, 5vw, 42px); line-height: 1.1; }
+    header p { max-width: 720px; margin: 0; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .screen-card { min-width: 0; }
+    .screen-card h2 { margin: 0 0 10px; font-size: 17px; }
+    .phone { overflow: hidden; min-height: 570px; border: 1px solid #bfcfce; border-radius: 28px; background: var(--white); box-shadow: 0 8px 24px #18323512; }
+    .status { display: flex; justify-content: space-between; padding: 13px 20px 5px; color: var(--muted); font-size: 11px; }
+    .appbar { padding: 12px 18px; border-bottom: 1px solid var(--line); }
+    .brand { color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+    .appbar h3 { margin: 2px 0 0; font-size: 21px; }
+    .content { display: grid; gap: 12px; padding: 16px; }
+    .hint { margin: 0; color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .metric, .item, .field { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--white); }
+    .metric span, .item small, .field small { display: block; color: var(--muted); font-size: 11px; }
+    .metric strong { display: block; margin-top: 5px; font-size: 22px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .item strong { font-size: 14px; }
+    .item small { margin-top: 4px; }
+    .stock { color: var(--teal-dark); font-size: 11px; font-weight: 700; }
+    .field strong { display: block; margin-top: 3px; font-size: 14px; }
+    .button { display: block; width: 100%; padding: 13px 12px; border: 0; border-radius: 10px; background: var(--teal); color: white; text-align: center; font: inherit; font-size: 14px; font-weight: 700; }
+    .button.secondary { border: 1px solid var(--line); background: var(--white); color: var(--teal); }
+    .tabs { display: flex; justify-content: space-around; margin-top: 4px; padding: 12px 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .tabs strong { color: var(--teal); }
+    .flow { margin-top: 30px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .flow h2 { margin-top: 0; }
+    .flow ol { padding-left: 22px; }
+    .flow code { color: var(--teal-dark); font-size: .92em; }
+    @media (max-width: 850px) { .screens { grid-template-columns: 1fr; max-width: 420px; margin: auto; } .phone { min-height: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Programação para Dispositivos Móveis · 2026.2 · Etapa 1</div>
+      <h1>InflowMarket Mobile</h1>
+      <p>Wireframe do fluxo acadêmico: acompanhar o negócio, manter o catálogo, repor mercadorias, registrar vendas e acompanhar recebimentos.</p>
+    </header>
+
+    <section class="screens" aria-label="Wireframes das telas do aplicativo">
+      <article class="screen-card">
+        <h2>Tela 1 · Visão geral</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Visão geral</h3></div>
+          <div class="content">
+            <p class="hint">Resumo dos cadastros e da reposição da loja.</p>
+            <div class="grid">
+              <div class="metric"><span>Produtos</span><strong>24</strong></div>
+              <div class="metric"><span>Fornecedores</span><strong>6</strong></div>
+              <div class="metric"><span>Estoque baixo</span><strong>3</strong></div>
+              <div class="metric"><span>Reposições</span><strong>12</strong></div>
+            </div>
+            <button class="button secondary" type="button">Atualizar resumo</button>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><strong>Início</strong><span>Produtos</span><span>Entradas</span><span>Mais</span></nav>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <h2>Tela 2 · Produtos</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Produtos</h3></div>
+          <div class="content">
+            <p class="hint">Catálogo e controle de estoque.</p>
+            <button class="button" type="button">+ Adicionar produto</button>
+            <div class="item"><div><strong>Tomate italiano</strong><small>Descrição opcional · kg</small></div><span class="stock">18 kg</span></div>
+            <div class="item"><div><strong>Alface crespa</strong><small>Descrição opcional · un</small></div><span class="stock">4 un</span></div>
+            <div class="item"><div><strong>Banana prata</strong><small>Descrição opcional · dúzia</small></div><span class="stock">11 dz</span></div>
+            <p class="hint">Cada item oferece ações de editar e excluir.</p>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><strong>Produtos</strong><span>Entradas</span><span>Mais</span></nav>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <h2>Tela 3 · Nova entrada</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Entradas</h3></div>
+          <div class="content">
+            <p class="hint">Registre uma compra para atualizar o estoque.</p>
+            <div class="field"><small>Fornecedor *</small><strong>Selecione um fornecedor　⌄</strong></div>
+            <div class="field"><small>Produto *</small><strong>Selecione um produto　⌄</strong></div>
+            <div class="field"><small>Quantidade *</small><strong>Ex.: 12,5</strong></div>
+            <button class="button" type="button">Registrar entrada</button>
+            <p class="hint">A confirmação informa que o estoque foi atualizado.</p>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Produtos</span><strong>Entradas</strong><span>Mais</span></nav>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <h2>Tela 4 · Ponto de venda</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Nova venda</h3></div>
+          <div class="content">
+            <p class="hint">Selecione os itens, cliente e forma de pagamento.</p>
+            <div class="item"><div><strong>Tomate italiano</strong><small>Estoque: 18 kg</small></div><span class="stock">Adicionar</span></div>
+            <div class="field"><small>Cliente</small><strong>Selecionar cliente　⌄</strong></div>
+            <div class="field"><small>Forma de pagamento</small><strong>PIX　⌄</strong></div>
+            <div class="item"><strong>Total</strong><strong>R$ 25,00</strong></div>
+            <button class="button" type="button">Finalizar venda</button>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Produtos</span><span>Vendas</span><span>Mais</span></nav>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <h2>Tela 5 · Financeiro</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Financeiro</h3></div>
+          <div class="content">
+            <p class="hint">Contas em aberto e pagamentos recebidos.</p>
+            <div class="metric"><span>Total em aberto</span><strong>R$ 80,00</strong></div>
+            <div class="item"><div><strong>Ana Lima · Venda #18</strong><small>Vencimento: 12/12</small></div><span class="stock">R$ 50,00</span></div>
+            <button class="button" type="button">Registrar recebimento</button>
+            <button class="button secondary" type="button">Abrir romaneio</button>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Vendas</span><strong>Mais</strong><span>Financeiro</span></nav>
+        </div>
+      </article>
+    </section>
+
+    <section class="flow">
+      <h2>Fluxo e relação com a API</h2>
+      <ol>
+        <li>Visão geral consulta produtos, fornecedores, entradas, vendas e contas: <code>GET /api/produtos</code>, <code>GET /api/fornecedores</code>, <code>GET /api/entradas</code>, <code>GET /api/vendas</code> e <code>GET /api/financeiro</code>.</li>
+        <li>Produtos permite consulta, cadastro, edição e exclusão: <code>GET</code>, <code>POST</code>, <code>PUT</code> e <code>DELETE /api/produtos</code>.</li>
+        <li>Nova entrada seleciona fornecedor e produto e envia quantidade: <code>POST /api/entradas</code>; a API salva a relação e soma a quantidade ao estoque.</li>
+        <li>Ponto de venda cria a venda com itens, cliente e forma de pagamento: <code>POST /api/vendas</code>; a API valida e baixa o estoque.</li>
+        <li>Financeiro consulta contas e pagamentos com <code>GET /api/financeiro</code> e <code>GET /api/financeiro/pagamentos</code>, registra recebimentos com <code>POST /api/financeiro/pagamentos</code>; o romaneio consulta a venda em <code>GET /api/romaneios/:id</code>.</li>
+      </ol>
+      <p class="hint">As telas são uma proposta visual de baixa fidelidade para a Etapa 1. A implementação React Native/Expo está no diretório mobile.</p>
+    </section>
+  </main>
+</body>
+</html>

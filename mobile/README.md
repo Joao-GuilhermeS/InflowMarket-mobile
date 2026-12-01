@@ -1,0 +1,35 @@
+# App InflowMarket Mobile
+
+Aplicativo acadêmico em React Native com Expo e JavaScript.
+
+## Preparar o ambiente
+
+1. Inicie a API conforme [api/README.md](../api/README.md).
+2. Instale as dependências do aplicativo:
+
+```bash
+cd mobile
+npm install
+```
+
+3. Crie `.env` a partir de `.env.example` e configure a URL da API:
+
+```env
+EXPO_PUBLIC_API_URL=http://10.0.2.2:3000
+```
+
+Use o IP local do computador no lugar de `10.0.2.2` se executar em um telefone físico.
+
+## Executar
+
+```bash
+npx expo start
+```
+
+## Persistência e camadas
+
+As telas chamam os serviços; serviços validam e coordenam as requisições HTTP; o repositório concentra as consultas SQL parametrizadas; o SQLite guarda os dados estruturados no dispositivo. Produtos, fornecedores, entradas, clientes, usuários, vendas, itens, contas a receber e pagamentos ficam sincronizados no banco local. Em cada leitura, o app tenta a API e usa a cópia local quando a rede falha. As operações de escrita exigem a API ativa e, após a confirmação, atualizam o SQLite local.
+
+O encadeamento usado no app é **View → Service → Repository → SQLite**. O `expo-sqlite` mantém os registros após o encerramento do app. A API Express também persiste no SQLite do servidor para cumprir a parte de API REST do trabalho. Não há autenticação na versão acadêmica; portanto, SecureStore não é necessário. AsyncStorage também foi omitido porque os dados implementados são relacionais e ficam no SQLite.
+
+O aplicativo exibe carregamento, erro, lista vazia, validação e confirmação nas operações principais. A tela de romaneio prepara o resumo dos itens para compartilhar usando o recurso nativo do dispositivo. Cobranças, devoluções, ajustes de estoque e eventos relevantes também são registrados e consultáveis no app.
