@@ -4,6 +4,8 @@
 
 Os PDFs definem duas etapas distintas: proposta, wireframe e API na Etapa 1; aplicativo mobile integrado à API na Etapa 2. Os documentos `docs/requisitos/` e `docs/regras-negocio/` descrevem o SaaS original. Nesta adaptação, suas telas e fluxo central foram mantidos em uma versão reduzida para apresentação.
 
+Os PDFs exigem um mecanismo de persistência na API e que os dados possam ser consultados após reiniciar o aplicativo, mas não determinam um banco de dados para isso. SQLite foi escolhido por se adequar aos dados relacionais do sistema e ao conteúdo de persistência estudado na disciplina. A referência a AsyncStorage, SecureStore e SQLite abaixo resume o conteúdo da disciplina informado para o desenvolvimento; ela não deve ser interpretada como uma exigência literal dos PDFs.
+
 ## Escopo do projeto acadêmico
 
 Público: feirantes e pequenos comerciantes que precisam organizar mercadorias, vendas e recebimentos. A pessoa cadastra produtos, fornecedores e clientes; registra reposições; vende produtos com baixa de estoque; acompanha contas a receber; registra pagamentos e cobranças; processa devoluções; ajusta estoque; consulta relatórios e histórico; e abre romaneios. A tela de usuários demonstra perfis de gerente e vendedor, sem autenticação.
