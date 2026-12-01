@@ -48,7 +48,7 @@
     <header>
       <div class="eyebrow">Programação para Dispositivos Móveis · 2026.2 · Etapa 1</div>
       <h1>InflowMarket Mobile</h1>
-      <p>Wireframe do fluxo acadêmico: acompanhar o estoque, manter o catálogo e registrar uma reposição vinculada a fornecedor e produto.</p>
+      <p>Wireframe do fluxo acadêmico: acompanhar o negócio, manter o catálogo, repor mercadorias, registrar vendas e acompanhar recebimentos.</p>
     </header>
 
     <section class="screens" aria-label="Wireframes das telas do aplicativo">
@@ -104,14 +104,49 @@
           <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Produtos</span><strong>Entradas</strong><span>Mais</span></nav>
         </div>
       </article>
+
+      <article class="screen-card">
+        <h2>Tela 4 · Ponto de venda</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Nova venda</h3></div>
+          <div class="content">
+            <p class="hint">Selecione os itens, cliente e forma de pagamento.</p>
+            <div class="item"><div><strong>Tomate italiano</strong><small>Estoque: 18 kg</small></div><span class="stock">Adicionar</span></div>
+            <div class="field"><small>Cliente</small><strong>Selecionar cliente　⌄</strong></div>
+            <div class="field"><small>Forma de pagamento</small><strong>PIX　⌄</strong></div>
+            <div class="item"><strong>Total</strong><strong>R$ 25,00</strong></div>
+            <button class="button" type="button">Finalizar venda</button>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Produtos</span><span>Vendas</span><span>Mais</span></nav>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <h2>Tela 5 · Financeiro</h2>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●　100%</span></div>
+          <div class="appbar"><div class="brand">INFLOWMARKET</div><h3>Financeiro</h3></div>
+          <div class="content">
+            <p class="hint">Contas em aberto e pagamentos recebidos.</p>
+            <div class="metric"><span>Total em aberto</span><strong>R$ 80,00</strong></div>
+            <div class="item"><div><strong>Ana Lima · Venda #18</strong><small>Vencimento: 12/12</small></div><span class="stock">R$ 50,00</span></div>
+            <button class="button" type="button">Registrar recebimento</button>
+            <button class="button secondary" type="button">Abrir romaneio</button>
+          </div>
+          <nav class="tabs" aria-label="Navegação principal"><span>Início</span><span>Vendas</span><strong>Mais</strong><span>Financeiro</span></nav>
+        </div>
+      </article>
     </section>
 
     <section class="flow">
       <h2>Fluxo e relação com a API</h2>
       <ol>
-        <li>Visão geral consulta produtos, fornecedores e entradas: <code>GET /api/produtos</code>, <code>GET /api/fornecedores</code> e <code>GET /api/entradas</code>.</li>
+        <li>Visão geral consulta produtos, fornecedores, entradas, vendas e contas: <code>GET /api/produtos</code>, <code>GET /api/fornecedores</code>, <code>GET /api/entradas</code>, <code>GET /api/vendas</code> e <code>GET /api/financeiro</code>.</li>
         <li>Produtos permite consulta, cadastro, edição e exclusão: <code>GET</code>, <code>POST</code>, <code>PUT</code> e <code>DELETE /api/produtos</code>.</li>
         <li>Nova entrada seleciona fornecedor e produto e envia quantidade: <code>POST /api/entradas</code>; a API salva a relação e soma a quantidade ao estoque.</li>
+        <li>Ponto de venda cria a venda com itens, cliente e forma de pagamento: <code>POST /api/vendas</code>; a API valida e baixa o estoque.</li>
+        <li>Financeiro consulta contas e pagamentos com <code>GET /api/financeiro</code> e <code>GET /api/financeiro/pagamentos</code>, registra recebimentos com <code>POST /api/financeiro/pagamentos</code>; o romaneio consulta a venda em <code>GET /api/romaneios/:id</code>.</li>
       </ol>
       <p class="hint">As telas são uma proposta visual de baixa fidelidade para a Etapa 1. A implementação React Native/Expo está no diretório mobile.</p>
     </section>

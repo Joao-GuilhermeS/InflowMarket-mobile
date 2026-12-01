@@ -2,10 +2,10 @@ import { ApiError, validarId, validarTexto } from '../lib/validacao.js';
 import { banco } from '../database/database.js';
 import { Router } from 'express';
 
-function criarRotasCatalogo(tabela, campos) {
+export function criarRotasCatalogo(tabela, campos) {
   const rotas = Router();
   const colunaLista = campos.map((campo) => campo.nome).join(', ');
-  const converter = (registro) => tabela === 'produtos'
+  const converter = (registro) => ['produtos', 'usuarios'].includes(tabela)
     ? { ...registro, ativo: Boolean(registro.ativo) }
     : registro;
 

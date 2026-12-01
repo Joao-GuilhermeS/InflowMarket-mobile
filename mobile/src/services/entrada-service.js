@@ -4,7 +4,7 @@ import {
   salvarEntradaLocal,
   substituirEntradasSalvas,
   substituirProdutosSalvos,
-} from '../repositories/catalogo-repository';
+} from '../repositories/dados-repository';
 import { requisicaoApi } from './api';
 
 export async function listarEntradas(banco) {

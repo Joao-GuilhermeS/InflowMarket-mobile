@@ -1,6 +1,9 @@
 import express from 'express';
 import { produtosRouter, fornecedoresRouter } from './routes/catalogo.js';
 import { entradasRouter } from './routes/entradas.js';
+import { clientesRouter, usuariosRouter } from './routes/pessoas.js';
+import { vendasRouter } from './routes/vendas.js';
+import { financeiroRouter, romaneiosRouter } from './routes/financeiro.js';
 import { tratarErro, rotaNaoEncontrada } from './middleware/erros.js';
 
 export const app = express();
@@ -10,5 +13,10 @@ app.get('/api/health', (req, res) => res.status(200).json({ data: { status: 'ok'
 app.use('/api/produtos', produtosRouter);
 app.use('/api/fornecedores', fornecedoresRouter);
 app.use('/api/entradas', entradasRouter);
+app.use('/api/clientes', clientesRouter);
+app.use('/api/usuarios', usuariosRouter);
+app.use('/api/vendas', vendasRouter);
+app.use('/api/financeiro', financeiroRouter);
+app.use('/api/romaneios', romaneiosRouter);
 app.use(rotaNaoEncontrada);
 app.use(tratarErro);
