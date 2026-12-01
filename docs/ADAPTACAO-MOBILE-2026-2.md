@@ -40,7 +40,8 @@ Funcionalidades:
 - [x] Cobranças, histórico de eventos e resumo de relatórios via API.
 - [x] Wireframe de cinco telas em [docs/prototipo/index.html](prototipo/index.html), relacionado ao fluxo e endpoints.
 - [x] Exemplos e roteiro de execução em [api/README.md](../api/README.md).
-- [ ] Preencher os dados reais da equipe e publicar/sincronizar o repositório.
+- [x] Publicar e sincronizar o repositório de entrega com `main`, `develop` e branches de desenvolvimento.
+- [ ] Completar a identificação acadêmica da pessoa autora: número da equipe, turma e turno.
 
 ## Etapa 2 — aplicativo mobile
 

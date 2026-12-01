@@ -6,11 +6,11 @@ Período: 2026.2
 
 Projeto: InflowMarket Mobile — Gestão simplificada para feirantes e pequenos comerciantes
 
-Equipe: [informar número da equipe]
+Equipe: Individual — número: [informar número da equipe]
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
 |---|---|---|---|---|
-| [informar nome completo] | [informar matrícula] | [informar turma] | [informar turno] | [@Joao-GuilhermeS](https://github.com/Joao-GuilhermeS) |
+| João Guilherme Pinto Souza do Nascimento | 608584 | [informar turma] | [informar turno] | [@Joao-GuilhermeS](https://github.com/Joao-GuilhermeS) |
 
 ### Descrição do projeto
 
@@ -46,7 +46,7 @@ Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral,
 
 **Branches:** `main` representa a entrega estável; `develop` integra o trabalho; `feature/*` contém etapas específicas. `feature/javascript-sqlite` registra a migração para a stack acadêmica; `feature/core-inventory-flow` contém catálogo e estoque; `feature/sales-customer-finance` desenvolve vendas e financeiro; `feature/operations-and-history` contém cobranças, devoluções, ajustes, relatórios e histórico. As branches de entrega estão publicadas no GitHub.
 
-**Contribuições:** o histórico antigo do SaaS foi mantido como histórico herdado. Os commits da atividade identificam as alterações novas e seus autores. A identificação completa da equipe e a divisão de contribuições devem ser preenchidas quando os dados de todos os integrantes forem incluídos.
+**Contribuições:** o histórico antigo do SaaS foi mantido como histórico herdado. Os commits da atividade identificam a pessoa autora das alterações novas. A identificação acadêmica ainda depende do número da equipe, turma e turno.
 
 **Escopo, critérios e progresso:** [docs/ADAPTACAO-MOBILE-2026-2.md](docs/ADAPTACAO-MOBILE-2026-2.md).
 
