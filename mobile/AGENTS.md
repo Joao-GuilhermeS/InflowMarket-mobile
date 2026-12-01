@@ -13,7 +13,7 @@ Antes de concluir uma fatia, execute o lint do Expo e confirme que o bundle do a
 
 ## Persistência
 
-Use `expo-sqlite` no app. Telas chamam serviços; serviços coordenam API e repositórios; repositórios concentram SQL parametrizado. Inicialização e esquema ficam em `src/database/`. Não coloque SQL nas telas.
+Use `expo-sqlite` para registros relacionais e operações CRUD. Telas chamam serviços; serviços validam e coordenam API e repositórios; repositórios concentram SQL parametrizado; inicialização e esquema ficam em `src/database/`. Não coloque SQL nas telas. Use `async/await` e `try/catch` para operações assíncronas. Escolha AsyncStorage apenas para preferências simples e SecureStore para tokens ou segredos; não adicione essas dependências quando o app não tiver esses dados. Use `JSON.stringify()`/`JSON.parse()` ao serializar objetos em armazenamento chave-valor, não como substituto do SQLite para dados estruturados.
 
 ## Navegação
 

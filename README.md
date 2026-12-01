@@ -44,7 +44,7 @@ Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral,
 
 **Repositório de entrega:** [Joao-GuilhermeS/InflowMarket-mobile](https://github.com/Joao-GuilhermeS/InflowMarket-mobile).
 
-**Branches:** `main` representa a entrega estável; `develop` integra o trabalho; `feature/*` contém etapas específicas. `feature/javascript-sqlite` registra a migração para a stack acadêmica; `feature/core-inventory-flow` contém catálogo e estoque; `feature/sales-customer-finance` desenvolve vendas e financeiro; `feature/operations-and-history` contém cobranças, devoluções, ajustes, relatórios e histórico. A sincronização da adaptação com o GitHub ainda depende de credenciais de escrita disponíveis no ambiente.
+**Branches:** `main` representa a entrega estável; `develop` integra o trabalho; `feature/*` contém etapas específicas. `feature/javascript-sqlite` registra a migração para a stack acadêmica; `feature/core-inventory-flow` contém catálogo e estoque; `feature/sales-customer-finance` desenvolve vendas e financeiro; `feature/operations-and-history` contém cobranças, devoluções, ajustes, relatórios e histórico. As branches de entrega estão publicadas no GitHub.
 
 **Contribuições:** o histórico antigo do SaaS foi mantido como histórico herdado. Os commits da atividade identificam as alterações novas e seus autores. A identificação completa da equipe e a divisão de contribuições devem ser preenchidas quando os dados de todos os integrantes forem incluídos.
 

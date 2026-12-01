@@ -61,7 +61,7 @@ Funcionalidades:
 - [x] README com instalação, configuração e execução da API e aplicativo.
 - [ ] Demonstrar em dispositivo/emulador e preparar a apresentação oral.
 
-A disciplina apresenta AsyncStorage para preferências simples, SecureStore para tokens e SQLite para dados relacionais. Como esta versão não tem login nem preferências relevantes, usa SQLite para os dados estruturados e não inclui SecureStore ou AsyncStorage sem necessidade. A API também grava em SQLite para atender à Etapa 1. Os serviços sincronizam com a API e usam as cópias locais para leitura sem rede; gravações continuam exigindo conexão com a API.
+A disciplina apresenta três opções de persistência local, escolhidas conforme o dado: AsyncStorage para preferências simples e não sensíveis; SecureStore para tokens e segredos; SQLite para cadastros e outros dados relacionais que exigem CRUD e consultas estruturadas. Neste projeto não há login, token ou preferência relevante, então o app usa SQLite para os registros de negócio e não inclui as outras duas bibliotecas sem necessidade. A API também grava em SQLite para atender à Etapa 1. O código usa operações assíncronas e `try/catch`; os repositórios executam CRUD com consultas parametrizadas. `JSON.stringify()` e `JSON.parse()` são apropriados quando objetos precisam ser serializados em armazenamento chave-valor; não substituem as operações relacionais do SQLite. Os serviços sincronizam com a API e usam as cópias locais para leitura sem rede; gravações continuam exigindo conexão com a API.
 
 ## Fluxo sugerido para a demonstração
 
@@ -78,10 +78,9 @@ O roteiro cronometrado, os passos de preparação técnica e as frases para expl
 
 ## Versionamento e contribuições
 
-O histórico herdado do InflowMarket foi mantido para atender à solicitação de preservar uma linha longa de desenvolvimento. Novas etapas são desenvolvidas em branches `feature/*` e integradas a `develop`; `main` fica reservada à entrega estável. A migração JavaScript/SQLite, o fluxo de estoque e vendas/financeiro foram integrados localmente a `develop`; a etapa atual está em `feature/operations-and-history`. A sincronização de commits novos com o GitHub depende de credenciais de escrita disponíveis no ambiente.
+O histórico herdado do InflowMarket foi mantido para atender à solicitação de preservar uma linha longa de desenvolvimento. Novas etapas são desenvolvidas em branches `feature/*` e integradas a `develop`; `main` fica reservada à entrega estável. A migração JavaScript/SQLite, o fluxo de estoque, vendas/financeiro e operações/histórico foram integrados a `develop` e publicados no repositório GitHub da entrega.
 
 ## Pendências acadêmicas
 
 - Número da equipe e dados dos integrantes: nome completo, matrícula, turma, turno e GitHub.
-- Publicar/sincronizar a branch e confirmar o link final do repositório.
 - Executar a demonstração em aparelho/emulador e preparar a fala de até 15 minutos.
