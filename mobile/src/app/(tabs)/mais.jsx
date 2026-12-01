@@ -8,6 +8,11 @@ const modules = [
   ['Vendas', '/(tabs)/vendas'],
   ['Clientes', '/clientes'],
   ['Financeiro', '/financeiro'],
+  ['Cobranças', '/cobrancas'],
+  ['Devoluções', '/devolucoes'],
+  ['Ajustes de estoque', '/ajustes-estoque'],
+  ['Relatórios', '/relatorios'],
+  ['Histórico e auditoria', '/historico'],
   ['Usuários', '/usuarios'],
   ['Romaneios', '/romaneios'],
 ];

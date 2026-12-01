@@ -264,3 +264,102 @@ export async function substituirContasReceberSalvas(banco, contas) {
     }
   });
 }
+
+export async function listarCobrancasSalvas(banco) {
+  return banco.getAllAsync('SELECT * FROM cobrancas_cache ORDER BY data DESC, id DESC');
+}
+
+export async function substituirCobrancasSalvas(banco, cobrancas) {
+  await banco.withTransactionAsync(async () => {
+    for (const cobranca of cobrancas) {
+      await banco.runAsync(`
+        INSERT OR REPLACE INTO cobrancas_cache
+          (id, cliente_id, cliente, venda_id, responsavel, observacao, data)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `, [String(cobranca.id), String(cobranca.cliente_id), cobranca.cliente,
+        cobranca.venda_id == null ? null : String(cobranca.venda_id), cobranca.responsavel, cobranca.observacao, cobranca.data]);
+    }
+  });
+}
+
+export async function salvarCobrancaLocal(banco, cobranca) {
+  await banco.runAsync(`
+    INSERT OR REPLACE INTO cobrancas_cache
+      (id, cliente_id, cliente, venda_id, responsavel, observacao, data)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `, [String(cobranca.id), String(cobranca.cliente_id), cobranca.cliente ?? '',
+    cobranca.venda_id == null ? null : String(cobranca.venda_id), cobranca.responsavel,
+    cobranca.observacao, cobranca.data ?? new Date().toISOString()]);
+}
+
+export async function listarDevolucoesSalvas(banco) {
+  return banco.getAllAsync('SELECT * FROM devolucoes_cache ORDER BY data DESC, id DESC');
+}
+
+export async function substituirDevolucoesSalvas(banco, devolucoes) {
+  await banco.withTransactionAsync(async () => {
+    for (const devolucao of devolucoes) {
+      await banco.runAsync(`
+        INSERT OR REPLACE INTO devolucoes_cache
+          (id, venda_id, cliente, motivo, responsavel, valor, data, item_venda_id, produto_id, produto, quantidade, valor_item)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `, [String(devolucao.id), String(devolucao.venda_id), devolucao.cliente ?? null, devolucao.motivo,
+        devolucao.responsavel, Number(devolucao.valor), devolucao.data, String(devolucao.item_venda_id),
+        String(devolucao.produto_id), devolucao.produto, Number(devolucao.quantidade), Number(devolucao.valor_item)]);
+    }
+  });
+}
+
+export async function salvarDevolucaoLocal(banco, devolucao) {
+  await banco.runAsync(`
+    INSERT OR REPLACE INTO devolucoes_cache
+      (id, venda_id, cliente, motivo, responsavel, valor, data, item_venda_id, produto_id, produto, quantidade, valor_item)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, [String(devolucao.id), String(devolucao.venda_id), devolucao.cliente ?? null, devolucao.motivo,
+    devolucao.responsavel, Number(devolucao.valor), devolucao.data ?? new Date().toISOString(),
+    String(devolucao.item_venda_id), String(devolucao.produto_id), devolucao.produto,
+    Number(devolucao.quantidade), Number(devolucao.valor_item ?? devolucao.valor)]);
+}
+
+export async function listarAjustesEstoqueSalvos(banco) {
+  return banco.getAllAsync('SELECT * FROM ajustes_estoque_cache ORDER BY data DESC, id DESC');
+}
+
+export async function substituirAjustesEstoqueSalvos(banco, ajustes) {
+  await banco.withTransactionAsync(async () => {
+    for (const ajuste of ajustes) {
+      await banco.runAsync(`
+        INSERT OR REPLACE INTO ajustes_estoque_cache
+          (id, produto_id, produto, variacao, motivo, responsavel, data)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `, [String(ajuste.id), String(ajuste.produto_id), ajuste.produto, Number(ajuste.variacao),
+        ajuste.motivo, ajuste.responsavel, ajuste.data]);
+    }
+  });
+}
+
+export async function salvarAjusteEstoqueLocal(banco, ajuste) {
+  await banco.runAsync(`
+    INSERT OR REPLACE INTO ajustes_estoque_cache
+      (id, produto_id, produto, variacao, motivo, responsavel, data)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `, [String(ajuste.id), String(ajuste.produto_id), ajuste.produto, Number(ajuste.variacao),
+    ajuste.motivo, ajuste.responsavel, ajuste.data ?? new Date().toISOString()]);
+}
+
+export async function listarHistoricoSalvo(banco) {
+  return banco.getAllAsync('SELECT * FROM historico_cache ORDER BY data DESC, id DESC');
+}
+
+export async function substituirHistoricoSalvo(banco, registros) {
+  await banco.withTransactionAsync(async () => {
+    for (const registro of registros) {
+      await banco.runAsync(`
+        INSERT OR REPLACE INTO historico_cache
+          (id, entidade, entidade_id, acao, descricao, responsavel, data)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `, [String(registro.id), registro.entidade, String(registro.entidade_id), registro.acao,
+        registro.descricao, registro.responsavel, registro.data]);
+    }
+  });
+}

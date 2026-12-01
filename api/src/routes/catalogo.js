@@ -1,6 +1,7 @@
 import { ApiError, validarId, validarTexto } from '../lib/validacao.js';
 import { banco } from '../database/database.js';
 import { Router } from 'express';
+import { registrarHistorico } from '../lib/historico.js';
 
 export function criarRotasCatalogo(tabela, campos) {
   const rotas = Router();
@@ -27,6 +28,7 @@ export function criarRotasCatalogo(tabela, campos) {
     const parametros = campos.map(() => '?').join(', ');
     const resultado = banco.prepare(`INSERT INTO ${tabela} (${colunas}) VALUES (${parametros})`).run(...valores);
     const registro = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} WHERE id = ?`).get(Number(resultado.lastInsertRowid));
+    registrarHistorico({ entidade: tabela.toUpperCase(), entidadeId: registro.id, acao: 'CRIADO', descricao: `Cadastro em ${tabela} criado.` });
     res.status(201).json({ data: converter(registro) });
   });
 
@@ -37,6 +39,7 @@ export function criarRotasCatalogo(tabela, campos) {
     const resultado = banco.prepare(`UPDATE ${tabela} SET ${atualizacao} WHERE id = ?`).run(...valores, id);
     if (resultado.changes === 0) throw new ApiError(404, 'NAO_ENCONTRADO', 'Cadastro não encontrado.');
     const registro = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} WHERE id = ?`).get(id);
+    registrarHistorico({ entidade: tabela.toUpperCase(), entidadeId: id, acao: 'ATUALIZADO', descricao: `Cadastro em ${tabela} atualizado.` });
     res.status(200).json({ data: converter(registro) });
   });
 
@@ -44,6 +47,7 @@ export function criarRotasCatalogo(tabela, campos) {
     const id = validarId(req.params.id);
     const resultado = banco.prepare(`DELETE FROM ${tabela} WHERE id = ?`).run(id);
     if (resultado.changes === 0) throw new ApiError(404, 'NAO_ENCONTRADO', 'Cadastro não encontrado.');
+    registrarHistorico({ entidade: tabela.toUpperCase(), entidadeId: id, acao: 'EXCLUIDO', descricao: `Cadastro em ${tabela} excluído.` });
     res.status(200).json({ data: { id, removido: true } });
   });
   return rotas;

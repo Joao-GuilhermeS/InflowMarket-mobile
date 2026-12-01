@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { banco } from '../database/database.js';
 import { ApiError, validarId } from '../lib/validacao.js';
+import { registrarHistorico } from '../lib/historico.js';
+import { executarTransacao } from '../lib/transacao.js';
 import { listarVendas, obterVendaDetalhada } from './vendas.js';
 
 export const financeiroRouter = Router();
@@ -56,7 +58,7 @@ financeiroRouter.post('/pagamentos', (req, res) => {
     throw new ApiError(400, 'VALOR_ACIMA_DO_SALDO', 'O pagamento não pode superar o saldo em aberto do cliente.');
   }
 
-  const registrar = banco.transaction(() => {
+  const resultado = executarTransacao(() => {
     const pagamento = banco.prepare(`
       INSERT INTO pagamentos (cliente_id, valor, forma, observacao) VALUES (?, ?, ?, ?)
     `).run(clienteId, valor, forma, observacao);
@@ -72,10 +74,10 @@ financeiroRouter.post('/pagamentos', (req, res) => {
       aplicacoes.push({ venda_id: conta.id, valor: aplicado });
       restante -= aplicado;
     }
+    registrarHistorico({ entidade: 'PAGAMENTO', entidadeId: pagamentoId, acao: 'REGISTRADO', descricao: `Recebimento de ${valor.toFixed(2)} aplicado a ${aplicacoes.length} venda(s).` });
     return { pagamentoId, aplicacoes };
   });
 
-  const resultado = registrar();
   res.status(201).json({ data: { id: resultado.pagamentoId, cliente_id: clienteId, valor, forma, aplicacoes: resultado.aplicacoes } });
 });
 

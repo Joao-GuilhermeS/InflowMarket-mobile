@@ -32,4 +32,4 @@ As telas chamam os serviços; serviços validam e coordenam as requisições HTT
 
 O encadeamento usado no app é **View → Service → Repository → SQLite**. O `expo-sqlite` mantém os registros após o encerramento do app. A API Express também persiste no SQLite do servidor para cumprir a parte de API REST do trabalho. Não há autenticação na versão acadêmica; portanto, SecureStore não é necessário. AsyncStorage também foi omitido porque os dados implementados são relacionais e ficam no SQLite.
 
-O aplicativo exibe carregamento, erro, lista vazia, validação e confirmação nas operações principais. A tela de romaneio prepara o resumo dos itens para compartilhar usando o recurso nativo do dispositivo.
+O aplicativo exibe carregamento, erro, lista vazia, validação e confirmação nas operações principais. A tela de romaneio prepara o resumo dos itens para compartilhar usando o recurso nativo do dispositivo. Cobranças, devoluções, ajustes de estoque e eventos relevantes também são registrados e consultáveis no app.

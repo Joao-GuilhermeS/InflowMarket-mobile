@@ -83,7 +83,51 @@ banco.exec(`
     venda_id INTEGER NOT NULL REFERENCES vendas(id),
     valor REAL NOT NULL CHECK (valor > 0)
   );
+  CREATE TABLE IF NOT EXISTS cobrancas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+    venda_id INTEGER REFERENCES vendas(id),
+    responsavel TEXT NOT NULL,
+    observacao TEXT NOT NULL,
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS devolucoes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venda_id INTEGER NOT NULL REFERENCES vendas(id),
+    motivo TEXT NOT NULL,
+    responsavel TEXT NOT NULL,
+    valor REAL NOT NULL CHECK (valor > 0),
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS itens_devolucao (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    devolucao_id INTEGER NOT NULL REFERENCES devolucoes(id) ON DELETE CASCADE,
+    item_venda_id INTEGER NOT NULL REFERENCES itens_venda(id),
+    produto_id INTEGER NOT NULL REFERENCES produtos(id),
+    quantidade REAL NOT NULL CHECK (quantidade > 0),
+    valor REAL NOT NULL CHECK (valor > 0)
+  );
+  CREATE TABLE IF NOT EXISTS ajustes_estoque (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    produto_id INTEGER NOT NULL REFERENCES produtos(id),
+    variacao REAL NOT NULL CHECK (variacao != 0),
+    motivo TEXT NOT NULL,
+    responsavel TEXT NOT NULL,
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS historico (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    entidade TEXT NOT NULL,
+    entidade_id INTEGER NOT NULL,
+    acao TEXT NOT NULL,
+    descricao TEXT NOT NULL,
+    responsavel TEXT NOT NULL DEFAULT 'Aplicativo',
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
   CREATE INDEX IF NOT EXISTS idx_vendas_data ON vendas (data DESC);
   CREATE INDEX IF NOT EXISTS idx_vendas_cliente ON vendas (cliente_id, data, id);
   CREATE INDEX IF NOT EXISTS idx_aplicacoes_venda ON pagamento_aplicacoes (venda_id);
+  CREATE INDEX IF NOT EXISTS idx_cobrancas_cliente_data ON cobrancas (cliente_id, data DESC);
+  CREATE INDEX IF NOT EXISTS idx_devolucoes_venda ON devolucoes (venda_id, data DESC);
+  CREATE INDEX IF NOT EXISTS idx_historico_data ON historico (data DESC, id DESC);
 `);

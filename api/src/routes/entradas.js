@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { banco } from '../database/database.js';
 import { ApiError, validarId } from '../lib/validacao.js';
+import { registrarHistorico } from '../lib/historico.js';
+import { executarTransacao } from '../lib/transacao.js';
 
 export const entradasRouter = Router();
 
@@ -30,11 +32,12 @@ entradasRouter.post('/', (req, res) => {
   const produto = banco.prepare('SELECT id FROM produtos WHERE id = ?').get(produtoId);
   if (!fornecedor || !produto) throw new ApiError(404, 'RELACAO_NAO_ENCONTRADA', 'Informe um fornecedor e um produto cadastrados.');
 
-  const criarEntrada = banco.transaction(() => {
+  const criarEntrada = () => executarTransacao(() => {
     const entrada = banco.prepare('INSERT INTO entradas (fornecedor_id) VALUES (?)').run(fornecedorId);
     const entradaId = Number(entrada.lastInsertRowid);
     banco.prepare('INSERT INTO itens_entrada (entrada_id, produto_id, quantidade) VALUES (?, ?, ?)').run(entradaId, produtoId, quantidade);
     banco.prepare('UPDATE produtos SET quantidade_estoque = quantidade_estoque + ? WHERE id = ?').run(quantidade, produtoId);
+    registrarHistorico({ entidade: 'ENTRADA', entidadeId: entradaId, acao: 'REGISTRADA', descricao: `Entrada de ${quantidade} unidade(s) do produto #${produtoId}.` });
     return entradaId;
   });
 
@@ -71,14 +74,13 @@ entradasRouter.put('/:id', (req, res) => {
   const produto = banco.prepare('SELECT id FROM produtos WHERE id = ?').get(produtoId);
   if (!fornecedor || !produto) throw new ApiError(404, 'RELACAO_NAO_ENCONTRADA', 'Informe um fornecedor e um produto cadastrados.');
 
-  const atualizar = banco.transaction(() => {
+  executarTransacao(() => {
     banco.prepare('UPDATE produtos SET quantidade_estoque = quantidade_estoque - ? WHERE id = ?').run(atual.quantidade, atual.produto_id);
     banco.prepare('UPDATE produtos SET quantidade_estoque = quantidade_estoque + ? WHERE id = ?').run(quantidade, produtoId);
     banco.prepare('UPDATE entradas SET fornecedor_id = ? WHERE id = ?').run(fornecedorId, id);
     banco.prepare('UPDATE itens_entrada SET produto_id = ?, quantidade = ? WHERE entrada_id = ?').run(produtoId, quantidade, id);
+    registrarHistorico({ entidade: 'ENTRADA', entidadeId: id, acao: 'ATUALIZADA', descricao: `Entrada recalculada para ${quantidade} unidade(s) do produto #${produtoId}.` });
   });
-  atualizar();
-
   const entrada = banco.prepare(`
     SELECT entradas.id, entradas.criada_em, entradas.fornecedor_id,
       itens_entrada.produto_id, fornecedores.nome AS fornecedor,
@@ -101,10 +103,10 @@ entradasRouter.delete('/:id', (req, res) => {
   `).get(id);
   if (!atual) throw new ApiError(404, 'ENTRADA_NAO_ENCONTRADA', 'Entrada não encontrada.');
 
-  const excluir = banco.transaction(() => {
+  executarTransacao(() => {
     banco.prepare('UPDATE produtos SET quantidade_estoque = quantidade_estoque - ? WHERE id = ?').run(atual.quantidade, atual.produto_id);
     banco.prepare('DELETE FROM entradas WHERE id = ?').run(id);
+    registrarHistorico({ entidade: 'ENTRADA', entidadeId: id, acao: 'EXCLUIDA', descricao: `Entrada removida; ${atual.quantidade} unidade(s) retornaram do estoque.` });
   });
-  excluir();
   res.status(200).json({ data: { id, removida: true } });
 });

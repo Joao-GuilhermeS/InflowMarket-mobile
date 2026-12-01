@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { banco } from '../database/database.js';
 import { ApiError, validarId } from '../lib/validacao.js';
+import { registrarHistorico } from '../lib/historico.js';
+import { executarTransacao } from '../lib/transacao.js';
 
 export const vendasRouter = Router();
 
@@ -8,7 +10,7 @@ function resumoVenda(id) {
   return banco.prepare(`
     SELECT vendas.id, vendas.cliente_id, clientes.nome AS cliente, vendas.data,
       vendas.vence_em, vendas.total, vendas.forma_pagamento, vendas.prazo_dias,
-      COALESCE(SUM(pagamento_aplicacoes.valor), 0) AS valor_pago,
+      MIN(vendas.total, COALESCE(SUM(pagamento_aplicacoes.valor), 0)) AS valor_pago,
       MAX(vendas.total - COALESCE((
         SELECT SUM(aplicacao.valor) FROM pagamento_aplicacoes AS aplicacao
         WHERE aplicacao.venda_id = vendas.id
@@ -97,7 +99,7 @@ vendasRouter.post('/', (req, res) => {
   if (total <= 0) throw new ApiError(400, 'TOTAL_INVALIDO', 'O total da venda deve ser maior que zero.');
   const venceEm = prazo > 0 ? new Date(Date.now() + prazo * 86400000).toISOString().slice(0, 10) : null;
 
-  const criarVenda = banco.transaction(() => {
+  const criarVenda = () => executarTransacao(() => {
     const resultado = banco.prepare(`
       INSERT INTO vendas (cliente_id, vence_em, total, forma_pagamento, prazo_dias)
       VALUES (?, ?, ?, ?, ?)
@@ -124,6 +126,7 @@ vendasRouter.post('/', (req, res) => {
       banco.prepare('INSERT INTO pagamento_aplicacoes (pagamento_id, venda_id, valor) VALUES (?, ?, ?)')
         .run(Number(pagamento.lastInsertRowid), vendaId, total);
     }
+    registrarHistorico({ entidade: 'VENDA', entidadeId: vendaId, acao: 'CRIADA', descricao: `Venda registrada no valor de ${total.toFixed(2)}.` });
     return vendaId;
   });
 
