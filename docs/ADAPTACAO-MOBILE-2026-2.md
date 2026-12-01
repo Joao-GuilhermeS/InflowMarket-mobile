@@ -66,6 +66,7 @@ Funcionalidades:
 - [x] SQLite no dispositivo para cadastros, movimentos, contas e pagamentos; leitura local quando a API não responde e há dados sincronizados.
 - [x] Arquitetura View → Service → Repository → SQLite e SQL parametrizado.
 - [x] Validação de dados e estados de carregamento, sucesso, lista vazia e falha nas telas principais.
+- [x] Aviso global para falha de conexão ou resposta inválida da API, preservando a consulta ao cache local quando disponível.
 - [x] README com instalação, configuração e execução da API e aplicativo.
 - [ ] Demonstrar em dispositivo/emulador e preparar a apresentação oral.
 

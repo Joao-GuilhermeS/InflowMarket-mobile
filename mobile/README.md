@@ -28,7 +28,7 @@ npx expo start
 
 ## Persistência e camadas
 
-As telas chamam os serviços; serviços validam e coordenam as requisições HTTP; o repositório concentra as consultas SQL parametrizadas; o SQLite guarda os dados estruturados no dispositivo. Produtos, fornecedores, entradas, clientes, usuários, vendas, itens, contas a receber e pagamentos ficam sincronizados no banco local. Em cada leitura, o app tenta a API e usa a cópia local quando a rede falha. As operações de escrita exigem a API ativa e, após a confirmação, atualizam o SQLite local.
+As telas chamam os serviços; serviços validam e coordenam as requisições HTTP; o repositório concentra as consultas SQL parametrizadas; o SQLite guarda os dados estruturados no dispositivo. Produtos, fornecedores, entradas, clientes, usuários, vendas, itens, contas a receber e pagamentos ficam sincronizados no banco local. Em cada leitura, o app tenta a API e usa a cópia local quando a rede falha. Um aviso no topo das telas informa quando há falha de conexão ou resposta inválida; as operações de escrita exigem a API ativa e, após a confirmação, atualizam o SQLite local.
 
 O encadeamento usado no app é **View → Service → Repository → SQLite**. O `expo-sqlite` mantém os registros após o encerramento do app. A API Express também persiste no SQLite do servidor para cumprir a parte de API REST do trabalho. Não há autenticação na versão acadêmica; portanto, SecureStore não é necessário. AsyncStorage também foi omitido porque os dados implementados são relacionais e ficam no SQLite.
 
