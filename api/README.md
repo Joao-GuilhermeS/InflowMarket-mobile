@@ -1,59 +1,42 @@
-# API do InflowMarket Mobile
+# API InflowMarket
 
-API acadêmica em Node.js e Express. O banco continua sendo o PostgreSQL do Supabase já utilizado pelo InflowMarket.
+API REST para o aplicativo React Native. O servidor usa Node.js, Express e SQLite local; não precisa de conta ou serviço externo.
 
-## Configuração
+## Requisitos
 
-Requisitos: Node.js 22 ou superior e acesso ao projeto Supabase.
+- Node.js 22.13 ou superior
+- npm
 
-```powershell
-cd api
-npm ci
-Copy-Item .env.example .env
+## Executar
+
+```bash
+npm install
 npm run dev
 ```
 
-Preencha `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no `.env`. Não use uma chave `service_role` ou `secret` no aplicativo mobile.
+A API inicia em `http://localhost:3000`. O banco é criado automaticamente em `api/data/inflowmarket.db` e continua salvo entre reinicializações.
 
-## Recursos
+## Rotas
 
-Todas as respostas usam JSON. As rotas de dados exigem `Authorization: Bearer <token>` de uma sessão autenticada do Supabase.
+| Método | Caminho | Uso |
+| --- | --- | --- |
+| GET | `/api/health` | Verificar servidor |
+| GET, POST | `/api/produtos` | Listar e cadastrar produtos |
+| GET, PUT, DELETE | `/api/produtos/:id` | Consultar, atualizar e remover produto |
+| GET, POST | `/api/fornecedores` | Listar e cadastrar fornecedores |
+| GET, PUT, DELETE | `/api/fornecedores/:id` | Consultar, atualizar e remover fornecedor |
+| GET, POST | `/api/entradas` | Consultar entradas e registrar reposição |
 
-| Método e rota | Uso |
-|---|---|
-| `GET /api/health` | Verifica se a API está ativa. |
-| `GET /api/produtos` | Lista produtos acessíveis pelo usuário. |
-| `GET /api/produtos/:id` | Consulta um produto. |
-| `POST /api/produtos` | Cadastra um produto. |
-| `PUT /api/produtos/:id` | Atualiza um produto. |
-| `PATCH /api/produtos/:id` | Atualiza somente os campos enviados de um produto. |
-| `DELETE /api/produtos/:id` | Remove um produto. |
-| `GET /api/fornecedores` | Lista fornecedores. |
-| `GET /api/fornecedores/:id` | Consulta um fornecedor. |
-| `POST /api/fornecedores` | Cadastra um fornecedor. |
-| `PUT /api/fornecedores/:id` | Atualiza um fornecedor. |
-| `PATCH /api/fornecedores/:id` | Atualiza somente os campos enviados de um fornecedor. |
-| `DELETE /api/fornecedores/:id` | Remove um fornecedor. |
-| `GET /api/entradas` | Lista entradas de mercadorias. |
-| `GET /api/entradas/:id` | Consulta entrada, fornecedor e itens/produtos. |
-| `POST /api/entradas` | Abre uma entrada para um fornecedor. |
-| `POST /api/entradas/:id/itens` | Adiciona produto, quantidade e custo à entrada aberta. |
-| `PUT /api/entradas/:id` | Atualiza fornecedor e observação de uma entrada aberta. |
-| `DELETE /api/entradas/:id` | Remove uma entrada ainda aberta. |
-| `POST /api/entradas/:id/finalizar` | Finaliza a entrada e atualiza o estoque pela função já existente. |
+As respostas usam JSON no formato `{ "data": ... }`. Erros usam `{ "error": { "code": ..., "message": ... } }` e status HTTP adequados. Os campos são validados e as consultas ao SQLite usam parâmetros.
 
-Operações de cadastro e alteração exigem o perfil adequado e continuam sujeitas às políticas RLS do Supabase. Entradas só podem ser editadas ou removidas enquanto estiverem abertas.
-
-Os endpoints de atualização usam `PUT` com os campos obrigatórios do cadastro ou `PATCH` com um ou mais campos permitidos. Campos desconhecidos e atualizações vazias são rejeitados. Respostas de erro seguem o formato `{ "error": { "code": "...", "message": "..." } }`; respostas de sucesso seguem `{ "data": ... }`.
-
-## Exemplo de dados
+Exemplo de produto:
 
 ```json
-{
-  "nome": "Tomate italiano",
-  "descricao": "Caixa para venda na feira",
-  "unidade": "kg"
-}
+{ "nome": "Tomate", "descricao": "Tomate italiano", "unidade": "kg", "quantidade_estoque": 12 }
 ```
 
-Uma entrada começa com `fornecedor_id` e, opcionalmente, `observacao`. Depois, cada item é adicionado com `produto_id`, `quantidade` e `custo_unitario`; por fim, a rota de finalização registra a movimentação de estoque.
+Exemplo de entrada (depois de criar fornecedor e produto):
+
+```json
+{ "fornecedor_id": 1, "produto_id": 1, "quantidade": 8 }
+```

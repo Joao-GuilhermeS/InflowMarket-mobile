@@ -1,39 +1,47 @@
-## Identificação da Equipe
+# InflowMarket Mobile — Trabalho de Extensão
 
-Disciplina: Programação para Dispositivos Móveis  
-Período: 2026.2  
-Projeto: InflowMarket Mobile — Gestão comercial para feirantes
-Equipe: [número da equipe]
+Aplicativo de gestão para feirantes, adaptado para Programação para Dispositivos Móveis. O app reaproveita os módulos do InflowMarket e usa **React Native com Expo**, **JavaScript**, **API REST em Node.js/Express** e **SQLite**.
 
-| Nome completo | Matrícula | Turma | Turno | GitHub |
-|---|---|---|---|---|
-| [preencher] | [preencher] | [preencher] | [preencher] | [@usuário] |
+## Persistência
 
-### Descrição do projeto
+O aplicativo usa SQLite local com Expo para manter o catálogo disponível após fechar e abrir o app. A API grava os dados em um arquivo SQLite próprio. Assim, o fluxo dos produtos pode sincronizar com a API e consultar o cache local quando estiver sem conexão. As consultas usam parâmetros e a implementação separa telas, serviços, repositórios e banco.
 
-Feirantes precisam organizar produtos, clientes, vendas, estoque e cobranças sem depender de controles separados. O InflowMarket centraliza essas operações; a adaptação mobile reaproveita as telas e os fluxos do SaaS para que o responsável acompanhe cadastros, registre vendas e entradas, consulte o financeiro e gere romaneios pelo aplicativo. O SaaS original usa React, Vite, TypeScript e Supabase; esta adaptação acrescenta a API Node.js/Express e implementa o cliente móvel em React Native/Expo conforme os trabalhos da disciplina.
+## Executar
 
-### API REST
+### API
 
-**Tecnologias:** Node.js, Express, Supabase JavaScript e PostgreSQL.  
-**Execução:** consulte [api/README.md](api/README.md) para instalação, variáveis de ambiente e comandos.  
-**Entidades:** `produto`, `fornecedor`, `entrada_mercadoria` e `item_entrada`. A entrada relaciona fornecedor e produtos.  
-**Endpoints:** `GET`, `POST`, `PUT`, `PATCH` e `DELETE /api/produtos`; `GET`, `POST`, `PUT`, `PATCH` e `DELETE /api/fornecedores`; `GET`, `POST`, `PUT` e `DELETE /api/entradas`; `POST /api/entradas/:id/itens`; `POST /api/entradas/:id/finalizar`; `GET /api/health`. As rotas de dados retornam JSON e exigem `Authorization: Bearer <token>`.
-**Validações:** autenticação, UUIDs, campos obrigatórios, tipos, comprimentos de texto, números positivos, vínculos ao tenant e estado aberto da entrada. Erros são devolvidos em JSON com código HTTP.  
-**Status HTTP:** `200` consulta/atualização, `201` cadastro, `400` entrada inválida, `401` sessão ausente/inválida, `403` perfil sem permissão, `404` rota ou registro inexistente, `409` conflito, `422` entrada não finalizável e `500` falha inesperada.  
-**Persistência:** PostgreSQL no Supabase, usando o token do usuário para manter as políticas RLS do sistema.
+```bash
+cd api
+npm install
+npm run dev
+```
 
-**Estado:** API REST para produtos, fornecedores e entradas implementada localmente. O app Expo tem autenticação Supabase com sessão persistente e CRUD real de produtos pela API; os demais módulos e endpoints ainda serão conectados.
-**Execução do aplicativo:** instalação e configuração estão em [mobile/README.md](mobile/README.md).
+### Aplicativo
 
-### Aplicação mobile
+```bash
+cd mobile
+npm install
+```
 
-Tecnologia: React Native com Expo, conforme a Etapa 2. O app tem telas e navegação para os módulos originais, login persistido e CRUD de produtos integrado pela API.
-Protótipo: [adicionar link acessível com pelo menos três telas]. A proposta das telas está no app em `mobile/src/app/`; o link público do protótipo ainda será definido.
+Crie `mobile/.env` usando `mobile/.env.example` e ajuste `EXPO_PUBLIC_API_URL` para o endereço da API acessível pelo dispositivo. Em Android Emulator, use `http://10.0.2.2:3000`; em celular físico, use o IP local do computador.
 
-### Organização Git
+```bash
+npx expo start
+```
 
-Repositório de entrega: [Joao-GuilhermeS/InflowMarket-mobile](https://github.com/Joao-GuilhermeS/InflowMarket-mobile). `main`: versão estável/entregável. `develop`: integração do desenvolvimento. `feature/*`: funcionalidades específicas.
-**Contribuições:** o histórico original do InflowMarket foi preservado como origem do código. As etapas estão registradas em branches e commits próprios: [API inicial](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/7d5dc70), [estrutura React Native](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/5bbbfb3), [PATCH na API](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/e657381) e [autenticação + CRUD de produtos](https://github.com/Joao-GuilhermeS/InflowMarket-mobile/commit/68d9d3e); todas foram integradas em `develop`.
+## Módulo demonstrável
 
-Consulte o [plano de adaptação](docs/ADAPTACAO-MOBILE-2026-2.md) e as instruções da [API](api/README.md).
+Produtos: listar, cadastrar, editar e excluir pela interface; os dados vêm da API Express e ficam em cache local SQLite. A API também oferece cadastro de fornecedores e registro de entradas relacionadas a fornecedor e produto.
+
+## Organização da entrega
+
+- `api/`: servidor Express, rotas, validação e banco SQLite do servidor.
+- `mobile/src/app/`: telas e navegação do aplicativo.
+- `mobile/src/services/`: chamadas HTTP e regras de sincronização.
+- `mobile/src/repositories/`: acesso aos dados locais com consultas parametrizadas.
+- `mobile/src/database/`: criação da estrutura SQLite do aplicativo.
+- `docs/ADAPTACAO-MOBILE-2026-2.md`: etapas, critérios e progresso.
+
+## Histórico
+
+O histórico herdado do InflowMarket foi preservado como o usuário solicitou. As alterações para a atividade são desenvolvidas e registradas em commits novos no repositório `Joao-GuilhermeS/InflowMarket-mobile`, usando as branches de trabalho e integração já existentes.

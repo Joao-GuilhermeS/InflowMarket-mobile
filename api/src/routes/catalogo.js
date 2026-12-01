@@ -1,138 +1,72 @@
-import { Router } from 'express'
-import { requireAuth } from '../middleware/require-auth.js'
-import { ApiError } from '../middleware/errors.js'
-import { getTenantId, requireManager, requireText, requireUuid } from '../lib/validation.js'
+import { ApiError, validarId, validarTexto } from '../lib/validacao.js';
+import { banco } from '../database/database.js';
+import { Router } from 'express';
 
-function createCatalogRouter({ table, fields, requiredFields }) {
-  const router = Router()
-  router.use(requireAuth)
+function criarRotasCatalogo(tabela, campos) {
+  const rotas = Router();
+  const colunaLista = campos.map((campo) => campo.nome).join(', ');
+  const converter = (registro) => tabela === 'produtos'
+    ? { ...registro, ativo: Boolean(registro.ativo) }
+    : registro;
 
-  router.get('/', async (req, res) => {
-    let query = req.supabase.from(table).select('*').order('nome')
-    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
+  rotas.get('/', (req, res) => {
+    const registros = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} ORDER BY nome COLLATE NOCASE`).all();
+    res.status(200).json({ data: registros.map(converter) });
+  });
 
-    const { data, error } = await query
-    if (error) throw error
-    return res.status(200).json({ data: data ?? [] })
-  })
+  rotas.get('/:id', (req, res) => {
+    const id = validarId(req.params.id);
+    const registro = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} WHERE id = ?`).get(id);
+    if (!registro) throw new ApiError(404, 'NAO_ENCONTRADO', 'Cadastro não encontrado.');
+    res.status(200).json({ data: converter(registro) });
+  });
 
-  router.get('/:id', async (req, res) => {
-    const id = requireUuid(req.params.id)
-    let query = req.supabase.from(table).select('*').eq('id', id)
-    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
+  rotas.post('/', (req, res) => {
+    const valores = campos.map((campo) => campo.ler(req.body?.[campo.nome]));
+    const colunas = campos.map((campo) => campo.nome).join(', ');
+    const parametros = campos.map(() => '?').join(', ');
+    const resultado = banco.prepare(`INSERT INTO ${tabela} (${colunas}) VALUES (${parametros})`).run(...valores);
+    const registro = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} WHERE id = ?`).get(Number(resultado.lastInsertRowid));
+    res.status(201).json({ data: converter(registro) });
+  });
 
-    const { data, error } = await query.maybeSingle()
-    if (error) throw error
-    if (!data) throw new ApiError(404, 'RECORD_NOT_FOUND', 'Registro não encontrado.')
-    return res.status(200).json({ data })
-  })
+  rotas.put('/:id', (req, res) => {
+    const id = validarId(req.params.id);
+    const valores = campos.map((campo) => campo.ler(req.body?.[campo.nome]));
+    const atualizacao = campos.map((campo) => `${campo.nome} = ?`).join(', ');
+    const resultado = banco.prepare(`UPDATE ${tabela} SET ${atualizacao} WHERE id = ?`).run(...valores, id);
+    if (resultado.changes === 0) throw new ApiError(404, 'NAO_ENCONTRADO', 'Cadastro não encontrado.');
+    const registro = banco.prepare(`SELECT id, ${colunaLista} FROM ${tabela} WHERE id = ?`).get(id);
+    res.status(200).json({ data: converter(registro) });
+  });
 
-  router.post('/', async (req, res) => {
-    requireManager(req.profile)
-    const record = readFields(req.body, fields, requiredFields)
-    record.tenant_id = getTenantId(req.profile, req.body?.tenant_id)
-
-    const { data, error } = await req.supabase.from(table).insert(record).select('*').single()
-    if (error) throw error
-    return res.status(201).json({ data })
-  })
-
-  router.put('/:id', async (req, res) => {
-    requireManager(req.profile)
-    const id = requireUuid(req.params.id)
-    const record = readFields(req.body, fields, requiredFields)
-    let query = req.supabase.from(table).update(record).eq('id', id)
-    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
-
-    const { data, error } = await query.select('*').maybeSingle()
-    if (error) throw error
-    if (!data) throw new ApiError(404, 'RECORD_NOT_FOUND', 'Registro não encontrado.')
-    return res.status(200).json({ data })
-  })
-
-  router.patch('/:id', async (req, res) => {
-    requireManager(req.profile)
-    const id = requireUuid(req.params.id)
-    const record = readFields(req.body, fields, [], true, requiredFields)
-    let query = req.supabase.from(table).update(record).eq('id', id)
-    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
-
-    const { data, error } = await query.select('*').maybeSingle()
-    if (error) throw error
-    if (!data) throw new ApiError(404, 'RECORD_NOT_FOUND', 'Registro não encontrado.')
-    return res.status(200).json({ data })
-  })
-
-  router.delete('/:id', async (req, res) => {
-    requireManager(req.profile)
-    const id = requireUuid(req.params.id)
-    let query = req.supabase.from(table).delete().eq('id', id)
-    if (req.profile.tenant_id) query = query.eq('tenant_id', req.profile.tenant_id)
-
-    const { data, error } = await query.select('id').maybeSingle()
-    if (error) throw error
-    if (!data) throw new ApiError(404, 'RECORD_NOT_FOUND', 'Registro não encontrado.')
-    return res.status(200).json({ data: { id: data.id, removido: true } })
-  })
-
-  return router
+  rotas.delete('/:id', (req, res) => {
+    const id = validarId(req.params.id);
+    const resultado = banco.prepare(`DELETE FROM ${tabela} WHERE id = ?`).run(id);
+    if (resultado.changes === 0) throw new ApiError(404, 'NAO_ENCONTRADO', 'Cadastro não encontrado.');
+    res.status(200).json({ data: { id, removido: true } });
+  });
+  return rotas;
 }
 
-function readFields(body, fields, requiredFields, partial = false, nonEmptyFields = []) {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    throw new ApiError(400, 'INVALID_BODY', 'Envie um objeto JSON no corpo da requisição.')
-  }
+export const produtosRouter = criarRotasCatalogo('produtos', [
+  { nome: 'nome', ler: (valor) => validarTexto(valor, 'nome', true, 150) },
+  { nome: 'descricao', ler: (valor) => validarTexto(valor, 'descricao', false, 2000) },
+  { nome: 'unidade', ler: (valor) => validarTexto(valor, 'unidade', true, 30) },
+  { nome: 'quantidade_estoque', ler: (valor) => {
+    if (valor === undefined) return 0;
+    if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0) throw new ApiError(400, 'CAMPO_INVALIDO', 'quantidade_estoque deve ser um número não negativo.');
+    return valor;
+  } },
+  { nome: 'ativo', ler: (valor) => {
+    if (valor === undefined) return 1;
+    if (typeof valor !== 'boolean') throw new ApiError(400, 'CAMPO_INVALIDO', 'ativo deve ser verdadeiro ou falso.');
+    return valor ? 1 : 0;
+  } },
+]);
 
-  if (partial && Object.keys(body).some((field) => !Object.hasOwn(fields, field))) {
-    throw new ApiError(400, 'INVALID_FIELD', 'A atualização contém campos não permitidos.')
-  }
-
-  const record = {}
-  for (const field of requiredFields) record[field] = requireText(body[field], field, fields[field])
-  for (const field of nonEmptyFields) {
-    if (body[field] !== undefined) record[field] = requireText(body[field], field, fields[field])
-  }
-  for (const [field, maxLength] of Object.entries(fields)) {
-    if (requiredFields.includes(field) || nonEmptyFields.includes(field)) continue
-    if (body[field] !== undefined) {
-      if (field === 'ativo') {
-        if (typeof body[field] !== 'boolean') {
-          throw new ApiError(400, 'INVALID_FIELD', 'ativo deve ser verdadeiro ou falso.')
-        }
-        record[field] = body[field]
-      } else if (field === 'email') {
-        const email = body[field] === '' ? null : body[field]
-        if (email !== null && (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email))) {
-          throw new ApiError(400, 'INVALID_FIELD', 'email deve ser válido.')
-        }
-        record[field] = email
-      } else {
-        if (body[field] !== null && typeof body[field] !== 'string') {
-          throw new ApiError(400, 'INVALID_FIELD', `${field} deve ser um texto.`)
-        }
-        if (typeof body[field] === 'string' && body[field].length > maxLength) {
-          throw new ApiError(400, 'INVALID_FIELD', `${field} deve ter até ${maxLength} caracteres.`)
-        }
-        record[field] = body[field]
-      }
-    } else if (!partial && field !== 'ativo') {
-      record[field] = null
-    }
-  }
-  if (partial && Object.keys(record).length === 0) {
-    throw new ApiError(400, 'EMPTY_UPDATE', 'Informe ao menos um campo para atualizar.')
-  }
-  return record
-}
-
-export const produtosRouter = createCatalogRouter({
-  table: 'produto',
-  fields: { nome: 150, descricao: 2000, unidade: 30, ativo: 1 },
-  requiredFields: ['nome', 'unidade'],
-})
-
-export const fornecedoresRouter = createCatalogRouter({
-  table: 'fornecedor',
-  fields: { nome: 150, documento: 30, telefone: 30, email: 150, endereco: 2000, ativo: 1 },
-  requiredFields: ['nome'],
-})
+export const fornecedoresRouter = criarRotasCatalogo('fornecedores', [
+  { nome: 'nome', ler: (valor) => validarTexto(valor, 'nome', true, 150) },
+  { nome: 'telefone', ler: (valor) => validarTexto(valor, 'telefone', false, 30) },
+  { nome: 'email', ler: (valor) => validarTexto(valor, 'email', false, 150) },
+]);

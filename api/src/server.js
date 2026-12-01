@@ -1,6 +1,7 @@
-import { app } from './app.js'
-import { env } from './config/env.js'
+import 'dotenv/config';
+import { app } from './app.js';
 
-app.listen(env.port, '0.0.0.0', () => {
-  console.log(`API InflowMarket disponível na porta ${env.port}`)
-})
+const porta = Number(process.env.PORT || 3000);
+app.listen(porta, '0.0.0.0', () => {
+  console.log(`API InflowMarket disponível na porta ${porta}`);
+});
