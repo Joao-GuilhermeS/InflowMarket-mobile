@@ -41,7 +41,7 @@ Funcionalidades:
 - [x] Wireframe de cinco telas em [docs/prototipo/index.html](prototipo/index.html), relacionado ao fluxo e endpoints.
 - [x] Exemplos e roteiro de execução em [api/README.md](../api/README.md).
 - [x] Publicar e sincronizar o repositório de entrega com `main`, `develop` e branches de desenvolvimento.
-- [ ] Completar a identificação acadêmica da pessoa autora: turma e turno.
+- [x] Registrar a identificação individual e os dados fornecidos; turma e turno constam como “Não informado”, conforme orientação da pessoa autora.
 
 ## Etapa 2 — aplicativo mobile
 
@@ -85,5 +85,4 @@ O histórico herdado do InflowMarket foi mantido para atender à solicitação d
 
 ## Pendências acadêmicas
 
-- Turma e turno da pessoa autora; nome completo, matrícula e GitHub já foram informados.
 - Executar a demonstração em aparelho/emulador e preparar a fala de até 15 minutos.

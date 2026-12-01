@@ -10,7 +10,7 @@ Equipe: Individual — sem número de equipe
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
 |---|---|---|---|---|
-| João Guilherme Pinto Souza do Nascimento | 608584 | [informar turma] | [informar turno] | [@Joao-GuilhermeS](https://github.com/Joao-GuilhermeS) |
+| João Guilherme Pinto Souza do Nascimento | 608584 | Não informado | Não informado | [@Joao-GuilhermeS](https://github.com/Joao-GuilhermeS) |
 
 ### Descrição do projeto
 
