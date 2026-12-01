@@ -6,7 +6,7 @@ Período: 2026.2
 
 Projeto: InflowMarket Mobile — Gestão simplificada para feirantes e pequenos comerciantes
 
-Equipe: Individual — número: [informar número da equipe]
+Equipe: Individual — sem número de equipe
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
 |---|---|---|---|---|
