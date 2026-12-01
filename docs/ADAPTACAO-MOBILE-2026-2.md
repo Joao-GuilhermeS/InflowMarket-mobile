@@ -1,42 +1,73 @@
 # Adaptação do InflowMarket — Programação para Dispositivos Móveis 2026.2
 
-## Escopo acadêmico
+## Como interpretar os documentos
 
-O repositório adapta os módulos e fluxos do InflowMarket para as etapas da disciplina. As instruções acadêmicas são as dos PDFs da atividade; este documento registra como o código será organizado para atendê-las. A adaptação usa JavaScript, React Native/Expo, API REST Node.js/Express e persistência SQLite.
+Os PDFs determinam o que deve ser entregue nas Etapas 1 e 2. O escopo acadêmico abaixo define a versão reduzida que será demonstrada; os documentos `docs/requisitos/` e `docs/regras-negocio/` descrevem o SaaS original e não tornam obrigatória a implementação de todos os seus recursos nesta disciplina.
 
-## Etapa 1 — proposta e API REST
+## Escopo do projeto acadêmico
 
-A atividade pede uma API Node.js/Express com pelo menos duas entidades relacionadas, operações HTTP de consulta, criação, atualização e exclusão, JSON, status HTTP, validação, tratamento de erros e persistência. Também pede descrição do público, funcionalidades e entidades, fluxo de navegação e protótipo de pelo menos três telas.
+Público: feirantes e pequenos comerciantes que precisam controlar produtos e reposições de mercadoria. Caso de uso: o responsável cadastra um fornecedor e um produto, registra a quantidade recebida e consulta o novo estoque no painel e no catálogo.
 
-A API desta adaptação grava em SQLite local no servidor. Os recursos principais são produtos e fornecedores; entradas relacionam fornecedor e produto e atualizam o estoque. Rotas e execução estão documentadas em [api/README.md](../api/README.md).
+Funcionalidades da versão acadêmica:
+
+- painel com total de produtos, fornecedores, reposições e produtos com estoque baixo;
+- CRUD de produtos pela API e pelo aplicativo;
+- CRUD de fornecedores pela API e pelo aplicativo;
+- CRUD de entradas de mercadoria pela API e pelo aplicativo, relacionado a fornecedor e produto;
+- atualização transacional do estoque ao criar, editar ou excluir uma entrada;
+- navegação para as telas remanescentes do InflowMarket original, registradas como módulos fora do escopo demonstrável desta versão.
+
+## Etapa 1 — proposta, wireframe e API
+
+**Critérios do PDF:** definir problema, público, funcionalidades e entidades; implementar API Node.js/Express com pelo menos duas entidades relacionadas, GET, POST, PUT ou PATCH e DELETE, JSON, status HTTP, validação, tratamento de erros e persistência; apresentar fluxo e wireframe com pelo menos três telas; organizar main/develop/features.
+
+**Entrega neste repositório:**
+
+- [x] Proposta e caso de uso no README.
+- [x] Entidades relacionadas: fornecedor → entrada → item da entrada → produto.
+- [x] API Express para produtos, fornecedores e entradas, com SQLite no servidor.
+- [x] GET, POST, PUT e DELETE nos três recursos; JSON, validação e middleware de erro.
+- [x] Transação de entrada que altera estoque, e reversão ao editar/excluir a entrada.
+- [x] Wireframe de três telas em [docs/prototipo/index.html](prototipo/index.html), com fluxo e associação aos endpoints.
+- [x] Instruções de execução e exemplos em [api/README.md](../api/README.md).
+- [ ] Preencher dados reais da equipe e publicar/sincronizar o link final do repositório.
 
 ## Etapa 2 — aplicativo mobile
 
-A atividade pede aplicativo mobile navegável, consumo da API, operações pela interface, persistência entre reinicializações, validação e estados de carregamento, sucesso, lista vazia e erro, README e demonstração em dispositivo ou emulador.
+**Critérios do PDF:** implementar as telas planejadas, consumir a API via HTTP/JSON, permitir consulta/criação/edição/exclusão pela interface, manter os dados após reiniciar, validar formulários, mostrar carregamento/sucesso/vazio/erro, documentar instalação e demonstrar em dispositivo/emulador em até 15 minutos.
 
-O app usa React Native com Expo e JavaScript. O módulo Produtos implementa CRUD pela API e mantém cópia local em SQLite usando a separação View → Service → Repository → Database. O SQLite local dá suporte à leitura do catálogo offline. A API usa também SQLite para manter os registros do servidor após reiniciar.
+**Entrega neste repositório:**
 
-### Conteúdos de persistência aplicados
+- [x] React Native com Expo e JavaScript.
+- [x] Navegação mobile para a visão geral, produtos, fornecedores e entradas, além das demais telas do produto original.
+- [x] Produtos e fornecedores com CRUD via API e formulário móvel.
+- [x] Entradas com CRUD via API, seleção de fornecedor/produto e atualização transacional do estoque.
+- [x] SQLite no dispositivo para catálogo, fornecedores e histórico de entradas; consulta cache local quando a API não está acessível e há dados sincronizados.
+- [x] Organização View → Service → Repository → SQLite; SQL parametrizado.
+- [x] Estados de carregamento, sucesso, lista vazia, validação de campos e falha de conexão/API.
+- [x] README de instalação e configuração da API e do app.
+- [ ] Demonstrar o aplicativo executando em dispositivo/emulador e gravar/preparar o roteiro oral.
 
-- SQLite para dados estruturados e consultas relacionais.
-- Async/await e try/catch para operações assíncronas e falhas.
-- Consultas parametrizadas para operações de escrita e leitura.
-- CRUD separado entre telas, serviço, repositório e banco.
-- JSON nas requisições e respostas da API.
+A disciplina aborda AsyncStorage para preferências pequenas, SecureStore para tokens e SQLite para dados estruturados. Esta entrega não tem login nem token para guardar; por isso não adiciona armazenamento de segredo sem necessidade. Os cadastros e o histórico são estruturados e ficam em SQLite no dispositivo. A API também persiste em SQLite local para atender à Etapa 1.
 
-AsyncStorage e SecureStore ficam disponíveis como conteúdos da disciplina para preferências e informações sensíveis; esta fatia demonstrável não precisa de credenciais ou tokens, então usa SQLite para o catálogo.
+## Fluxo da demonstração
 
-## Organização das partes
+1. Abrir Visão geral e observar o resumo obtido da API.
+2. Cadastrar um fornecedor.
+3. Cadastrar um produto com estoque inicial.
+4. Registrar uma entrada, selecionando o fornecedor e o produto.
+5. Conferir a confirmação e a quantidade atualizada no catálogo/resumo.
+6. Editar e excluir um registro, observando o recálculo do estoque.
+7. Reiniciar o app e consultar os registros persistidos.
 
-1. **Base do repositório:** histórico de origem preservado; repositório de entrega e branches preparados.
-2. **Etapa 1:** API, entidades relacionadas, validação, persistência e documentação.
-3. **Etapa 2:** navegação mobile e CRUD de produtos com API e SQLite local.
-4. **Fechamento:** protótipo público, identificação da equipe, revisão do README e roteiro de apresentação.
+A API deve estar ativa durante os fluxos de escrita; se ficar indisponível, o app pode apresentar dados previamente sincronizados do SQLite local.
+
+## Versionamento e contribuições
+
+O histórico herdado do InflowMarket foi mantido conforme a solicitação de preservar uma linha longa de desenvolvimento. As atividades novas são commitadas em branches `feature/*` e integradas a `develop`; `main` fica reservada à entrega estável. Commits e nomes de integrantes precisam permanecer identificáveis. A branch `feature/javascript-sqlite` já foi integrada localmente a `develop`; a branch atual de implementação é `feature/core-inventory-flow`. A sincronização das alterações novas com GitHub está pendente de credencial de escrita.
 
 ## Pendências acadêmicas
 
-Preencher número da equipe, integrantes, matrículas, turma, turno e link do protótipo. Confirmar a URL da API para a demonstração e preparar a apresentação dentro do limite indicado no PDF.
-
-## Versionamento
-
-O histórico Git original permanece herdado no repositório, conforme pedido para preservar uma linha de desenvolvimento longa. Cada parte da adaptação deve ser registrada em commits novos nas branches `feature/*` e integrada em `develop`; `main` fica reservada à versão de entrega.
+- Número da equipe e dados de cada integrante (nome completo, matrícula, turma, turno e GitHub).
+- Conferir o wireframe local e fornecer link público após publicar a branch no GitHub.
+- Definir em qual aparelho/emulador será feita a demonstração final.

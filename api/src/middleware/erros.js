@@ -12,7 +12,7 @@ export function tratarErro(erro, req, res, next) {
   if (erro instanceof ApiError) {
     return res.status(erro.status).json({ error: { code: erro.code, message: erro.message } });
   }
-  if (erro.code === 'SQLITE_CONSTRAINT_FOREIGNKEY') {
+  if (erro.code?.includes('SQLITE_CONSTRAINT_FOREIGNKEY')) {
     return res.status(409).json({ error: { code: 'REGISTRO_RELACIONADO', message: 'O cadastro está relacionado a outros registros.' } });
   }
   console.error('Falha na API:', erro.message);

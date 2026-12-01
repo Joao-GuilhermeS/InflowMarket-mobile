@@ -2,19 +2,23 @@
 
 Aplicativo acadêmico em React Native com Expo e JavaScript.
 
-## Preparar ambiente
+## Preparar o ambiente
+
+1. Inicie a API conforme [api/README.md](../api/README.md).
+2. Instale as dependências do aplicativo:
 
 ```bash
+cd mobile
 npm install
 ```
 
-Crie `.env` com base no exemplo e informe o endereço da API:
+3. Crie `.env` a partir de `.env.example` e configure a URL da API:
 
 ```env
 EXPO_PUBLIC_API_URL=http://10.0.2.2:3000
 ```
 
-Use o IP local do computador se executar em um celular físico.
+Use o IP local do computador no lugar de `10.0.2.2` se executar em um telefone físico.
 
 ## Executar
 
@@ -22,8 +26,8 @@ Use o IP local do computador se executar em um celular físico.
 npx expo start
 ```
 
-## Persistência e organização
+## Persistência e camadas
 
-A aplicação abre diretamente no conjunto de telas do sistema. O catálogo de produtos é consumido da API Express e mantido localmente com SQLite. A organização usa telas (View), serviços, repositórios e banco local. Não existe fluxo de login nesta versão acadêmica.
+A visão geral, os produtos, os fornecedores e as entradas usam a API Express; cópias sincronizadas ficam em SQLite local para permanecerem disponíveis após reiniciar o app e permitirem leitura offline. A organização do CRUD é tela (View) → Service → Repository → SQLite. Formulários validam dados e exibem carregamento, sucesso, estado vazio ou erro.
 
-Confira o [README do repositório](../README.md) e o [plano da atividade](../docs/ADAPTACAO-MOBILE-2026-2.md).
+Não existe login na versão acadêmica; por isso não há token para guardar no SecureStore. O SQLite é usado para os cadastros e o histórico estruturado.
