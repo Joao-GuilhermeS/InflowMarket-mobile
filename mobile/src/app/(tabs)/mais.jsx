@@ -25,7 +25,7 @@ export default function MoreScreen() {
           </Link>
         ))}
       </View>
-      <Text style={styles.note}>O protótipo acadêmico implementa o resumo, catálogo e reposição de estoque.</Text>
+      <Text style={styles.note}>O cadastro de usuários demonstra os perfis de acesso; esta versão acadêmica não inclui login.</Text>
     </Screen>
   );
 }

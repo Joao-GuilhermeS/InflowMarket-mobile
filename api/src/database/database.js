@@ -37,4 +37,53 @@ banco.exec(`
     produto_id INTEGER NOT NULL REFERENCES produtos(id),
     quantidade REAL NOT NULL CHECK (quantidade > 0)
   );
+  CREATE TABLE IF NOT EXISTS clientes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    telefone TEXT,
+    email TEXT,
+    criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    email TEXT,
+    perfil TEXT NOT NULL DEFAULT 'VENDEDOR' CHECK (perfil IN ('GERENTE', 'VENDEDOR')),
+    ativo INTEGER NOT NULL DEFAULT 1,
+    criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS vendas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id INTEGER REFERENCES clientes(id) ON DELETE SET NULL,
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    vence_em TEXT,
+    total REAL NOT NULL DEFAULT 0,
+    forma_pagamento TEXT NOT NULL,
+    prazo_dias INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE TABLE IF NOT EXISTS itens_venda (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venda_id INTEGER NOT NULL REFERENCES vendas(id) ON DELETE CASCADE,
+    produto_id INTEGER NOT NULL REFERENCES produtos(id),
+    quantidade REAL NOT NULL CHECK (quantidade > 0),
+    preco_unitario REAL NOT NULL CHECK (preco_unitario >= 0),
+    total REAL NOT NULL CHECK (total >= 0)
+  );
+  CREATE TABLE IF NOT EXISTS pagamentos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id INTEGER REFERENCES clientes(id) ON DELETE SET NULL,
+    valor REAL NOT NULL CHECK (valor > 0),
+    forma TEXT NOT NULL,
+    data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    observacao TEXT
+  );
+  CREATE TABLE IF NOT EXISTS pagamento_aplicacoes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pagamento_id INTEGER NOT NULL REFERENCES pagamentos(id) ON DELETE CASCADE,
+    venda_id INTEGER NOT NULL REFERENCES vendas(id),
+    valor REAL NOT NULL CHECK (valor > 0)
+  );
+  CREATE INDEX IF NOT EXISTS idx_vendas_data ON vendas (data DESC);
+  CREATE INDEX IF NOT EXISTS idx_vendas_cliente ON vendas (cliente_id, data, id);
+  CREATE INDEX IF NOT EXISTS idx_aplicacoes_venda ON pagamento_aplicacoes (venda_id);
 `);

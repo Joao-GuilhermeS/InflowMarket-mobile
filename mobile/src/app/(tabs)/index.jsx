@@ -6,6 +6,7 @@ import { InfoCard, Screen, SectionTitle } from '../../components/screen';
 import { Colors } from '../../constants/theme';
 import { listarFornecedores, listarProdutos } from '../../services/catalogo-service';
 import { listarEntradas } from '../../services/entrada-service';
+import { listarContasReceber, listarVendas } from '../../services/comercial-service';
 
 export default function DashboardScreen() {
   const banco = useSQLiteContext();
@@ -17,10 +18,11 @@ export default function DashboardScreen() {
     setCarregando(true);
     setErro(null);
     try {
-      const [produtos, fornecedores, entradas] = await Promise.all([
+      const [produtos, fornecedores, entradas, vendas, financeiro] = await Promise.all([
         listarProdutos(banco), listarFornecedores(banco), listarEntradas(banco),
+        listarVendas(banco), listarContasReceber(banco),
       ]);
-      setDados({ produtos, fornecedores, entradas });
+      setDados({ produtos, fornecedores, entradas, vendas, financeiro });
     } catch (falha) {
       setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar o resumo.');
     } finally {
@@ -46,6 +48,8 @@ export default function DashboardScreen() {
         <InfoCard label="Fornecedores" value={String(dados.fornecedores.length)} detail="Parceiros de compra" />
         <InfoCard label="Estoque baixo" value={String(estoqueBaixo)} detail="Até 5 unidades" />
         <InfoCard label="Reposições" value={String(dados.entradas.length)} detail="Entradas registradas" />
+        <InfoCard label="Vendas" value={String(dados.vendas.length)} detail="Operações registradas" />
+        <InfoCard label="A receber" value={moeda(dados.financeiro.total_em_aberto)} detail={`${dados.financeiro.contas.length} contas abertas`} />
       </View> : null}
       {!carregando && !erro && dados?.produtos.length === 0 ? <Text style={styles.hint}>Cadastre um produto para começar a controlar o estoque.</Text> : null}
     </Screen>
@@ -60,3 +64,7 @@ const styles = StyleSheet.create({
   hint: { color: Colors.muted, fontSize: 14, lineHeight: 20 },
   error: { color: Colors.danger, fontSize: 14, lineHeight: 20 },
 });
+
+function moeda(valor) {
+  return Number(valor ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}

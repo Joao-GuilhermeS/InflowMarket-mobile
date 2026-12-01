@@ -21,8 +21,12 @@ A API inicia em `http://localhost:3000`. O banco é criado automaticamente em `a
 - `fornecedores`: nome, telefone e e-mail.
 - `entradas`: data e fornecedor responsável.
 - `itens_entrada`: produto e quantidade da reposição.
+- `clientes`: nome e formas de contato.
+- `usuarios`: nome, e-mail, perfil demonstrativo (`GERENTE` ou `VENDEDOR`) e ativo. Não há autenticação nesta versão.
+- `vendas` e `itens_venda`: venda, cliente opcional, produtos, quantidades, preços e vencimento.
+- `pagamentos` e `pagamento_aplicacoes`: recebimentos e distribuição do valor entre vendas em aberto.
 
-Uma entrada pertence a um fornecedor e relaciona um produto por meio de `itens_entrada`. Criar, editar ou excluir uma entrada altera o estoque na mesma transação SQLite.
+Uma entrada pertence a um fornecedor e relaciona um produto por meio de `itens_entrada`. Criar, editar ou excluir uma entrada altera o estoque na mesma transação SQLite. Uma venda contém itens, valida e reduz o estoque em uma transação. O recebimento de cliente é aplicado às contas mais antigas primeiro.
 
 ## Endpoints
 
@@ -43,6 +47,19 @@ Uma entrada pertence a um fornecedor e relaciona um produto por meio de `itens_e
 | POST | `/api/entradas` | Registrar reposição e somar ao estoque |
 | PUT | `/api/entradas/:id` | Alterar reposição e recalcular o estoque |
 | DELETE | `/api/entradas/:id` | Remover reposição e reverter o estoque |
+| GET / POST | `/api/clientes` | Listar ou cadastrar clientes |
+| GET / PUT / DELETE | `/api/clientes/:id` | Consultar, atualizar ou excluir cliente |
+| GET / POST | `/api/usuarios` | Listar ou cadastrar usuário demonstrativo |
+| GET / PUT / DELETE | `/api/usuarios/:id` | Consultar, atualizar ou excluir usuário |
+| GET / POST | `/api/vendas` | Listar vendas ou registrar venda com itens |
+| GET | `/api/vendas/:id` | Consultar venda com itens, saldo e estado |
+| GET | `/api/financeiro` | Consultar contas a receber e total em aberto |
+| GET | `/api/financeiro/pagamentos` | Consultar pagamentos registrados |
+| POST | `/api/financeiro/pagamentos` | Registrar recebimento e aplicar às contas do cliente |
+| GET | `/api/romaneios` | Listar vendas disponíveis para separação |
+| GET | `/api/romaneios/:id` | Consultar itens e dados de um romaneio |
+
+As rotas de sucesso e erro usam JSON no formato `{ "data": ... }` e `{ "error": ... }`.
 
 ## Exemplos de entrada e saída
 
@@ -88,9 +105,15 @@ Retorna `201 Created`:
 
 `GET /api/entradas` retorna essa relação para o histórico. `PUT /api/entradas/1` recebe os campos `fornecedor_id`, `produto_id` e `quantidade` para substituir a reposição; `DELETE /api/entradas/1` remove a entrada e reduz novamente o estoque.
 
+### Clientes, venda e recebimento
+
+`POST /api/clientes` recebe, por exemplo, `{"nome":"Ana Lima","telefone":"85999990000"}`. Para registrar uma venda imediata, `POST /api/vendas` recebe `{"cliente_id":1,"forma_pagamento":"PIX","prazo_dias":0,"itens":[{"produto_id":1,"quantidade":2,"preco_unitario":8.5}]}`. A venda baixa duas unidades, registra o pagamento imediato e retorna o total e os itens.
+
+Para uma venda a prazo, use `forma_pagamento:"PRAZO"`, prazo de 1 a 90 dias e um cliente. `GET /api/financeiro` lista os saldos em aberto. `POST /api/financeiro/pagamentos` recebe `{"cliente_id":1,"valor":10,"forma":"PIX"}`; o servidor aplica o recebimento às vendas mais antigas e retorna as aplicações efetuadas. `/api/romaneios/:id` expõe os itens para separação.
+
 ## Validação, persistência e erros
 
-Nomes e unidades são obrigatórios; textos têm limite de tamanho; IDs devem ser inteiros positivos; estoque não pode ser negativo; quantidade de entrada precisa ser maior que zero; fornecedor e produto devem existir. Consultas SQL usam parâmetros.
+Nomes e unidades são obrigatórios; textos têm limite de tamanho; IDs devem ser inteiros positivos; estoque não pode ser negativo; quantidades, preço, prazo e forma de pagamento são validados; relações devem apontar para cadastros existentes. Consultas SQL usam parâmetros.
 
 Respostas de sucesso usam `{ "data": ... }`. Erros usam `{ "error": { "code": ..., "message": ... } }`:
 

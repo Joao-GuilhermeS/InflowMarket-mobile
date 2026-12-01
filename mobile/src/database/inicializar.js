@@ -1,4 +1,4 @@
-const VERSAO_BANCO = 4;
+const VERSAO_BANCO = 6;
 
 export async function inicializarBanco(banco) {
   const versaoAtual = await banco.getFirstAsync('PRAGMA user_version;');
@@ -6,11 +6,7 @@ export async function inicializarBanco(banco) {
 
   await banco.withTransactionAsync(async () => {
     await banco.execAsync(`
-      DROP TABLE IF EXISTS produtos_cache;
-      DROP TABLE IF EXISTS fornecedores_cache;
-      DROP TABLE IF EXISTS entradas_cache;
-
-      CREATE TABLE produtos_cache (
+      CREATE TABLE IF NOT EXISTS produtos_cache (
         id TEXT PRIMARY KEY NOT NULL,
         nome TEXT NOT NULL,
         descricao TEXT,
@@ -19,14 +15,14 @@ export async function inicializarBanco(banco) {
         ativo INTEGER NOT NULL DEFAULT 1
       );
 
-      CREATE TABLE fornecedores_cache (
+      CREATE TABLE IF NOT EXISTS fornecedores_cache (
         id TEXT PRIMARY KEY NOT NULL,
         nome TEXT NOT NULL,
         telefone TEXT,
         email TEXT
       );
 
-      CREATE TABLE entradas_cache (
+      CREATE TABLE IF NOT EXISTS entradas_cache (
         id TEXT PRIMARY KEY NOT NULL,
         criada_em TEXT NOT NULL,
         fornecedor_id TEXT NOT NULL,
@@ -36,8 +32,81 @@ export async function inicializarBanco(banco) {
         quantidade REAL NOT NULL
       );
 
-      CREATE INDEX idx_produtos_cache_nome ON produtos_cache (nome COLLATE NOCASE);
-      CREATE INDEX idx_fornecedores_cache_nome ON fornecedores_cache (nome COLLATE NOCASE);
+      CREATE TABLE IF NOT EXISTS clientes_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        nome TEXT NOT NULL,
+        telefone TEXT,
+        email TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS usuarios_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        nome TEXT NOT NULL,
+        email TEXT,
+        perfil TEXT NOT NULL,
+        ativo INTEGER NOT NULL DEFAULT 1
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_produtos_cache_nome ON produtos_cache (nome COLLATE NOCASE);
+      CREATE INDEX IF NOT EXISTS idx_fornecedores_cache_nome ON fornecedores_cache (nome COLLATE NOCASE);
+
+      CREATE TABLE IF NOT EXISTS vendas_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        cliente_id TEXT,
+        cliente TEXT,
+        data TEXT NOT NULL,
+        vence_em TEXT,
+        total REAL NOT NULL,
+        forma_pagamento TEXT NOT NULL,
+        prazo_dias INTEGER NOT NULL DEFAULT 0,
+        valor_pago REAL NOT NULL DEFAULT 0,
+        saldo REAL NOT NULL DEFAULT 0,
+        status TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS itens_venda_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        venda_id TEXT NOT NULL,
+        produto_id TEXT NOT NULL,
+        produto TEXT NOT NULL,
+        unidade TEXT,
+        quantidade REAL NOT NULL,
+        preco_unitario REAL NOT NULL,
+        total REAL NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS pagamentos_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        cliente_id TEXT,
+        cliente TEXT,
+        valor REAL NOT NULL,
+        forma TEXT NOT NULL,
+        data TEXT NOT NULL,
+        observacao TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS aplicacoes_pagamento_cache (
+        id TEXT PRIMARY KEY NOT NULL,
+        pagamento_id TEXT NOT NULL,
+        venda_id TEXT NOT NULL,
+        valor REAL NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS contas_receber_cache (
+        venda_id TEXT PRIMARY KEY NOT NULL,
+        cliente_id TEXT NOT NULL,
+        cliente TEXT NOT NULL,
+        data TEXT NOT NULL,
+        vence_em TEXT,
+        total REAL NOT NULL,
+        valor_pago REAL NOT NULL,
+        saldo REAL NOT NULL,
+        status TEXT NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_vendas_cache_data ON vendas_cache (data DESC, id DESC);
+      CREATE INDEX IF NOT EXISTS idx_itens_venda_cache_venda ON itens_venda_cache (venda_id);
+      CREATE INDEX IF NOT EXISTS idx_contas_receber_cache_vencimento ON contas_receber_cache (vence_em, venda_id);
     `);
     await banco.execAsync(`PRAGMA user_version = ${VERSAO_BANCO};`);
   });

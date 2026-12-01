@@ -28,6 +28,8 @@ npx expo start
 
 ## Persistência e camadas
 
-A visão geral, os produtos, os fornecedores e as entradas usam a API Express; cópias sincronizadas ficam em SQLite local para permanecerem disponíveis após reiniciar o app e permitirem leitura offline. A organização do CRUD é tela (View) → Service → Repository → SQLite. Formulários validam dados e exibem carregamento, sucesso, estado vazio ou erro.
+As telas chamam os serviços; serviços validam e coordenam as requisições HTTP; o repositório concentra as consultas SQL parametrizadas; o SQLite guarda os dados estruturados no dispositivo. Produtos, fornecedores, entradas, clientes, usuários, vendas, itens, contas a receber e pagamentos ficam sincronizados no banco local. Em cada leitura, o app tenta a API e usa a cópia local quando a rede falha. As operações de escrita exigem a API ativa e, após a confirmação, atualizam o SQLite local.
 
-Não existe login na versão acadêmica; por isso não há token para guardar no SecureStore. O SQLite é usado para os cadastros e o histórico estruturado.
+O encadeamento usado no app é **View → Service → Repository → SQLite**. O `expo-sqlite` mantém os registros após o encerramento do app. A API Express também persiste no SQLite do servidor para cumprir a parte de API REST do trabalho. Não há autenticação na versão acadêmica; portanto, SecureStore não é necessário. AsyncStorage também foi omitido porque os dados implementados são relacionais e ficam no SQLite.
+
+O aplicativo exibe carregamento, erro, lista vazia, validação e confirmação nas operações principais. A tela de romaneio prepara o resumo dos itens para compartilhar usando o recurso nativo do dispositivo.
