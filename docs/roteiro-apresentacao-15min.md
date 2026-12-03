@@ -8,7 +8,7 @@ Apresentação planejada para até 15 minutos. O roteiro mostra o problema, as e
 |---|---|---|
 | 0:00–1:00 | Problema e público | Feirantes e pequenos comerciantes controlam mercadorias, vendas e recebimentos. Apresentar a proposta do InflowMarket Mobile e seu benefício esperado. |
 | 1:00–2:00 | Escopo | Mostrar as entidades relacionadas: produtos, fornecedores, entradas, clientes, vendas, itens, pagamentos e contas a receber. Explicar que usuários são demonstrativos e que a versão acadêmica não possui login nem multi-tenancy. |
-| 2:00–3:00 | Tecnologias | React Native com Expo e JavaScript; API Node.js/Express; SQLite no servidor e no dispositivo. Apontar View → Service → Repository → SQLite e explicar por que dados estruturados ficam em SQLite. |
+| 2:00–3:00 | Tecnologias | React Native com Expo e JavaScript; API Node.js/Express; SQLite no servidor e no dispositivo. Apontar View → Controller → Model → SQLite; explicar que o cliente HTTP integra o app à API e que dados estruturados ficam em SQLite. |
 | 3:00–4:00 | Protótipo e API | Abrir o wireframe e relacionar visão geral, produtos, entrada, PDV e financeiro aos endpoints REST. Mostrar rapidamente o padrão JSON e os status HTTP documentados. |
 | 4:00–6:00 | Cadastros e estoque | Cadastrar ou localizar fornecedor, produto e cliente. Registrar uma entrada e conferir o aumento do estoque no catálogo e no painel. |
 | 6:00–8:00 | Venda à vista | No PDV, selecionar produto, informar quantidade e preço, escolher PIX ou dinheiro e concluir. Mostrar a baixa do estoque e a venda no histórico. |
@@ -30,7 +30,7 @@ Apresentação planejada para até 15 minutos. O roteiro mostra o problema, as e
 
 ## Frases curtas para explicar a arquitetura
 
-- “As telas chamam serviços; serviços validam e coordenam a API; o repositório concentra SQL parametrizado; SQLite mantém os dados estruturados no dispositivo.”
+- “A View chama o Controller; o Controller coordena a operação com a API e o Model; o Model valida e executa SQL parametrizado; SQLite mantém os dados estruturados no dispositivo.”
 - “A API também usa SQLite para persistência do servidor. O app sincroniza com ela e mantém cópias locais para leitura após reiniciar e quando a rede cai.”
 - “AsyncStorage e SecureStore não foram adicionados: esta versão não tem preferências simples relevantes nem tokens de autenticação.”
 - “O aplicativo registra pagamentos, mas não processa transferências. Devoluções financeiras são feitas externamente e registradas no sistema.”

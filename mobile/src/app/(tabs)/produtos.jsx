@@ -6,7 +6,7 @@ import { ActionButton } from '../../components/action-button';
 import { Notice, Screen, SectionTitle } from '../../components/screen';
 import { Colors, Spacing } from '../../constants/theme';
 import { ApiError } from '../../services/api';
-import { atualizarProduto, criarProduto, excluirProduto, listarProdutos } from '../../services/catalogo-service';
+import { atualizarProduto, criarProduto, excluirProduto, listarProdutos } from '../../controllers/catalogo-controller';
 
 export default function ProdutosScreen() {
   const banco = useSQLiteContext();

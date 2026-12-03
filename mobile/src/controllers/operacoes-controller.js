@@ -17,9 +17,9 @@ import {
   substituirHistoricoSalvo,
   substituirProdutosSalvos,
   substituirVendasSalvas,
-} from '../repositories/dados-repository';
-import { requisicaoApi } from './api';
-import { validarAjusteEstoque, validarCobranca, validarDevolucao } from './validacao';
+} from '../models/dados-model';
+import { requisicaoApi } from '../services/api';
+import { validarAjusteEstoque, validarCobranca, validarDevolucao } from '../models/validacao-model';
 
 export async function listarCobrancas(banco) {
   try {

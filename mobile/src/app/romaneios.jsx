@@ -5,7 +5,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { ActionButton } from '../components/action-button';
 import { Screen, SectionTitle } from '../components/screen';
 import { Colors, Spacing } from '../constants/theme';
-import { listarRomaneios, obterRomaneio } from '../services/comercial-service';
+import { listarRomaneios, obterRomaneio } from '../controllers/comercial-controller';
 
 export default function RomaneiosScreen() {
   const banco = useSQLiteContext();

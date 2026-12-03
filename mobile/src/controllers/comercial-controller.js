@@ -16,9 +16,9 @@ import {
   substituirClientesSalvos,
   substituirVendasSalvas,
   substituirUsuariosSalvos,
-} from '../repositories/dados-repository';
-import { requisicaoApi } from './api';
-import { validarCliente, validarPagamento, validarUsuario, validarVenda } from './validacao';
+} from '../models/dados-model';
+import { requisicaoApi } from '../services/api';
+import { validarCliente, validarPagamento, validarUsuario, validarVenda } from '../models/validacao-model';
 
 export async function listarClientes(banco) {
   try {

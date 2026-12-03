@@ -5,8 +5,8 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { ActionButton } from '../components/action-button';
 import { Notice, Screen, SectionTitle } from '../components/screen';
 import { Colors, Spacing } from '../constants/theme';
-import { listarVendas, obterVenda } from '../services/comercial-service';
-import { criarDevolucao, listarDevolucoes } from '../services/operacoes-service';
+import { listarVendas, obterVenda } from '../controllers/comercial-controller';
+import { criarDevolucao, listarDevolucoes } from '../controllers/operacoes-controller';
 
 export default function DevolucoesScreen() {
   const banco = useSQLiteContext();

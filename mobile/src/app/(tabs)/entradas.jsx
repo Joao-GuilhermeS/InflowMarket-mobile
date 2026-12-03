@@ -6,8 +6,8 @@ import { ActionButton } from '../../components/action-button';
 import { Notice, Screen, SectionTitle } from '../../components/screen';
 import { Colors, Spacing } from '../../constants/theme';
 import { ApiError } from '../../services/api';
-import { listarFornecedores, listarProdutos } from '../../services/catalogo-service';
-import { atualizarEntrada, excluirEntrada, listarEntradas, registrarEntrada } from '../../services/entrada-service';
+import { listarFornecedores, listarProdutos } from '../../controllers/catalogo-controller';
+import { atualizarEntrada, excluirEntrada, listarEntradas, registrarEntrada } from '../../controllers/entrada-controller';
 
 export default function EntradasScreen() {
   const banco = useSQLiteContext();

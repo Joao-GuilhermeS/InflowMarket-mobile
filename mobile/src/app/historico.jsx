@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { useSQLiteContext } from 'expo-sqlite';
 import { Screen, SectionTitle } from '../components/screen';
 import { Colors, Spacing } from '../constants/theme';
-import { listarHistorico } from '../services/operacoes-service';
+import { listarHistorico } from '../controllers/operacoes-controller';
 
 export default function HistoricoScreen() {
   const banco = useSQLiteContext();

@@ -6,7 +6,7 @@ import { ActionButton } from '../../components/action-button';
 import { Notice, Screen, SectionTitle } from '../../components/screen';
 import { Colors, Spacing } from '../../constants/theme';
 import { ApiError } from '../../services/api';
-import { atualizarFornecedor, criarFornecedor, excluirFornecedor, listarFornecedores } from '../../services/catalogo-service';
+import { atualizarFornecedor, criarFornecedor, excluirFornecedor, listarFornecedores } from '../../controllers/catalogo-controller';
 
 export default function FornecedoresScreen() {
   const banco = useSQLiteContext();

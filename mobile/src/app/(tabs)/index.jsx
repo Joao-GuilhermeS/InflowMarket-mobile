@@ -4,9 +4,9 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { useSQLiteContext } from 'expo-sqlite';
 import { InfoCard, Screen, SectionTitle } from '../../components/screen';
 import { Colors } from '../../constants/theme';
-import { listarFornecedores, listarProdutos } from '../../services/catalogo-service';
-import { listarEntradas } from '../../services/entrada-service';
-import { listarContasReceber, listarVendas } from '../../services/comercial-service';
+import { listarFornecedores, listarProdutos } from '../../controllers/catalogo-controller';
+import { listarEntradas } from '../../controllers/entrada-controller';
+import { listarContasReceber, listarVendas } from '../../controllers/comercial-controller';
 
 export default function DashboardScreen() {
   const banco = useSQLiteContext();

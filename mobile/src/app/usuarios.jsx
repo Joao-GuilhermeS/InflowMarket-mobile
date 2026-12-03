@@ -6,7 +6,7 @@ import { ActionButton } from '../components/action-button';
 import { Notice, Screen, SectionTitle } from '../components/screen';
 import { Colors, Spacing } from '../constants/theme';
 import { ApiError } from '../services/api';
-import { atualizarUsuario, criarUsuario, excluirUsuario, listarUsuarios } from '../services/comercial-service';
+import { atualizarUsuario, criarUsuario, excluirUsuario, listarUsuarios } from '../controllers/comercial-controller';
 
 const perfis = [
   { valor: 'GERENTE', texto: 'Gerente' },

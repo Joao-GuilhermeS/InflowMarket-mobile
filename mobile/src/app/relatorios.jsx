@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { useSQLiteContext } from 'expo-sqlite';
 import { InfoCard, Screen, SectionTitle } from '../components/screen';
 import { Colors } from '../constants/theme';
-import { obterRelatorio } from '../services/operacoes-service';
+import { obterRelatorio } from '../controllers/operacoes-controller';
 
 export default function RelatoriosScreen() {
   const banco = useSQLiteContext();

@@ -7,9 +7,9 @@ import {
   salvarProdutoLocal,
   substituirFornecedoresSalvos,
   substituirProdutosSalvos,
-} from '../repositories/dados-repository';
-import { requisicaoApi } from './api';
-import { validarFornecedor, validarProduto } from './validacao';
+} from '../models/dados-model';
+import { requisicaoApi } from '../services/api';
+import { validarFornecedor, validarProduto } from '../models/validacao-model';
 
 export async function listarProdutos(banco) {
   try {

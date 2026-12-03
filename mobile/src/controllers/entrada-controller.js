@@ -4,9 +4,9 @@ import {
   salvarEntradaLocal,
   substituirEntradasSalvas,
   substituirProdutosSalvos,
-} from '../repositories/dados-repository';
-import { requisicaoApi } from './api';
-import { validarEntrada } from './validacao';
+} from '../models/dados-model';
+import { requisicaoApi } from '../services/api';
+import { validarEntrada } from '../models/validacao-model';
 
 export async function listarEntradas(banco) {
   try {

@@ -5,8 +5,8 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { ActionButton } from '../../components/action-button';
 import { Notice, Screen, SectionTitle } from '../../components/screen';
 import { Colors, Spacing } from '../../constants/theme';
-import { criarVenda, listarClientes } from '../../services/comercial-service';
-import { listarProdutos } from '../../services/catalogo-service';
+import { criarVenda, listarClientes } from '../../controllers/comercial-controller';
+import { listarProdutos } from '../../controllers/catalogo-controller';
 
 const formas = ['DINHEIRO', 'PIX', 'CARTAO', 'PRAZO'];
 

@@ -64,8 +64,8 @@ Funcionalidades:
 - [x] Relatórios e histórico com cópia local para consulta offline.
 - [x] Romaneio detalhado com compartilhamento nativo.
 - [x] SQLite no dispositivo para cadastros, movimentos, contas e pagamentos; leitura local quando a API não responde e há dados sincronizados.
-- [x] Arquitetura View → Service → Repository → SQLite e SQL parametrizado.
-- [x] Serviços mobile validam os dados e aplicam regras de negócio antes de coordenar API e repositório; as telas exibem as mensagens de validação.
+- [x] Arquitetura MVC no mobile: View → Controller → Model → SQLite, com SQL parametrizado e cliente HTTP como infraestrutura de integração com a API.
+- [x] Controllers mobile coordenam operações da interface, API e persistência; Models concentram validações e acesso SQLite; as telas exibem as mensagens de validação.
 - [x] Validação de dados e estados de carregamento, sucesso, lista vazia e falha nas telas principais.
 - [x] Aviso global para falha de conexão ou resposta inválida da API, preservando a consulta ao cache local quando disponível.
 - [x] README com instalação, configuração e execução da API e aplicativo.

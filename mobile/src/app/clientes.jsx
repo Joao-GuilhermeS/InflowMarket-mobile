@@ -6,7 +6,7 @@ import { ActionButton } from '../components/action-button';
 import { Notice, Screen, SectionTitle } from '../components/screen';
 import { Colors, Spacing } from '../constants/theme';
 import { ApiError } from '../services/api';
-import { atualizarCliente, criarCliente, excluirCliente, listarClientes } from '../services/comercial-service';
+import { atualizarCliente, criarCliente, excluirCliente, listarClientes } from '../controllers/comercial-controller';
 
 export default function ClientesScreen() {
   const banco = useSQLiteContext();

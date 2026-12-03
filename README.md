@@ -34,7 +34,7 @@ Feirantes e pequenos comerciantes precisam organizar catálogo, reposições, ve
 
 ### Aplicação mobile
 
-Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral, produtos, fornecedores, entradas, clientes, usuários demonstrativos, PDV, vendas, financeiro, cobranças, devoluções, ajustes de estoque, relatórios, histórico e romaneios. Cadastros principais permitem consulta, criação, edição e exclusão; as outras telas implementam seus registros e consultas essenciais. As telas não executam SQL: a estrutura segue View → Service → Repository → SQLite.
+Tecnologia: React Native com Expo e JavaScript. A interface inclui visão geral, produtos, fornecedores, entradas, clientes, usuários demonstrativos, PDV, vendas, financeiro, cobranças, devoluções, ajustes de estoque, relatórios, histórico e romaneios. Cadastros principais permitem consulta, criação, edição e exclusão; as outras telas implementam seus registros e consultas essenciais. As telas não executam SQL: o app mobile segue MVC, com View → Controller → Model → SQLite; a integração REST usa o cliente HTTP como infraestrutura.
 
 **Protótipo (5 telas):** [abrir o wireframe de visão geral, produtos, entrada, PDV e financeiro](docs/prototipo/index.html). O wireframe mostra o fluxo e os endpoints correspondentes.
 
