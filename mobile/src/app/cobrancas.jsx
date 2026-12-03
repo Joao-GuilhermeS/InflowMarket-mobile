@@ -39,8 +39,6 @@ export default function CobrancasScreen() {
 
   async function salvar() {
     if (!conta) return;
-    if (!responsavel.trim()) return setErro('Informe quem realizou a cobrança.');
-    if (!observacao.trim()) return setErro('Registre uma observação sobre a cobrança.');
     setSalvando(true);
     setErro(null);
     try {

@@ -9,6 +9,7 @@ import {
   substituirProdutosSalvos,
 } from '../repositories/dados-repository';
 import { requisicaoApi } from './api';
+import { validarFornecedor, validarProduto } from './validacao';
 
 export async function listarProdutos(banco) {
   try {
@@ -23,13 +24,13 @@ export async function listarProdutos(banco) {
 }
 
 export async function criarProduto(banco, dados) {
-  const produto = await requisicaoApi('/api/produtos', { method: 'POST', body: dados });
+  const produto = await requisicaoApi('/api/produtos', { method: 'POST', body: validarProduto(dados) });
   await salvarProdutoLocal(banco, produto);
   return produto;
 }
 
 export async function atualizarProduto(banco, id, dados) {
-  const produto = await requisicaoApi(`/api/produtos/${id}`, { method: 'PUT', body: dados });
+  const produto = await requisicaoApi(`/api/produtos/${id}`, { method: 'PUT', body: validarProduto(dados) });
   await salvarProdutoLocal(banco, produto);
   return produto;
 }
@@ -52,13 +53,13 @@ export async function listarFornecedores(banco) {
 }
 
 export async function criarFornecedor(banco, dados) {
-  const fornecedor = await requisicaoApi('/api/fornecedores', { method: 'POST', body: dados });
+  const fornecedor = await requisicaoApi('/api/fornecedores', { method: 'POST', body: validarFornecedor(dados) });
   await salvarFornecedorLocal(banco, fornecedor);
   return fornecedor;
 }
 
 export async function atualizarFornecedor(banco, id, dados) {
-  const fornecedor = await requisicaoApi(`/api/fornecedores/${id}`, { method: 'PUT', body: dados });
+  const fornecedor = await requisicaoApi(`/api/fornecedores/${id}`, { method: 'PUT', body: validarFornecedor(dados) });
   await salvarFornecedorLocal(banco, fornecedor);
   return fornecedor;
 }

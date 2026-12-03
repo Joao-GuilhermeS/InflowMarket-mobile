@@ -49,8 +49,6 @@ export default function FinanceiroScreen() {
   async function salvar() {
     const quantia = Number(valor.replace(',', '.'));
     if (!contaSelecionada) return;
-    if (!Number.isFinite(quantia) || quantia <= 0) return setErro('Informe um valor maior que zero.');
-    if (quantia > Number(contaSelecionada.saldo) + 0.0001) return setErro('O valor supera o saldo desta conta.');
     setSalvando(true);
     setErro(null);
     try {

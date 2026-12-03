@@ -4,6 +4,7 @@ import {
   listarContasReceberSalvas,
   listarClientesSalvos,
   listarPagamentosSalvos,
+  listarProdutosSalvos,
   listarVendasSalvas,
   listarUsuariosSalvos,
   obterVendaSalva,
@@ -17,6 +18,7 @@ import {
   substituirUsuariosSalvos,
 } from '../repositories/dados-repository';
 import { requisicaoApi } from './api';
+import { validarCliente, validarPagamento, validarUsuario, validarVenda } from './validacao';
 
 export async function listarClientes(banco) {
   try {
@@ -31,13 +33,13 @@ export async function listarClientes(banco) {
 }
 
 export async function criarCliente(banco, dados) {
-  const cliente = await requisicaoApi('/api/clientes', { method: 'POST', body: dados });
+  const cliente = await requisicaoApi('/api/clientes', { method: 'POST', body: validarCliente(dados) });
   await salvarClienteLocal(banco, cliente);
   return cliente;
 }
 
 export async function atualizarCliente(banco, id, dados) {
-  const cliente = await requisicaoApi(`/api/clientes/${id}`, { method: 'PUT', body: dados });
+  const cliente = await requisicaoApi(`/api/clientes/${id}`, { method: 'PUT', body: validarCliente(dados) });
   await salvarClienteLocal(banco, cliente);
   return cliente;
 }
@@ -60,13 +62,13 @@ export async function listarUsuarios(banco) {
 }
 
 export async function criarUsuario(banco, dados) {
-  const usuario = await requisicaoApi('/api/usuarios', { method: 'POST', body: dados });
+  const usuario = await requisicaoApi('/api/usuarios', { method: 'POST', body: validarUsuario(dados) });
   await salvarUsuarioLocal(banco, usuario);
   return usuario;
 }
 
 export async function atualizarUsuario(banco, id, dados) {
-  const usuario = await requisicaoApi(`/api/usuarios/${id}`, { method: 'PUT', body: dados });
+  const usuario = await requisicaoApi(`/api/usuarios/${id}`, { method: 'PUT', body: validarUsuario(dados) });
   await salvarUsuarioLocal(banco, usuario);
   return usuario;
 }
@@ -101,7 +103,15 @@ export async function obterVenda(banco, id) {
 }
 
 export async function criarVenda(banco, dados) {
-  const venda = await requisicaoApi('/api/vendas', { method: 'POST', body: dados });
+  const vendaValidada = validarVenda(dados);
+  const produtos = await listarProdutosSalvos(banco);
+  for (const item of vendaValidada.itens) {
+    const produto = produtos.find((registro) => Number(registro.id) === item.produto_id);
+    if (produto && item.quantidade > Number(produto.quantidade_estoque)) {
+      throw new Error(`Estoque insuficiente para ${produto.nome}.`);
+    }
+  }
+  const venda = await requisicaoApi('/api/vendas', { method: 'POST', body: vendaValidada });
   await salvarVendaLocal(banco, venda);
   await sincronizarVendas(banco);
   return venda;
@@ -120,7 +130,15 @@ export async function listarContasReceber(banco) {
 }
 
 export async function registrarPagamento(banco, dados) {
-  const pagamento = await requisicaoApi('/api/financeiro/pagamentos', { method: 'POST', body: dados });
+  const pagamentoValidado = validarPagamento(dados);
+  const contas = await listarContasReceberSalvas(banco);
+  const saldoCliente = contas
+    .filter((conta) => Number(conta.cliente_id) === pagamentoValidado.cliente_id)
+    .reduce((total, conta) => total + Number(conta.saldo), 0);
+  if (saldoCliente > 0 && pagamentoValidado.valor > saldoCliente + 0.0001) {
+    throw new Error('O pagamento supera o saldo total em aberto do cliente.');
+  }
+  const pagamento = await requisicaoApi('/api/financeiro/pagamentos', { method: 'POST', body: pagamentoValidado });
   await salvarPagamentoLocal(banco, pagamento);
   await sincronizarContas(banco);
   await sincronizarPagamentos(banco);

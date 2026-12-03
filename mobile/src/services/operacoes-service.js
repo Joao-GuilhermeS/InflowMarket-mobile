@@ -19,6 +19,7 @@ import {
   substituirVendasSalvas,
 } from '../repositories/dados-repository';
 import { requisicaoApi } from './api';
+import { validarAjusteEstoque, validarCobranca, validarDevolucao } from './validacao';
 
 export async function listarCobrancas(banco) {
   try {
@@ -33,7 +34,7 @@ export async function listarCobrancas(banco) {
 }
 
 export async function criarCobranca(banco, dados) {
-  const cobranca = await requisicaoApi('/api/cobrancas', { method: 'POST', body: dados });
+  const cobranca = await requisicaoApi('/api/cobrancas', { method: 'POST', body: validarCobranca(dados) });
   await salvarCobrancaLocal(banco, cobranca);
   return cobranca;
 }
@@ -51,7 +52,7 @@ export async function listarDevolucoes(banco) {
 }
 
 export async function criarDevolucao(banco, dados) {
-  const devolucao = await requisicaoApi('/api/devolucoes', { method: 'POST', body: dados });
+  const devolucao = await requisicaoApi('/api/devolucoes', { method: 'POST', body: validarDevolucao(dados) });
   await salvarDevolucaoLocal(banco, devolucao);
   await sincronizarProdutos(banco);
   await sincronizarVendas(banco);
@@ -72,7 +73,13 @@ export async function listarAjustesEstoque(banco) {
 }
 
 export async function ajustarEstoque(banco, dados) {
-  const ajuste = await requisicaoApi('/api/estoque/ajustes', { method: 'POST', body: dados });
+  const dadosValidados = validarAjusteEstoque(dados);
+  const produtos = await listarProdutosSalvos(banco);
+  const produto = produtos.find((registro) => Number(registro.id) === dadosValidados.produto_id);
+  if (produto && Number(produto.quantidade_estoque) + dadosValidados.variacao < 0) {
+    throw new Error('O ajuste não pode deixar o estoque abaixo de zero.');
+  }
+  const ajuste = await requisicaoApi('/api/estoque/ajustes', { method: 'POST', body: dadosValidados });
   await salvarAjusteEstoqueLocal(banco, ajuste);
   await sincronizarProdutos(banco);
   return ajuste;

@@ -48,9 +48,6 @@ export default function ClientesScreen() {
 
   async function salvar() {
     const dados = { nome: nome.trim(), telefone: telefone.trim() || null, email: email.trim() || null };
-    if (!dados.nome) return setErroFormulario('Informe o nome do cliente.');
-    if (dados.email && !/^\S+@\S+\.\S+$/.test(dados.email)) return setErroFormulario('Informe um e-mail válido.');
-
     setSalvando(true);
     setErroFormulario(null);
     try {

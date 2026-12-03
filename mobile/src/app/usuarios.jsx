@@ -55,9 +55,6 @@ export default function UsuariosScreen() {
 
   async function salvar() {
     const dados = { nome: nome.trim(), email: email.trim() || null, perfil, ativo };
-    if (!dados.nome) return setErroFormulario('Informe o nome do integrante.');
-    if (dados.email && !/^\S+@\S+\.\S+$/.test(dados.email)) return setErroFormulario('Informe um e-mail válido.');
-
     setSalvando(true);
     setErroFormulario(null);
     try {

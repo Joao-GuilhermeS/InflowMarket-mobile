@@ -54,15 +54,12 @@ export default function DevolucoesScreen() {
 
   async function salvar() {
     const quantidadeNumerica = Number(quantidade.replace(',', '.'));
-    if (!item) return setErro('Selecione um item da venda.');
-    if (!Number.isFinite(quantidadeNumerica) || quantidadeNumerica <= 0) return setErro('Informe uma quantidade maior que zero.');
-    if (!motivo.trim()) return setErro('Informe o motivo da devolução.');
     setSalvando(true);
     setErro(null);
     try {
       await criarDevolucao(banco, {
-        venda_id: venda.id,
-        item_venda_id: item.id,
+        venda_id: venda?.id,
+        item_venda_id: item?.id,
         quantidade: quantidadeNumerica,
         motivo: motivo.trim(),
         responsavel: 'Aplicativo',

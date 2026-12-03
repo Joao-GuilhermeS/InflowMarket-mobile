@@ -48,11 +48,6 @@ export default function ProdutosScreen() {
 
   async function salvar() {
     const dados = { nome: nome.trim(), unidade: unidade.trim(), descricao: descricao.trim() || null };
-    if (!dados.nome || !dados.unidade) {
-      setErroFormulario('Preencha o nome e a unidade do produto.');
-      return;
-    }
-
     setSalvando(true);
     setErroFormulario(null);
     try {

@@ -6,6 +6,7 @@ import {
   substituirProdutosSalvos,
 } from '../repositories/dados-repository';
 import { requisicaoApi } from './api';
+import { validarEntrada } from './validacao';
 
 export async function listarEntradas(banco) {
   try {
@@ -20,14 +21,14 @@ export async function listarEntradas(banco) {
 }
 
 export async function registrarEntrada(banco, dados) {
-  const entrada = await requisicaoApi('/api/entradas', { method: 'POST', body: dados });
+  const entrada = await requisicaoApi('/api/entradas', { method: 'POST', body: validarEntrada(dados) });
   await salvarEntradaLocal(banco, entrada);
   await sincronizarProdutos(banco);
   return entrada;
 }
 
 export async function atualizarEntrada(banco, id, dados) {
-  const entrada = await requisicaoApi(`/api/entradas/${id}`, { method: 'PUT', body: dados });
+  const entrada = await requisicaoApi(`/api/entradas/${id}`, { method: 'PUT', body: validarEntrada(dados) });
   await salvarEntradaLocal(banco, entrada);
   await sincronizarProdutos(banco);
   return entrada;

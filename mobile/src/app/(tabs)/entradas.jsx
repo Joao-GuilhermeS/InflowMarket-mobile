@@ -69,21 +69,12 @@ export default function EntradasScreen() {
 
   async function salvar() {
     const total = Number(quantidade.replace(',', '.'));
-    if (!fornecedorAtual || !produtoAtual) {
-      setErroFormulario('Selecione o fornecedor e o produto.');
-      return;
-    }
-    if (!Number.isFinite(total) || total <= 0) {
-      setErroFormulario('Informe uma quantidade maior que zero.');
-      return;
-    }
-
     setSalvando(true);
     setErroFormulario(null);
     try {
       const dados = {
-        fornecedor_id: Number(fornecedorAtual.id),
-        produto_id: Number(produtoAtual.id),
+        fornecedor_id: fornecedorAtual?.id,
+        produto_id: produtoAtual?.id,
         quantidade: total,
       };
       if (entradaAtual) await atualizarEntrada(banco, entradaAtual.id, dados);

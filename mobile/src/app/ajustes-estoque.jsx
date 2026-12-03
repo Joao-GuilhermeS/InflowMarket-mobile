@@ -39,13 +39,10 @@ export default function AjustesEstoqueScreen() {
 
   async function salvar() {
     const quantidade = Number(variacao.replace(',', '.'));
-    if (!produto) return setErro('Selecione um produto.');
-    if (!Number.isFinite(quantidade) || quantidade === 0) return setErro('Informe uma variação diferente de zero. Use sinal negativo para retirar.');
-    if (!motivo.trim()) return setErro('Informe o motivo do ajuste.');
     setSalvando(true);
     setErro(null);
     try {
-      await ajustarEstoque(banco, { produto_id: produto.id, variacao: quantidade, motivo: motivo.trim(), responsavel: 'Aplicativo' });
+      await ajustarEstoque(banco, { produto_id: produto?.id, variacao: quantidade, motivo: motivo.trim(), responsavel: 'Aplicativo' });
       setModalAberto(false);
       setMensagem(`Estoque de ${produto.nome} atualizado.`);
       setVariacao('');

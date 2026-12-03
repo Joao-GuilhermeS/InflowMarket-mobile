@@ -73,18 +73,7 @@ export default function PdvScreen() {
   const total = carrinho.reduce((soma, item) => soma + item.quantidade * (Number(item.preco_unitario) || 0), 0);
 
   async function finalizar() {
-    if (!carrinho.length) return setErro('Adicione pelo menos um produto ao carrinho.');
-    if (carrinho.some((item) => !Number.isFinite(Number(item.preco_unitario)) || Number(item.preco_unitario) <= 0)) {
-      return setErro('Informe um preço maior que zero para cada produto.');
-    }
-    if (carrinho.some((item) => item.quantidade > item.estoque)) {
-      return setErro('A quantidade de um produto supera o estoque disponível.');
-    }
-    if (forma === 'PRAZO' && !cliente) return setErro('Selecione um cliente para registrar uma venda a prazo.');
     const dias = Number(prazo);
-    if (forma === 'PRAZO' && (!Number.isInteger(dias) || dias < 1 || dias > 90)) {
-      return setErro('O prazo deve estar entre 1 e 90 dias.');
-    }
 
     setSalvando(true);
     setErro(null);
